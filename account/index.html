@@ -48,7 +48,7 @@
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=7098c8e9">
+<link rel="stylesheet" href="/assets/styles.css?v=603e67fa">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"My plan","item":"https://www.fundedlot.com/account/"}]}</script>
 </head>
 <body>
@@ -91,6 +91,7 @@
 
 <main id="main">
 <section class="acct"><div class="container">
+  <div class="whop-paid" data-whop-paid hidden role="status"><b>Payment received.</b> Your membership opens on the account you paid with within a minute. Open the app and sign in with the same email to get your signals sized for you.</div>
 
   <div class="acct-gate" id="acct-out">
     <div class="auth-mark" style="display:flex;justify-content:center"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -105,7 +106,7 @@
     <p style="color:var(--body-c);font-size:18px;margin:0 auto 26px;max-width:32em">One account for the website and the app. Save your firm, account size, rules, platform and markets here, and every signal in the app arrives sized to them.</p>
     <button class="btn btn-volt btn-lg" type="button" data-open="in">Sign in</button>
     <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create account</button>
-    <ul class="sg-trust" style="justify-content:center"><li>Free</li><li>Same account as the app</li><li>No card on this site</li></ul>
+    <ul class="sg-trust" style="justify-content:center"><li>Free</li><li>Same account as the app</li><li data-whop-off>No card on this site</li><li data-whop hidden>Pay on the web or in the app</li></ul>
   </div>
 
   <div class="acct-grid" id="acct-in" hidden>
@@ -816,6 +817,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=cd8f8137" defer></script>
+<script src="/assets/fl.js?v=b2d5f17c" defer></script>
 </body>
 </html>

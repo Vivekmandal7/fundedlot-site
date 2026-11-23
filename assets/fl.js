@@ -836,6 +836,75 @@
     }
   }
 
+  /* ---- paying on the web: Whop (server admin/whop.ts) ----
+     [data-whop] shows only while the server says web checkout is open;
+     [data-whop-off] is the app-only copy it replaces. Both states are true
+     on their own, so a page is never wrong before the server answers. */
+  FL.whop = null;
+  function whopShow(on, plans) {
+    document.querySelectorAll('[data-whop]').forEach(function (el) { el.hidden = !on; });
+    document.querySelectorAll('[data-whop-off]').forEach(function (el) { el.hidden = on; });
+    if (!on) return;
+    var keys = plans.map(function (p) { return p.key; });
+    document.querySelectorAll('[data-whop-plan]').forEach(function (b) { b.hidden = keys.indexOf(b.getAttribute('data-whop-plan')) < 0; });
+    plans.forEach(function (p) {
+      document.querySelectorAll('[data-whop-label="' + p.key + '"]').forEach(function (el) { el.textContent = p.label || ''; });
+    });
+    var labelled = plans.filter(function (p) { return p.label; }).length;
+    document.querySelectorAll('[data-whop-sep]').forEach(function (el) { el.hidden = labelled < 2; });
+  }
+  function whopSay(btn, text) {
+    var box = btn.closest('.whop-buy');
+    var p = box && box.querySelector('.whop-err');
+    if (!p) return;
+    p.innerHTML = text;
+    p.hidden = !text;
+  }
+  function whopStart(plan, btn) {
+    if (!FL.auth.user()) {
+      // Sign in first, then come back here and carry on to the checkout.
+      FL.openSignIn({ next: location.pathname + '?buy=' + encodeURIComponent(plan) + '#join' });
+      return;
+    }
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Opening the secure checkout…';
+    whopSay(btn, '');
+    FL.api('/api/web/whop/checkout', { method: 'POST', auth: true, body: { plan: plan } }).then(function (r) {
+      location.href = r.url;
+    }, function (e) {
+      btn.disabled = false;
+      btn.textContent = label;
+      whopSay(btn, e.code === 'ALREADY_MEMBER'
+        ? esc(e.message) + ' <a href="/download/" data-get-app>Get the app</a>'
+        : esc(e.message));
+    });
+  }
+  function whopInit() {
+    var params = new URLSearchParams(location.search);
+    if (params.get('paid') === 'whop') {
+      document.querySelectorAll('[data-whop-paid]').forEach(function (el) { el.hidden = false; });
+    }
+    if (!document.querySelector('[data-whop], [data-whop-off], [data-whop-plan]')) return;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-whop-plan]');
+      if (!b) return;
+      e.preventDefault();
+      whopStart(b.getAttribute('data-whop-plan'), b);
+    });
+    FL.api('/api/web/whop/plans').then(function (p) {
+      var on = !!(p && p.enabled && p.plans && p.plans.length);
+      FL.whop = on ? p : null;
+      whopShow(on, on ? p.plans : []);
+      // Back from signing in on the way to the checkout: carry on.
+      var buy = params.get('buy');
+      if (on && buy && FL.auth.user()) {
+        var b = document.querySelector('[data-whop-plan="' + buy + '"]');
+        if (b && !b.hidden) whopStart(buy, b);
+      }
+    }, function () { whopShow(false, []); });
+  }
+
   function start() {
     routeStores();
     getBar();
@@ -859,6 +928,7 @@
     document.querySelectorAll('[data-replay]').forEach(replay);
     motion();
     lazyPosters();
+    whopInit();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
