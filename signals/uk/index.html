@@ -10,6 +10,7 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
+<meta name="theme-color" content="#F6F6F2">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
@@ -21,10 +22,9 @@
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#000000');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
 })();
 </script>
-<meta name="theme-color" content="#F5F1E8">
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -46,9 +46,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=603e67fa">
+<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot trading signals in UK","serviceType":"Trading signals and mentorship","description":"Trading signals for traders in the UK: forex, gold and US indices with entry, stop and three targets, sized for your account and prop firm, all in UK time.","url":"https://www.fundedlot.com/signals/uk/","areaServed":"UK","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What time are signals in the UK?","acceptedAnswer":{"@type":"Answer","text":"Signals post whenever the desk sees a clean setup, and the app shows each one in UK time. Forex and gold are busiest from the London open, 08:00 to 17:00 in summer (07:00 to 16:00 in winter), and the US indices from 14:30 UK time."}},{"@type":"Question","name":"Can I trade crypto signals in the UK?","acceptedAnswer":{"@type":"Answer","text":"You can trade spot crypto where it is permitted; the FCA bans crypto derivatives such as CFDs for retail clients. Prop firms set their own rules on crypto."}},{"@type":"Question","name":"Can I pay in pounds?","acceptedAnswer":{"@type":"Answer","text":"Yes, through the App Store or Google Play, billed in pounds. The website takes no payments."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Signals","item":"https://www.fundedlot.com/signals/"},{"@type":"ListItem","position":3,"name":"UK","item":"https://www.fundedlot.com/signals/uk/"}]}]</script>
 </head>
 <body>
@@ -72,7 +71,8 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta"><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
@@ -125,7 +125,7 @@
       </div>
       <div class="island cfg-out" data-glow>
         <span class="k">The public record</span>
-        <div data-rec="tally"><p class="rec-note">The desk's record starts with its first signal. Every one stays on it, win or loss, decided by live prices.</p></div>
+        <div data-rec="tally"><div class="rec-tally"><div class="rt"><b>—</b><span>win rate, from 5 closed</span></div><div class="rt"><b>1</b><span>won</span></div><div class="rt"><b>1</b><span>lost</span></div><div class="rt is-win"><b>+478.4</b><span>pips net</span></div></div><p class="rec-note">Every FundedLot desk signal that closed in the last 30 days, each decided by live prices. Past results never promise future ones.</p></div>
       </div>
     </div>
   </div>
@@ -138,7 +138,7 @@
       <h2>Regulation in the UK</h2>
       <p>The Financial Conduct Authority (FCA) regulates brokers in the UK, limits leverage on CFDs for retail clients and bans the sale of crypto derivatives to retail clients. Prop firm challenges run under the firm's own terms. FundedLot signals are educational analysis, not investment advice.</p>
     </div>
-    <div class="sig-grid" data-rec="cards" data-n="3"><p class="rec-empty">No signal from the desk yet. Each one shows here with its entry, stop, targets and result once it closes. Turn on signal alerts in the app to hear the moment one posts.</p></div>
+    <div class="sig-grid" data-rec="cards" data-n="3"><article class="sig-card" data-cat="metals"><header><b>Gold</b><span class="side is-buy">BUY</span><time datetime="2026-12-04T03:12:09.532Z">4 Dec, 03:12 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3695.75</dd></div><div class="stop hit"><dt>Stop</dt><dd>3663.21</dd></div><div class=""><dt>TP1</dt><dd>3710.00</dd></div><div class=""><dt>TP2</dt><dd>3748.25</dd></div><div class=""><dt>TP3</dt><dd>3778.25</dd></div></dl><footer><span class="oc is-loss">Stop</span><span class="mv">−325.4 pips</span></footer></article><article class="sig-card" data-cat="forex"><header><b>Gold</b><span class="side is-sell">SELL</span><time datetime="2026-11-25T10:29:10.120Z">25 Nov, 10:29 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3533.07</dd></div><div class="stop"><dt>Stop</dt><dd>3563.02</dd></div><div class="hit"><dt>TP1</dt><dd>3516.07 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP2</dt><dd>3480.57 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP3</dt><dd>3452.69 <i aria-label="reached">✓</i></dd></div></dl><footer><span class="oc is-win">TP3 hit</span><span class="mv">+803.8 pips</span></footer></article></div>
   </div>
 </section>
 
@@ -294,7 +294,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F5F1E8' : '#0D0D0C';
+    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -337,6 +337,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=b2d5f17c" defer></script>
+<script src="/assets/fl.js?v=4d0f5543" defer></script>
 </body>
 </html>

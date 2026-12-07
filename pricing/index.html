@@ -10,6 +10,7 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
+<meta name="theme-color" content="#F6F6F2">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
@@ -21,10 +22,9 @@
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#000000');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
 })();
 </script>
-<meta name="theme-color" content="#F5F1E8">
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -46,9 +46,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=603e67fa">
+<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Who is Whop?","acceptedAnswer":{"@type":"Answer","text":"Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account."}},{"@type":"Question","name":"Why is the price not on this page?","acceptedAnswer":{"@type":"Answer","text":"The App Store and Google Play set the price in your own currency, and the app shows it before you confirm. Showing one dollar figure here would be wrong for most of the world."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Sign in and save your plan here, then join in the app. On an Android phone the button opens Google Play; on an iPhone it opens the App Store."}},{"@type":"Question","name":"How do I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service ."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership."}},{"@type":"Question","name":"Am I buying a funded account?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.fundedlot.com/pricing/"}]}]</script>
 </head>
 <body>
@@ -72,7 +71,8 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/" aria-current="page">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta"><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
@@ -145,16 +145,16 @@
         <a class="btn btn-volt" href="/download/" data-get-app data-whop-off>Join in the app</a>
       </div>
     </div>
-    <p class="price-note" data-whop-off>Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency. Cancel any time in your store's subscriptions.</p>
-    <p class="price-note" data-whop hidden>Pay on the web through Whop, or in the app through the App Store or Google Play. It is one membership on one FundedLot account: whichever way you pay, the app, the website and the Telegram room open for you. Cancel a web payment in your Whop account and an app payment in your store's subscriptions.</p>
+    <p class="price-note" data-whop-off>A membership is a subscription: never a deposit, never trading capital. Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency. Cancel any time in your store's subscriptions.</p>
+    <p class="price-note" data-whop hidden>A membership is a subscription: never a deposit, never trading capital. Pay on the web through Whop, or in the app through the App Store or Google Play. It is one membership on one FundedLot account: whichever way you pay, the app, the website and the Telegram room open for you. Cancel a web payment in your Whop account and an app payment in your store's subscriptions.</p>
   </div>
 </section>
 
 <section class="section firms-band" id="firms"><div class="container">
   <div class="section-head center">
-    <span class="eyebrow">Works with every prop firm</span>
-    <h2>We help you pass the challenge at your firm.</h2>
-    <p>Practice free on the same rules, then trade our signals sized to your firm's daily and max loss, with a mentor checking every step. Any firm, any platform.</p>
+    <span class="eyebrow">Prepare for the firm you choose</span>
+    <h2>Practice under your firm's published rules.</h2>
+    <p>Practice free on the same rules, then size our signals to your firm's daily and max loss, with a 1:1 mentor for members. Any firm, any platform. No firm is a partner: these are the published rules we size for.</p>
   </div>
   <ul class="firm-grid" aria-label="Firms our signals are sized for"><li class="firm"><span class="fm" aria-hidden="true">FT</span><b>FTMO</b><small>5% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">FN</span><b>FundedNext</b><small>5% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">T5</span><b>The5ers</b><small>5% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">FP</span><b>FundingPips</b><small>5% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">AC</span><b>Alpha Capital</b><small>5% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">E8</span><b>E8 Markets</b><small>5% daily · 8% max</small></li><li class="firm"><span class="fm" aria-hidden="true">FX</span><b>FXIFY</b><small>4% daily · 10% max</small></li><li class="firm"><span class="fm" aria-hidden="true">MV</span><b>Maven Trading</b><small>4% daily · 8% max</small></li><li class="firm"><span class="fm" aria-hidden="true">BG</span><b>Blue Guardian</b><small>4% daily · 8% max</small></li><li class="firm"><span class="fm" aria-hidden="true">MF</span><b>MyFundedFX</b><small>5% daily · 8% max</small></li><li class="firm"><span class="fm" aria-hidden="true">TS</span><b>Topstep</b><small>futures · trailing</small></li><li class="firm"><span class="fm" aria-hidden="true">AT</span><b>Apex Trader Funding</b><small>futures · trailing</small></li><li class="firm any"><span class="fm" aria-hidden="true">+</span><b>Any other firm</b><small>tell us its rules</small></li></ul>
   <ul class="plat-row" aria-label="Platforms members trade on"><li>MetaTrader 5</li><li>MetaTrader 4</li><li>cTrader</li><li>DXtrade</li><li>Match-Trader</li><li>TradeLocker</li><li>TradingView</li><li>NinjaTrader</li><li>Tradovate</li><li>Rithmic</li></ul>
@@ -373,7 +373,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F5F1E8' : '#0D0D0C';
+    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -416,6 +416,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=b2d5f17c" defer></script>
+<script src="/assets/fl.js?v=4d0f5543" defer></script>
 </body>
 </html>

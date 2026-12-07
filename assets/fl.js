@@ -524,6 +524,10 @@
       label.textContent = u ? 'My plan' : 'Sign in';
       label.parentElement.setAttribute('aria-label', u ? 'My plan' : 'Sign in');
     });
+    // A returning visitor gets "Open workspace" (/app/) in place of the sign-up path.
+    document.querySelectorAll('[data-auth-in]').forEach(function (el) { el.hidden = !u; });
+    document.querySelectorAll('[data-auth-out]').forEach(function (el) { el.hidden = !!u; });
+    html.setAttribute('data-auth', u ? 'in' : 'out');
   }
 
   /* Video posters load only when the video comes near the screen. */
@@ -622,9 +626,9 @@
       '<div class="rp-stage"><div class="rp-lines"></div><svg class="rp-svg" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="rp-area"/><path class="rp-path"/></svg><span class="rp-dot"></span><div class="rp-toasts" aria-live="polite"></div></div>' +
       '<div class="rp-foot"><button type="button" class="rp-play" aria-label="Play">▶</button>' +
       '<input type="range" class="rp-scrub" min="0" max="1000" value="0" aria-label="Replay position">' +
-      '<div class="rp-pnl"><span class="rp-on">On $100K</span><b class="rp-money">+$0</b><small class="rp-lots"></small></div>' +
+      '<div class="rp-pnl"><span class="rp-on">If sized on $100K</span><b class="rp-money">+$0</b><small class="rp-lots"></small></div>' +
       '<button type="button" class="rp-next">Next signal →</button></div>' +
-      '<p class="rp-note">Real entry, stop, targets, the times they were reached and the close, from the desk\'s record. The line between them is drawn, not tick data. Sized at 0.5% risk.</p>');
+      '<p class="rp-note">Real entry, stop, targets, the times they were reached and the close, from the desk\'s record. The line between them is drawn, not tick data. The money is hypothetical: what a 0.5% risk position on that account size would have made or lost, not anyone\'s real result.</p>');
     var $ = function (s) { return root.querySelector(s); };
     var lines = $('.rp-lines'), path = $('.rp-path'), area = $('.rp-area'), dot = $('.rp-dot'), toasts = $('.rp-toasts');
     var lo, hi, levelEls = {};
@@ -697,7 +701,7 @@
       var m = $('.rp-money');
       m.textContent = money(pnl);
       m.className = 'rp-money ' + (pnl > 0 ? 'is-win' : pnl < 0 ? 'is-loss' : '');
-      $('.rp-on').textContent = 'On $' + (size / 1000) + 'K';
+      $('.rp-on').textContent = 'If sized on $' + (size / 1000) + 'K';
       $('.rp-lots').textContent = (Math.round(lots() * 100) / 100) + (sig.category === 'crypto' ? ' coins' : ' lots');
       $('.rp-scrub').value = Math.round(prog * 1000);
       root.classList.toggle('is-done', done);
@@ -910,7 +914,6 @@
     getBar();
     accountButtons(FL.auth.user());
     FL.auth.onChange(accountButtons);
-    html.setAttribute('data-auth', FL.auth.user() ? 'in' : 'out');
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('[data-signin]');
       if (!a || FL.auth.user()) return;
