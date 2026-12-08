@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"DefinedTerm","name":"Swap fee","description":"The overnight financing charge or credit applied to a leveraged position held past the daily rollover.","url":"https://www.fundedlot.com/glossary/swap-fee/","inDefinedTermSet":{"@type":"DefinedTermSet","name":"FundedLot Trading Glossary","url":"https://www.fundedlot.com/glossary/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://www.fundedlot.com/glossary/"},{"@type":"ListItem","position":3,"name":"Swap fee","item":"https://www.fundedlot.com/glossary/swap-fee/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -91,13 +98,18 @@
 
 <main id="main">
 
-<div class="container">
+<div class="page-hero ph-article ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="night" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="2" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/glossary/">Glossary</a><span class="sep">/</span><span>Swap fee</span></nav>
-  <div class="article-head">
-    <h1>Swap fee</h1>
-    <div class="article-meta"><span class="chip">Trading basics</span><span>Trading glossary</span></div>
+  <div class="article-head has-rail">
+    <div class="article-head-text">
+      <span class="eyebrow">Trading basics</span>
+      <h1>Swap fee</h1>
+      <div class="article-meta"><span>Trading glossary</span></div>
+    </div>
   </div>
-  <div class="article-layout"><div class="prose">
+</div></div>
+<div class="container">
+  <div class="article-layout has-rail"><div class="prose">
   <div class="term-def"><b>Definition.</b> The overnight financing charge or credit applied to a leveraged position held past the daily rollover.</div>
 <p class="lede"><strong>A swap fee</strong> — also called rollover — is the overnight financing charge, occasionally a credit, applied to a leveraged position held past the daily rollover time.</p>
 <p>The fee exists because a leveraged position is carried on borrowed exposure (see <a href="/glossary/leverage/">leverage</a> and <a href="/glossary/margin/">margin</a>). In forex the swap reflects the interest-rate gap between the two currencies in the pair: holding the higher-yielding side can in principle earn a credit, though broker markup means many retail positions pay in both directions. Index and metal CFDs charge a financing rate on the position's value. Rollover is conventionally 5pm New York time, and most brokers apply a triple swap once a week — typically Wednesday for forex — to account for weekend settlement.</p>
@@ -115,8 +127,19 @@
   </div>
   <a class="btn btn-green" href="/signals/">See the signals</a>
 </div>
-  </div></div>
+  </div>
+  <aside class="article-rail" aria-label="Practice what you read">
+  <div class="rail-card">
+    <span class="etok ptile twin rail-pic"><img class="for-dark" src="/assets/print/practice-d-640.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/practice-l-640.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span>
+    <b>Practise the rule before it costs you</b>
+    <p>Practice challenges on virtual funds, with a profit target, a daily loss limit and a maximum loss checked on every price.</p>
+    <a class="btn btn-volt" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
+    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open workspace</a>
+    <a class="rail-link" href="/signals/">See the signals →</a>
+  </div>
+</aside></div>
 </div>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -125,11 +148,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -240,7 +263,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -283,6 +306,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

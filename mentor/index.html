@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot Mentorship","serviceType":"Trading signals and mentorship","description":"FundedLot Mentorship: signals with entry, stop and three targets sized to your account and firm rules, a 1:1 mentor with a monthly review, an AI coach, and a money-back guarantee. Join in the app.","url":"https://www.fundedlot.com/mentor/","areaServed":"Worldwide","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does FundedLot Mentorship include?","acceptedAnswer":{"@type":"Answer","text":"Live signals with an entry, a stop and three targets, sized to your account and your firm's rules; a mentor 1:1 in chat with a monthly review; the pass tracker; the AI coach; the full Mistake Lab with the Risk Guard on every order; and no ads. One membership, monthly or yearly."}},{"@type":"Question","name":"How much does it cost, and where do I pay?","acceptedAnswer":{"@type":"Answer","text":"On the web, the pricing page shows the monthly and yearly price and takes the payment through Whop (card, Apple Pay or Google Pay). In the app, the App Store or Google Play shows the price in your currency. One membership either way; cancel any time and access runs to the end of the paid period."}},{"@type":"Question","name":"How much does it cost, and where do I pay?","acceptedAnswer":{"@type":"Answer","text":"The price shows in the app, in your own currency, set by the App Store or Google Play. You pay there, monthly or yearly. Cancel any time from your store's subscriptions, and access runs to the end of the paid period."}},{"@type":"Question","name":"How does the money-back guarantee work?","acceptedAnswer":{"@type":"Answer","text":"Follow the plan for the guarantee period: take the signals at the size the app gives you, stay inside your firm's rules on the account you told us about, and do your monthly review with your mentor. If you have not passed by then, ask for your money back in the app. We check the conditions and answer within 7 days."}},{"@type":"Question","name":"Do I need Telegram?","acceptedAnswer":{"@type":"Answer","text":"No. Every signal and update reaches the app with a notification. The Telegram room adds the signals as they post and the members' group; the app gives members a one-time invite."}},{"@type":"Question","name":"Can I fill my plan on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in on fundedlot.com with the email you use in the app, fill your plan, and the app reads it. You can change it any time, here or in the app."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Signals are educational market analysis. You decide whether to trade, where and at what size, on your own account. Nothing here promises funding, payouts or profit, and trading involves substantial risk of loss."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Mentorship","item":"https://www.fundedlot.com/mentor/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/" aria-current="page">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,7 +97,7 @@
 </header>
 
 <main id="main">
-<section class="sg-hero"><div class="container">
+<section class="sg-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="20" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Mentorship</span></nav>
   <div class="sg-hero-grid">
     <div>
@@ -104,7 +111,6 @@
       <ul class="sg-trust"><li>Money-back guarantee</li><li>Cancel any time</li><li>App &amp; Telegram</li></ul>
     </div>
     <div class="island cfg-out" data-glow>
-      <div class="mk-hero-art"><img src="/assets/art/chip.webp" width="320" height="320" alt="" decoding="async"></div>
       <span class="k">In the membership</span>
       <h3>Everything, one price</h3>
       <div class="cfg-lines">
@@ -156,6 +162,27 @@
 </section>
 
 <section class="section well">
+  <div class="container">
+    <div class="ws-row">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">The mentor room</span>
+        <h2>A real person on the other side</h2>
+        <p>Members write to the mentor room from the app or from the web workspace: a setup you are unsure of, a rule you keep breaking, a trade that went wrong. A person reads it and answers.</p>
+        <ul class="ws-ticks">
+          <li>Your plan, your firm's limits and your trades are in front of the mentor</li>
+          <li>Replies within a day</li>
+          <li>A monthly review of how you are trading</li>
+        </ul>
+      </div>
+      <figure class="ws-shot reveal">
+        <picture><source type="image/avif" srcset="/assets/desk/ws-mentor-640.avif 640w, /assets/desk/ws-mentor-960.avif 960w, /assets/desk/ws-mentor-1632.avif 1632w" sizes="(max-width: 1000px) 92vw, 620px"><img src="/assets/desk/ws-mentor-960.webp" srcset="/assets/desk/ws-mentor-640.webp 640w, /assets/desk/ws-mentor-960.webp 960w, /assets/desk/ws-mentor-1632.webp 1632w" sizes="(max-width: 1000px) 92vw, 620px" width="1632" height="1312" alt="The mentor room in the workspace: a chat with the FundedLot mentor and starter questions about a setup, a trade review, sizing and the daily limit." loading="lazy" decoding="async"></picture>
+        <figcaption>The mentor room in the web workspace, on a test account.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">The record</span>
@@ -244,9 +271,6 @@
 <section class="section well">
   <div class="container">
     <div class="cta-panel reveal" data-glow>
-      <div class="cta-art" aria-hidden="true">
-        <img src="/assets/heroart/hero_ascent.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-      </div>
       <h2>Build your plan, then join in the app</h2>
       <p>Sign in here and save your firm, size and rules. Join FundedLot Mentorship in the app, and every signal arrives sized to them.</p>
       <div class="sg-ctas" style="justify-content:center;margin-bottom:26px"><a class="btn btn-volt btn-lg" href="/account/" data-signin data-next="/account/">Sign in &amp; build my plan</a></div>
@@ -258,6 +282,7 @@
     </div>
   </div>
 </section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -266,11 +291,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -381,7 +406,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -424,6 +449,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

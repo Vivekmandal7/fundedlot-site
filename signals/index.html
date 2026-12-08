@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot trading signals","serviceType":"Trading signals and mentorship","description":"Trading signals with entry, stop loss and three targets on forex, gold, indices and crypto, sized to your account and prop firm rules on any platform. Public record, app and Telegram.","url":"https://www.fundedlot.com/signals/","areaServed":"Worldwide","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a FundedLot signal contain?","acceptedAnswer":{"@type":"Answer","text":"A market, a direction, an entry, a stop loss and three take-profit targets (TP1, TP2, TP3), with the reasoning in plain words. Updates follow when a target is reached or the stop moves. In the app, each signal also shows the lot size for your own account."}},{"@type":"Question","name":"Which markets do the signals cover?","acceptedAnswer":{"@type":"Answer","text":"The desk posts on forex pairs, majors and crosses, on gold and silver, on the Dow, the Nasdaq 100 and the S&amp;P 500, and on crypto such as Bitcoin, Ethereum and Solana, whenever it has a clean setup. The mentor's signals and your plan can take in any market worldwide, India and Japan included."}},{"@type":"Question","name":"Which trading platforms can I use?","acceptedAnswer":{"@type":"Answer","text":"Any. MT4, MT5, cTrader, DXtrade, Match-Trader, TradeLocker, TradingView, NinjaTrader, Tradovate, or any broker or exchange. A signal is a set of prices you place yourself; FundedLot never connects to your trading account."}},{"@type":"Question","name":"How is the lot size worked out?","acceptedAnswer":{"@type":"Answer","text":"From your account size and your risk per trade, divided by the distance from entry to stop. The app then caps it so one full stop never uses more than a quarter of your firm's daily loss limit or a tenth of its max loss, and rounds down, never up. The calculator on this page runs the same arithmetic."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. On the pricing page , sign in and pay through Whop with a card, Apple Pay or Google Pay; the membership opens in the app on the same account. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The website is for your account and your plan. The subscription, FundedLot Mentorship, is bought in the app, monthly or yearly, through the App Store or Google Play, in your own currency. On a phone, every \"Get the app\" button on this site opens your store directly."}},{"@type":"Question","name":"What is free?","acceptedAnswer":{"@type":"Answer","text":"Signing in and saving your plan, the public signal record on this site and in the app, the sizing calculator, free prop firm challenge practice on virtual funds, and the lessons. Live signals, the mentor, the AI coach and the full Mistake Lab come with the subscription."}},{"@type":"Question","name":"Are the results real?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each signal posts at the live price before the move, never after it, and a tracker follows it on 1-minute bars to a target or the stop; a result the desk closes by hand says so. Losses stay on the record next to the wins, and a signal taken down after it traded still counts. A past record never promises future results."}},{"@type":"Question","name":"Does my prop firm allow signals?","acceptedAnswer":{"@type":"Answer","text":"Most firms allow you to trade your own decisions from any analysis, and many forbid copy trading, shared accounts or trading tools run by someone else. With FundedLot you read the signal and place the trade yourself, at your own size. Check your firm's rules on third-party signals before you start."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Signals are educational market analysis. You decide whether to trade, where and at what size. Trading involves substantial risk of loss."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Signals","item":"https://www.fundedlot.com/signals/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,7 +97,7 @@
 </header>
 
 <main id="main">
-<section class="sg-hero"><div class="container">
+<section class="sg-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="ember" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="16" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container">
   <div class="sg-hero-grid">
     <div>
       <span class="eyebrow volt">FundedLot signals</span>
@@ -102,36 +109,16 @@
       </div>
       <ul class="sg-trust"><li>Public record</li><li>Any platform</li><li>Money-back guarantee</li><li>Pay in the app</li></ul>
     </div>
-    <figure class="island term" data-glow style="margin:0">
-      <div class="term-head"><b>AUD/USD</b><span class="side is-buy">BUY</span><span class="oc is-win">TP2 hit</span></div>
-      <svg viewBox="0 0 440 252" role="img" aria-label="An example chart of an AUD/USD buy signal: entry 0.70193, stop 0.70134, first and second targets reached">
-        <g class="wks">
-          <line class="wk up" x1="24" y1="178" x2="24" y2="205"/><line class="wk up" x1="41" y1="165" x2="41" y2="190"/><line class="wk up" x1="58" y1="152" x2="58" y2="175"/><line class="wk up" x1="75" y1="140" x2="75" y2="165"/><line class="wk up" x1="92" y1="132" x2="92" y2="153"/><line class="wk" x1="109" y1="137" x2="109" y2="158"/><line class="wk" x1="126" y1="148" x2="126" y2="168"/><line class="wk" x1="143" y1="156" x2="143" y2="176"/><line class="wk" x1="160" y1="166" x2="160" y2="184"/><line class="wk up" x1="177" y1="170" x2="177" y2="186"/><line class="wk" x1="194" y1="172" x2="194" y2="190"/><line class="wk up" x1="211" y1="166" x2="211" y2="188"/>
-        </g>
-        <g>
-          <rect class="cd up" x="19.5" y="185" width="9" height="15" rx="1.5"/><rect class="cd up" x="36.5" y="170" width="9" height="16" rx="1.5"/><rect class="cd up" x="53.5" y="160" width="9" height="11" rx="1.5"/><rect class="cd up" x="70.5" y="148" width="9" height="12" rx="1.5"/><rect class="cd up" x="87.5" y="140" width="9" height="9" rx="1.5"/><rect class="cd" x="104.5" y="141" width="9" height="11" rx="1.5"/><rect class="cd" x="121.5" y="152" width="9" height="11" rx="1.5"/><rect class="cd" x="138.5" y="160" width="9" height="11" rx="1.5"/><rect class="cd" x="155.5" y="171" width="9" height="7" rx="1.5"/><rect class="cd up" x="172.5" y="174" width="9" height="4" rx="1.5"/><rect class="cd" x="189.5" y="176" width="9" height="7" rx="1.5"/><rect class="cd up" x="206.5" y="170" width="9" height="13" rx="1.5"/>
-        </g>
-        <line class="ln t t3" x1="16" y1="42" x2="432" y2="42"/>
-        <line class="ln t t2" x1="16" y1="85" x2="432" y2="85"/>
-        <line class="ln t t1" x1="16" y1="128.5" x2="432" y2="128.5"/>
-        <line class="ln e" x1="16" y1="172" x2="432" y2="172"/>
-        <line class="ln s" x1="16" y1="215" x2="432" y2="215"/>
-        <g class="tg d5"><text class="tag" x="432" y="36" text-anchor="end" fill="#C9F158">TP3 0.70370</text></g>
-        <g class="tg d4"><text class="tag" x="432" y="79" text-anchor="end" fill="#C9F158">TP2 0.70311</text></g>
-        <g class="tg d3"><text class="tag" x="432" y="122.5" text-anchor="end" fill="#C9F158">TP1 0.70252</text></g>
-        <g class="tg d1"><text class="tag" x="432" y="166" text-anchor="end" fill="#F2F3EE">ENTRY 0.70193</text></g>
-        <g class="tg d2"><text class="tag" x="432" y="233" text-anchor="end" fill="#FF5F5C">STOP 0.70134</text></g>
-        <path class="path" pathLength="1" d="M222 172 C 240 166, 252 150, 268 139 S 290 126, 300 128.5 S 318 142, 330 138 S 352 100, 372 88 S 386 84, 392 85 S 410 112, 428 128.5"/>
-        <text class="tick-ok" x="296" y="120">✓</text>
-        <text class="tick-ok k2" x="388" y="77">✓</text>
-      </svg>
-      <div class="term-foot">
-        <div><span>Entry</span><b>0.70193</b></div>
-        <div><span>Stop</span><b>0.70134</b></div>
-        <div><span>TP2</span><b class="pos">+11.8 pips</b></div>
-      </div>
-      <figcaption class="rec-note">An example of how a signal reads: entry, stop and three targets, each ticked as the price reaches it. The candles are drawn to show the path.</figcaption>
-    </figure>
+    <div>
+      <figure class="ph-shot is-card">
+        <picture>
+          <source type="image/avif" srcset="/assets/desk/signal-card-420.avif 420w, /assets/desk/signal-card-640.avif 640w, /assets/desk/signal-card-840.avif 840w" sizes="(max-width: 899px) 86vw, 430px">
+          <img src="/assets/desk/signal-card-640.webp" srcset="/assets/desk/signal-card-420.webp 420w, /assets/desk/signal-card-640.webp 640w, /assets/desk/signal-card-840.webp 840w" sizes="(max-width: 899px) 86vw, 430px" width="840" height="1009" decoding="async" fetchpriority="high"
+            alt="A signal card in the FundedLot web workspace: EUR/USD long with its entry, its stop and two targets, each target marked with how many times the risk it pays.">
+        </picture>
+        <figcaption>The signal card in the web workspace, on a test account: an example of the layout, not a live call.</figcaption>
+      </figure>
+    </div>
   </div>
 </div></section>
 
@@ -224,12 +211,12 @@
       <p>The desk posts on four markets with a public record. For anything else, from India's NIFTY to a Tokyo stock, tell the mentor in your plan: every signal is sized for your account, in lots where the app prices the market and in dollars per point where it does not.</p>
     </div>
     <div class="mk-grid">
-      <a class="mk" href="/signals/forex/"><span class="badge">Public record</span><img src="/assets/art/candles.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Forex</h3><p>Majors and crosses, sized in lots.</p><span class="syms">EUR/USD · GBP/USD · USD/JPY · AUD/USD · USD/CAD</span><span class="go">Forex signals →</span></a>
-      <a class="mk" href="/signals/gold/"><span class="badge">Public record</span><img src="/assets/art/gold.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Gold &amp; silver</h3><p>Sized for gold's wide stops.</p><span class="syms">XAU/USD · XAG/USD</span><span class="go">Gold signals →</span></a>
-      <a class="mk" href="/signals/indices/"><span class="badge">Public record</span><img src="/assets/art/sphere.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Indices</h3><p>Results in points, sizing in dollars.</p><span class="syms">US30 · NAS100 · SPX500</span><span class="go">Index signals →</span></a>
-      <a class="mk" href="/signals/crypto/"><span class="badge">Public record</span><img src="/assets/art/crypto.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Crypto</h3><p>A stop and three targets on every one.</p><span class="syms">BTC · ETH · SOL</span><span class="go">Crypto signals →</span></a>
-      <a class="mk" href="/prop-firm-signals/"><span class="badge is-mentor">Your rules</span><img src="/assets/art/shield.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Prop firm accounts</h3><p>Sized inside FTMO-style daily and max loss limits.</p><span class="syms">Phase 1 · Phase 2 · Funded</span><span class="go">Prop firm signals →</span></a>
-      <div class="mk"><span class="badge is-mentor">Mentor</span><img src="/assets/art/chip.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><h3>Your market, anywhere</h3><p>India, Japan, Europe, stocks and commodities. Name them in your plan.</p><span class="syms">NIFTY · Nikkei · DAX · stocks</span><a class="go" href="/account/" data-signin data-next="/account/">Add to my plan →</a></div>
+      <a class="mk" href="/signals/forex/"><span class="badge">Public record</span><span class="pcut twin"><img class="for-dark" src="/assets/print/candles-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/candles-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Forex</h3><p>Majors and crosses, sized in lots.</p><span class="syms">EUR/USD · GBP/USD · USD/JPY · AUD/USD · USD/CAD</span><span class="go">Forex signals →</span></a>
+      <a class="mk" href="/signals/gold/"><span class="badge">Public record</span><span class="pcut twin"><img class="for-dark" src="/assets/print/gold-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/gold-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Gold &amp; silver</h3><p>Sized for gold's wide stops.</p><span class="syms">XAU/USD · XAG/USD</span><span class="go">Gold signals →</span></a>
+      <a class="mk" href="/signals/indices/"><span class="badge">Public record</span><span class="pcut twin"><img class="for-dark" src="/assets/print/sphere-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/sphere-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Indices</h3><p>Results in points, sizing in dollars.</p><span class="syms">US30 · NAS100 · SPX500</span><span class="go">Index signals →</span></a>
+      <a class="mk" href="/signals/crypto/"><span class="badge">Public record</span><span class="pcut twin"><img class="for-dark" src="/assets/print/coin-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/coin-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Crypto</h3><p>A stop and three targets on every one.</p><span class="syms">BTC · ETH · SOL</span><span class="go">Crypto signals →</span></a>
+      <a class="mk" href="/prop-firm-signals/"><span class="badge is-mentor">Your rules</span><span class="pcut twin"><img class="for-dark" src="/assets/print/shield-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/shield-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Prop firm accounts</h3><p>Sized inside FTMO-style daily and max loss limits.</p><span class="syms">Phase 1 · Phase 2 · Funded</span><span class="go">Prop firm signals →</span></a>
+      <div class="mk"><span class="badge is-mentor">Mentor</span><span class="pcut twin"><img class="for-dark" src="/assets/print/chip-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/chip-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3>Your market, anywhere</h3><p>India, Japan, Europe, stocks and commodities. Name them in your plan.</p><span class="syms">NIFTY · Nikkei · DAX · stocks</span><a class="go" href="/account/" data-signin data-next="/account/">Add to my plan →</a></div>
     </div>
   </div>
 </section>
@@ -484,6 +471,7 @@
   render();
 })();
 </script>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -492,11 +480,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -607,7 +595,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -650,6 +638,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

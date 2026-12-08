@@ -257,7 +257,7 @@
   var API = meta('fl-api');
   var FKEY = meta('fl-key');
   var STORES = { ios: meta('fl-ios'), android: meta('fl-android') };
-  var LOGO = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9.6" fill="#C9F158"/><path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/><rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/><rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/><rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/></svg>';
+  var LOGO = '<svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="9.6"/><path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/><rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/><rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/><rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/></svg>';
 
   /* ---- which phone, which store ---- */
   var ua = navigator.userAgent || '';
@@ -730,7 +730,7 @@
     }
     function burst() {
       if (REDUCED) return;
-      var colors = ['#C9F158', '#FF4FAE', '#2FD3C6', '#F8E07C', '#8E5CFF'];
+      var colors = ['#FFB800', '#FF4F7B', '#3A5BFF', '#FFE9C4', '#EF6F26'];
       for (var i = 0; i < 14; i++) {
         var s = document.createElement('i');
         s.className = 'rp-spark';

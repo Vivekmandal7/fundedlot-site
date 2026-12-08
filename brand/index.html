@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it \"FundedLot\" or \"Funded Lot\"?","acceptedAnswer":{"@type":"Answer","text":"One word: FundedLot . \"Funded Lot,\" \"Fundedlot\" and \"funded lot app\" all refer to the same product and will all find us — but in writing, use FundedLot."}},{"@type":"Question","name":"Can I use your screenshots and logo in a review or video?","acceptedAnswer":{"@type":"Answer","text":"Yes — editorial use in reviews, articles and videos is welcome, unmodified and with the app clearly identified as an educational simulator. For anything beyond editorial use, ask first via the press kit contact."}},{"@type":"Question","name":"What may I not do with the brand?","acceptedAnswer":{"@type":"Answer","text":"Don't imply we're a prop firm, broker, or that we offer funded accounts or payouts; don't use the brand to promote signals or \"guaranteed pass\" services; don't recolor the mark or set the wordmark in another typeface."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Brand","item":"https://www.fundedlot.com/brand/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,9 +97,15 @@
 </header>
 
 <main id="main">
-<div class="page-hero"><div class="container"><div class="inner">
+<div class="page-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="2" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container"><div class="inner">
   <span class="eyebrow">Brand</span>
-  <img src="/assets/brand/fundedlot-mark.svg" width="140" height="140" alt="" decoding="async" style="margin-bottom:26px">
+  <div class="brand-hero-mark" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
+</svg></div>
   <h1>One word: <span style="color:var(--accent)">FundedLot</span></h1>
   <p class="sub">The name, the mark, the colors, and how to use them. Writing about us, reviewing the app, or telling a friend what to search for — everything you need is on this page.</p>
 </div></div></div>
@@ -102,7 +115,7 @@
     <div class="section-head">
       <span class="eyebrow">The name</span>
       <h2>FundedLot — however you type it, it's us</h2>
-      <p>Officially it's <strong>FundedLot</strong>: one word, capital F, capital L. In the wild we get searched as <strong>funded lot</strong> (two words), <strong>Fundedlot</strong>, <strong>fundedlot app</strong>, and occasionally "the funded lot simulator" — all of those mean this product. If you're writing about us, "FundedLot" is the form to use in text; the wordmark below styles the "lot" in volt lime.</p>
+      <p>Officially it's <strong>FundedLot</strong>: one word, capital F, capital L. In the wild we get searched as <strong>funded lot</strong> (two words), <strong>Fundedlot</strong>, <strong>fundedlot app</strong>, and occasionally "the funded lot simulator" — all of those mean this product. If you're writing about us, "FundedLot" is the form to use in text; the wordmark sets the "lot" in the accent colour.</p>
     </div>
     <div class="cards c2">
       <div class="card reveal">
@@ -122,21 +135,21 @@
     <div class="section-head">
       <span class="eyebrow">Logo</span>
       <h2>The mark and the wordmark</h2>
-      <p>A volt lime square (corner radius ~30%) carrying three ascending black candles. In dark contexts the mark may glow; in light contexts it casts a shadow. Download and use as-is — don't recolor, rotate, outline, or add effects.</p>
+      <p>A rounded square (corner radius about 30%) carrying three ascending candles. In the App Store and on Google Play the app icon is volt lime with black candles. On the website the same mark is printed in the page's own ink: cream on night, ink on paper. Use either as it is: don't redraw, rotate, outline or add effects.</p>
     </div>
     <div class="cards c3">
       <div class="card reveal">
         <h3>App icon / mark</h3>
-        <p>The square mark, for avatars, favicons and app-store contexts.</p>
+        <p>The app icon as the stores show it, for avatars and app-store contexts.</p>
         <p style="margin-top:14px"><a class="link-arrow" href="/assets/brand/fundedlot-mark.svg" download>SVG</a>&nbsp;&nbsp;&nbsp;<a class="link-arrow" href="/assets/brand/fundedlot-icon-1024.png" download>PNG 1024</a>&nbsp;&nbsp;&nbsp;<a class="link-arrow" href="/assets/brand/fundedlot-icon-512.png" download>PNG 512</a></p>
       </div>
       <div class="card reveal">
         <h3>Wordmark</h3>
-        <p>"Funded" in bone (dark) or ink (light) + "lot" in the accent, set in Inter ExtraBold (800) with tight −0.045em tracking. Recreate it with the fonts below or request flat exports via press@.</p>
+        <p>"Funded" in cream (on night) or ink (on paper) and "lot" in the accent, amber on night and riso blue on paper, set in Inter Bold with tight tracking. Recreate it with the fonts below or request flat exports via press@.</p>
       </div>
       <div class="card reveal">
         <h3>Clear space</h3>
-        <p>Keep clear space equal to the height of one candle bar around the mark. Minimum size: 24px. On photography, use the mark on a solid volt or black chip.</p>
+        <p>Keep clear space equal to the height of one candle bar around the mark. Minimum size: 24px. On photography, set the mark on a solid ink or cream chip.</p>
       </div>
     </div>
   </div>
@@ -146,41 +159,54 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Palette &amp; type</span>
-      <h2>Volt Noir and Ink &amp; Lime</h2>
-      <p>Two modes, one system. Dark is cinematic true black with a single volt light source; light is editorial bone paper with deep-lime ink. The accent never fills large background areas.</p>
+      <h2>Two papers, ink, and colour printed in dots</h2>
+      <p>The site is printed, not lit: a night paper and a cream paper, ink for the words, and colour that arrives as halftone plates. Amber is the accent on night and riso blue on paper. Green and red mean a gain and a loss and nothing else.</p>
     </div>
     <div class="bento">
       <div class="bento-card b3 reveal">
-        <span class="tag">Dark · Volt Noir</span>
-        <h3>One light source</h3>
+        <span class="tag">Night</span>
+        <h3>The dark paper</h3>
         <div class="data-rows">
-          <div class="dr"><span>VOLT LIME</span><b class="pos">#C9F158</b></div>
-          <div class="dr"><span>CANVAS</span><b>#000000</b></div>
-          <div class="dr"><span>DISPLAY / BONE</span><b>#F2F3EE</b></div>
-          <div class="dr"><span>MUTED</span><b>#9AA1AA</b></div>
-          <div class="dr"><span>EMBER (LOSS)</span><b class="neg">#FF5F5C</b></div>
+          <div class="dr"><span>NIGHT</span><b><i class="sw" style="background:#0B090C"></i>#0B090C</b></div>
+          <div class="dr"><span>CREAM · TEXT</span><b><i class="sw" style="background:#FFF4ED"></i>#FFF4ED</b></div>
+          <div class="dr"><span>AMBER · ACCENT</span><b><i class="sw" style="background:#FFB800"></i>#FFB800</b></div>
+          <div class="dr"><span>GAIN</span><b><i class="sw" style="background:#3CC796"></i>#3CC796</b></div>
+          <div class="dr"><span>LOSS</span><b><i class="sw" style="background:#FF7086"></i>#FF7086</b></div>
         </div>
       </div>
       <div class="bento-card b3 reveal">
-        <span class="tag">Light · Ink &amp; Lime</span>
-        <h3>Shadows, not glow</h3>
+        <span class="tag">Paper</span>
+        <h3>The light paper</h3>
         <div class="data-rows">
-          <div class="dr"><span>DEEP LIME INK</span><b class="pos">#5E8A14</b></div>
-          <div class="dr"><span>CANVAS / BONE</span><b>#F4F4F0</b></div>
-          <div class="dr"><span>INK</span><b>#101109</b></div>
-          <div class="dr"><span>BODY</span><b>#5A5D52</b></div>
-          <div class="dr"><span>WARM RED (LOSS)</span><b class="neg">#C4453E</b></div>
+          <div class="dr"><span>PAPER</span><b><i class="sw" style="background:#F6F1E7"></i>#F6F1E7</b></div>
+          <div class="dr"><span>INK · TEXT</span><b><i class="sw" style="background:#14100E"></i>#14100E</b></div>
+          <div class="dr"><span>RISO BLUE · ACCENT</span><b><i class="sw" style="background:#2A45FF"></i>#2A45FF</b></div>
+          <div class="dr"><span>GAIN</span><b><i class="sw" style="background:#0B7A53"></i>#0B7A53</b></div>
+          <div class="dr"><span>LOSS</span><b><i class="sw" style="background:#C2273F"></i>#C2273F</b></div>
         </div>
       </div>
       <div class="bento-card b6 reveal">
         <span class="tag">Typography</span>
         <h3>Inter + IBM Plex Mono</h3>
-        <p>Headlines, UI and prose are set in <strong>Inter</strong> (400–800, optical sizing on) at large sizes with tight tracking. Every number, price, percentage and timestamp is set in <strong>IBM Plex Mono</strong> (400–600) — prose is never mono, numbers are never not. Both are open-source Google Fonts.</p>
+        <p>Headlines, buttons, prose and the big figures are set in <strong>Inter</strong> (400–800) with tight tracking and tabular numerals. Small labels, times and the figures in tables are set in <strong>IBM Plex Mono</strong> (400–600). Both are open-source.</p>
       </div>
     </div>
-    <div class="art-band twin reveal" aria-hidden="true">
-      <img class="for-dark" src="/assets/heroart/hero_wide_terminal.webp" width="1200" height="900" alt="" decoding="async" style="aspect-ratio:2/1;object-fit:cover;object-position:70% 32%">
-      <img class="for-light" src="/assets/heroart/hero_wide_terminal_light.webp" width="1200" height="900" alt="" decoding="async" style="aspect-ratio:2/1;object-fit:cover;object-position:70% 32%">
+    <div class="section-head" style="margin-top:clamp(48px,6vw,80px)">
+      <span class="eyebrow">The plates</span>
+      <h2>Ten halftone plates</h2>
+      <p>Each plate is a ramp of five inks, from its paper to its heaviest colour, printed through one dot screen. A page takes one plate for its head band and the same one for its closing band.</p>
+    </div>
+    <div class="plate-set reveal" aria-hidden="true">
+      <figure><canvas data-ht="sun" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="3" data-ht-speed=".4"></canvas><figcaption>Sun</figcaption></figure>
+      <figure><canvas data-ht="ember" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="5" data-ht-speed=".4"></canvas><figcaption>Ember</figcaption></figure>
+      <figure><canvas data-ht="tide" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="7" data-ht-speed=".4"></canvas><figcaption>Tide</figcaption></figure>
+      <figure><canvas data-ht="riso" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="9" data-ht-speed=".4"></canvas><figcaption>Riso</figcaption></figure>
+      <figure><canvas data-ht="cyan" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="11" data-ht-speed=".4"></canvas><figcaption>Cyan</figcaption></figure>
+      <figure><canvas data-ht="night" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="13" data-ht-speed=".4"></canvas><figcaption>Night</figcaption></figure>
+      <figure><canvas data-ht="sage" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="15" data-ht-speed=".4"></canvas><figcaption>Sage</figcaption></figure>
+      <figure><canvas data-ht="forest" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="17" data-ht-speed=".4"></canvas><figcaption>Forest</figcaption></figure>
+      <figure><canvas data-ht="dusk" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="19" data-ht-speed=".4"></canvas><figcaption>Dusk</figcaption></figure>
+      <figure><canvas data-ht="dawn" data-ht-cell="6" data-ht-zoom="1.15" data-ht-seed="21" data-ht-speed=".4"></canvas><figcaption>Dawn</figcaption></figure>
     </div>
   </div>
 </section>
@@ -207,6 +233,7 @@
     </div>
   </div>
 </section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -215,11 +242,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -330,7 +357,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -373,6 +400,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"FundedLot Blog","url":"https://www.fundedlot.com/blog/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Do You Need a Mentor to Pass a Prop Firm Evaluation?","url":"https://www.fundedlot.com/blog/do-you-need-a-mentor-to-pass-a-prop-firm-evaluation/"},{"@type":"ListItem","position":2,"name":"How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip","url":"https://www.fundedlot.com/blog/how-to-pass-a-prop-firm-evaluation/"},{"@type":"ListItem","position":3,"name":"Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different","url":"https://www.fundedlot.com/blog/prop-firm-phase-2-guide/"},{"@type":"ListItem","position":4,"name":"Trailing Drawdown: Why It Ends More Accounts Than Any Other Rule","url":"https://www.fundedlot.com/blog/trailing-drawdown-survival-guide/"},{"@type":"ListItem","position":5,"name":"Why Prop Firm Payouts Get Denied: 9 Clauses to Read First","url":"https://www.fundedlot.com/blog/payout-denied-reasons/"},{"@type":"ListItem","position":6,"name":"How to Choose a Prop Firm: A Skeptic's Guide","url":"https://www.fundedlot.com/blog/how-to-choose-a-prop-firm/"},{"@type":"ListItem","position":7,"name":"5 Ways to Practice Trading Without Risking Money (Ranked)","url":"https://www.fundedlot.com/blog/practice-trading-without-risking-money/"},{"@type":"ListItem","position":8,"name":"News Trading Rules at Prop Firms: What Is Restricted and Why","url":"https://www.fundedlot.com/blog/news-trading-rules-prop-firms/"},{"@type":"ListItem","position":9,"name":"Position Sizing for a Daily Loss Limit: The Exact Math","url":"https://www.fundedlot.com/blog/position-sizing-daily-loss-limit/"},{"@type":"ListItem","position":10,"name":"Futures vs Forex Prop Firms: Rules, Costs, and Which Fits You","url":"https://www.fundedlot.com/blog/futures-vs-forex-prop-firms/"},{"@type":"ListItem","position":11,"name":"The Pre-Challenge Checklist: 21 Things to Verify Before You Pay","url":"https://www.fundedlot.com/blog/prop-firm-challenge-checklist/"},{"@type":"ListItem","position":12,"name":"17 Prop Firm Challenge Tips That Actually Move the Needle","url":"https://www.fundedlot.com/blog/prop-firm-challenge-tips/"},{"@type":"ListItem","position":13,"name":"How to Keep a Trading Journal That Actually Changes Behaviour","url":"https://www.fundedlot.com/blog/trading-journal-guide/"},{"@type":"ListItem","position":14,"name":"Are Prop Firm Challenges Worth It in 2026? An Honest Assessment","url":"https://www.fundedlot.com/blog/are-prop-firms-worth-it/"},{"@type":"ListItem","position":15,"name":"The Real Cost of a Prop Firm Challenge (It Is Not the Fee)","url":"https://www.fundedlot.com/blog/prop-firm-challenge-cost/"},{"@type":"ListItem","position":16,"name":"How Long Does It Take to Pass a Prop Firm Challenge?","url":"https://www.fundedlot.com/blog/how-long-to-pass-a-prop-firm-challenge/"},{"@type":"ListItem","position":17,"name":"How Prop Firm Payouts Work: Splits, Schedules, and Denials","url":"https://www.fundedlot.com/blog/how-prop-firm-payouts-work/"},{"@type":"ListItem","position":18,"name":"Seven Mistakes That End Evaluation Accounts, With Their Dollar Costs","url":"https://www.fundedlot.com/blog/mistakes-that-blow-evaluation-accounts/"},{"@type":"ListItem","position":19,"name":"Consistency Rule in Prop Firms: How It Works + Calculator","url":"https://www.fundedlot.com/blog/consistency-rules-explained/"},{"@type":"ListItem","position":20,"name":"Paper Trading vs Demo vs Challenge Conditions: What Each Actually Trains","url":"https://www.fundedlot.com/blog/paper-trading-vs-demo-vs-live/"},{"@type":"ListItem","position":21,"name":"One-Step vs Two-Step Prop Firm Challenges: Which Fits You?","url":"https://www.fundedlot.com/blog/one-step-vs-two-step-challenges/"},{"@type":"ListItem","position":22,"name":"Risk Management That Survives Prop Firm Rules: A Practical System","url":"https://www.fundedlot.com/blog/risk-management-for-funded-traders/"},{"@type":"ListItem","position":23,"name":"Prop Firm Drawdown Rules: Daily, Static, Trailing & EOD Explained","url":"https://www.fundedlot.com/blog/drawdown-types-explained/"},{"@type":"ListItem","position":24,"name":"How to Practice a Prop Firm Challenge Before Paying for One","url":"https://www.fundedlot.com/blog/practice-prop-firm-challenges-free/"},{"@type":"ListItem","position":25,"name":"Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets","url":"https://www.fundedlot.com/blog/prop-firm-rules-explained/"},{"@type":"ListItem","position":26,"name":"Why Most Traders Fail Prop Firm Challenges (and the Fix for Each Cause)","url":"https://www.fundedlot.com/blog/why-traders-fail-prop-firm-challenges/"},{"@type":"ListItem","position":27,"name":"What Is a Prop Firm Challenge? How It Works, Rules & Cost (2026)","url":"https://www.fundedlot.com/blog/what-is-a-prop-firm-challenge/"}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.fundedlot.com/blog/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/" aria-current="page">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -91,206 +98,259 @@
 
 <main id="main">
 
-<div class="page-hero"><div class="container"><div class="inner">
+<div class="page-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="night" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="20" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container"><div class="inner">
   <span class="eyebrow">The FundedLot blog</span>
   <h1>Learn the rules before they cost you</h1>
   <p class="sub">Plain-English guides to prop-firm challenges, evaluation rules, risk management, and the mistakes that end accounts — written so you can practice them, not just read them.</p>
 </div></div></div>
 <section class="section"><div class="container">
   <a class="post-featured" href="/blog/do-you-need-a-mentor-to-pass-a-prop-firm-evaluation/">
-    <div>
+    <div class="pf-text">
       <span class="cat">Psychology · Latest</span>
       <h2>Do You Need a Mentor to Pass a Prop Firm Evaluation?</h2>
       <p>An honest test for paid trading rooms and mentorship: who actually benefits, what a trustworthy room looks like (zones, posted outcomes, a denominator), and the red flags that cost traders their evaluations.</p>
       <div class="meta">21 October 2026 · 7 min read</div>
     </div>
-    <div class="art"><img class="etok etok-featured" src="/assets/editorial/psychology.webp" width="220" height="220" alt="" loading="lazy" decoding="async"></div>
+    <div class="pf-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/mentor-d-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/mentor-l-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></span></div>
   </a>
   <div class="post-grid">
     <a class="post-card" href="/blog/how-to-pass-a-prop-firm-evaluation/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip</h3>
-      <p>A step-by-step plan for passing a prop firm evaluation: turn the rules into three numbers, size from the daily limit, run one session a day, and know when to get a second pair of eyes.</p>
-      <span class="meta">21 October 2026 · 8 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/strategy-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/strategy-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip</h3>
+        <p>A step-by-step plan for passing a prop firm evaluation: turn the rules into three numbers, size from the daily limit, run one session a day, and know when to get a second pair of eyes.</p>
+        <span class="meta">21 October 2026 · 8 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/prop-firm-phase-2-guide/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different</h3>
-      <p>Phase 2 (verification) has a smaller target, the same loss rules and often no deadline — and a failure rate that surprises traders who sailed through Phase 1. Here is what changes and how to trade it.</p>
-      <span class="meta">21 October 2026 · 7 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/challenge-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/challenge-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different</h3>
+        <p>Phase 2 (verification) has a smaller target, the same loss rules and often no deadline — and a failure rate that surprises traders who sailed through Phase 1. Here is what changes and how to trade it.</p>
+        <span class="meta">21 October 2026 · 7 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/trailing-drawdown-survival-guide/">
-      <img class="etok etok-card" src="/assets/editorial/risk.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Risk management</span>
-      <h3>Trailing Drawdown: Why It Ends More Accounts Than Any Other Rule</h3>
-      <p>Trailing drawdown explained: how the moving floor works, why early profits set a trap, worked equity paths, and the tactics that keep accounts alive.</p>
-      <span class="meta">25 August 2026 · 7 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/risk-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/risk-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Risk management</span>
+        <h3>Trailing Drawdown: Why It Ends More Accounts Than Any Other Rule</h3>
+        <p>Trailing drawdown explained: how the moving floor works, why early profits set a trap, worked equity paths, and the tactics that keep accounts alive.</p>
+        <span class="meta">25 August 2026 · 7 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/payout-denied-reasons/">
-      <img class="etok etok-card" src="/assets/editorial/payout.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Why Prop Firm Payouts Get Denied: 9 Clauses to Read First</h3>
-      <p>Why prop firm payouts get denied: nine contract clauses — consistency, news windows, copy trading, IP checks — explained calmly with worked numbers.</p>
-      <span class="meta">24 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/payout-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/payout-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Why Prop Firm Payouts Get Denied: 9 Clauses to Read First</h3>
+        <p>Why prop firm payouts get denied: nine contract clauses — consistency, news windows, copy trading, IP checks — explained calmly with worked numbers.</p>
+        <span class="meta">24 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/how-to-choose-a-prop-firm/">
-      <img class="etok etok-card" src="/assets/editorial/compare.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>How to Choose a Prop Firm: A Skeptic&#39;s Guide</h3>
-      <p>How to choose a prop firm without getting burned: rule transparency, drawdown types, payout terms, consistency rules, and the red flags that matter.</p>
-      <span class="meta">21 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/compare-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/compare-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>How to Choose a Prop Firm: A Skeptic&#39;s Guide</h3>
+        <p>How to choose a prop firm without getting burned: rule transparency, drawdown types, payout terms, consistency rules, and the red flags that matter.</p>
+        <span class="meta">21 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/practice-trading-without-risking-money/">
-      <img class="etok etok-card" src="/assets/editorial/practice.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Practice</span>
-      <h3>5 Ways to Practice Trading Without Risking Money (Ranked)</h3>
-      <p>Five ways to practice trading without risking money, ranked honestly: demo accounts, backtesting, paper trading, replay, and rule-enforced simulators.</p>
-      <span class="meta">20 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/practice-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/practice-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Practice</span>
+        <h3>5 Ways to Practice Trading Without Risking Money (Ranked)</h3>
+        <p>Five ways to practice trading without risking money, ranked honestly: demo accounts, backtesting, paper trading, replay, and rule-enforced simulators.</p>
+        <span class="meta">20 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/news-trading-rules-prop-firms/">
-      <img class="etok etok-card" src="/assets/editorial/rules.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>News Trading Rules at Prop Firms: What Is Restricted and Why</h3>
-      <p>How firms restrict trading around scheduled news, the common rule patterns, why they exist, and a calendar routine that keeps your account compliant.</p>
-      <span class="meta">18 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/signal-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/signal-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>News Trading Rules at Prop Firms: What Is Restricted and Why</h3>
+        <p>How firms restrict trading around scheduled news, the common rule patterns, why they exist, and a calendar routine that keeps your account compliant.</p>
+        <span class="meta">18 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/position-sizing-daily-loss-limit/">
-      <img class="etok etok-card" src="/assets/editorial/risk.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Risk management</span>
-      <h3>Position Sizing for a Daily Loss Limit: The Exact Math</h3>
-      <p>Position sizing for a daily loss limit: one formula, worked $100,000 examples, and lot-size arithmetic for EURUSD, gold, and indices.</p>
-      <span class="meta">18 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/risk-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/risk-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Risk management</span>
+        <h3>Position Sizing for a Daily Loss Limit: The Exact Math</h3>
+        <p>Position sizing for a daily loss limit: one formula, worked $100,000 examples, and lot-size arithmetic for EURUSD, gold, and indices.</p>
+        <span class="meta">18 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/futures-vs-forex-prop-firms/">
-      <img class="etok etok-card" src="/assets/editorial/compare.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Futures vs Forex Prop Firms: Rules, Costs, and Which Fits You</h3>
-      <p>Futures vs forex prop firms compared: trailing vs static drawdowns, subscriptions vs one-time fees, data costs, sessions, and which model fits you.</p>
-      <span class="meta">16 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/indices-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/indices-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Futures vs Forex Prop Firms: Rules, Costs, and Which Fits You</h3>
+        <p>Futures vs forex prop firms compared: trailing vs static drawdowns, subscriptions vs one-time fees, data costs, sessions, and which model fits you.</p>
+        <span class="meta">16 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/prop-firm-challenge-checklist/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>The Pre-Challenge Checklist: 21 Things to Verify Before You Pay</h3>
-      <p>A 21-point prop firm challenge checklist: the rules to verify, the personal numbers to hit, and the logistics to sort before you pay an evaluation fee.</p>
-      <span class="meta">14 August 2026 · 7 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/tray-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/tray-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>The Pre-Challenge Checklist: 21 Things to Verify Before You Pay</h3>
+        <p>A 21-point prop firm challenge checklist: the rules to verify, the personal numbers to hit, and the logistics to sort before you pay an evaluation fee.</p>
+        <span class="meta">14 August 2026 · 7 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/prop-firm-challenge-tips/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>17 Prop Firm Challenge Tips That Actually Move the Needle</h3>
-      <p>17 prop firm challenge tips with real numbers: sizing from the daily limit, a personal loss stop, and how to protect a lead near the profit target.</p>
-      <span class="meta">12 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/strategy-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/strategy-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>17 Prop Firm Challenge Tips That Actually Move the Needle</h3>
+        <p>17 prop firm challenge tips with real numbers: sizing from the daily limit, a personal loss stop, and how to protect a lead near the profit target.</p>
+        <span class="meta">12 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/trading-journal-guide/">
-      <img class="etok etok-card" src="/assets/editorial/journal.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Practice</span>
-      <h3>How to Keep a Trading Journal That Actually Changes Behaviour</h3>
-      <p>A journal format that measures habits instead of recording feelings: the fields worth logging, how to price mistakes in dollars, and a weekly review loop.</p>
-      <span class="meta">11 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/journal-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/journal-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Practice</span>
+        <h3>How to Keep a Trading Journal That Actually Changes Behaviour</h3>
+        <p>A journal format that measures habits instead of recording feelings: the fields worth logging, how to price mistakes in dollars, and a weekly review loop.</p>
+        <span class="meta">11 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/are-prop-firms-worth-it/">
-      <img class="etok etok-card" src="/assets/editorial/payout.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Are Prop Firm Challenges Worth It in 2026? An Honest Assessment</h3>
-      <p>An honest look at whether prop firm challenges are worth it in 2026: expected cost per funded account, who actually benefits, and the red flags to check.</p>
-      <span class="meta">5 August 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/compare-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/compare-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Are Prop Firm Challenges Worth It in 2026? An Honest Assessment</h3>
+        <p>An honest look at whether prop firm challenges are worth it in 2026: expected cost per funded account, who actually benefits, and the red flags to check.</p>
+        <span class="meta">5 August 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/prop-firm-challenge-cost/">
-      <img class="etok etok-card" src="/assets/editorial/payout.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>The Real Cost of a Prop Firm Challenge (It Is Not the Fee)</h3>
-      <p>The advertised fee is $50–$600, but resets, repeat attempts, and lost time change the math. A realistic accounting of what a challenge really costs.</p>
-      <span class="meta">29 July 2026 · 5 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/fx-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/fx-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>The Real Cost of a Prop Firm Challenge (It Is Not the Fee)</h3>
+        <p>The advertised fee is $50–$600, but resets, repeat attempts, and lost time change the math. A realistic accounting of what a challenge really costs.</p>
+        <span class="meta">29 July 2026 · 5 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/how-long-to-pass-a-prop-firm-challenge/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>How Long Does It Take to Pass a Prop Firm Challenge?</h3>
-      <p>Realistic timelines for a two-step evaluation, derived from your own numbers: expectancy, risk per trade, minimum trading days, and the cost of rushing.</p>
-      <span class="meta">25 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/challenge-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/challenge-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>How Long Does It Take to Pass a Prop Firm Challenge?</h3>
+        <p>Realistic timelines for a two-step evaluation, derived from your own numbers: expectancy, risk per trade, minimum trading days, and the cost of rushing.</p>
+        <span class="meta">25 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/how-prop-firm-payouts-work/">
-      <img class="etok etok-card" src="/assets/editorial/payout.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>How Prop Firm Payouts Work: Splits, Schedules, and Denials</h3>
-      <p>How prop firm payouts really work: 75–90% profit splits, payout schedules and thresholds, refundable fees, and the common reasons requests get denied.</p>
-      <span class="meta">22 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/xau-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/xau-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>How Prop Firm Payouts Work: Splits, Schedules, and Denials</h3>
+        <p>How prop firm payouts really work: 75–90% profit splits, payout schedules and thresholds, refundable fees, and the common reasons requests get denied.</p>
+        <span class="meta">22 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/mistakes-that-blow-evaluation-accounts/">
-      <img class="etok etok-card" src="/assets/editorial/psychology.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Psychology</span>
-      <h3>Seven Mistakes That End Evaluation Accounts, With Their Dollar Costs</h3>
-      <p>The seven habits that kill most evaluation accounts, each priced in dollars on a $100,000 challenge, with the specific behavioural fix for every one.</p>
-      <span class="meta">18 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/lost-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/lost-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Psychology</span>
+        <h3>Seven Mistakes That End Evaluation Accounts, With Their Dollar Costs</h3>
+        <p>The seven habits that kill most evaluation accounts, each priced in dollars on a $100,000 challenge, with the specific behavioural fix for every one.</p>
+        <span class="meta">18 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/consistency-rules-explained/">
-      <img class="etok etok-card" src="/assets/editorial/rules.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Consistency Rule in Prop Firms: How It Works + Calculator</h3>
-      <p>What is the consistency rule in a prop firm? It caps your best day as a share of total profit, often 30–50%. How it works with examples, the common variants, and a free calculator.</p>
-      <span class="meta">15 July 2026 · 8 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/rulebook-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/rulebook-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Consistency Rule in Prop Firms: How It Works + Calculator</h3>
+        <p>What is the consistency rule in a prop firm? It caps your best day as a share of total profit, often 30–50%. How it works with examples, the common variants, and a free calculator.</p>
+        <span class="meta">15 July 2026 · 8 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/paper-trading-vs-demo-vs-live/">
-      <img class="etok etok-card" src="/assets/editorial/compare.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Practice</span>
-      <h3>Paper Trading vs Demo vs Challenge Conditions: What Each Actually Trains</h3>
-      <p>Paper trading, broker demos, and rule-enforced challenge conditions train different skills. What each teaches, what it cannot, and when to move on.</p>
-      <span class="meta">11 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/orders-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/orders-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Practice</span>
+        <h3>Paper Trading vs Demo vs Challenge Conditions: What Each Actually Trains</h3>
+        <p>Paper trading, broker demos, and rule-enforced challenge conditions train different skills. What each teaches, what it cannot, and when to move on.</p>
+        <span class="meta">11 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/one-step-vs-two-step-challenges/">
-      <img class="etok etok-card" src="/assets/editorial/compare.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>One-Step vs Two-Step Prop Firm Challenges: Which Fits You?</h3>
-      <p>One-step and two-step prop firm challenges compared: targets, drawdown types, fees, pass math, and how to pick the structure that fits how you trade.</p>
-      <span class="meta">8 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/compare-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/compare-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>One-Step vs Two-Step Prop Firm Challenges: Which Fits You?</h3>
+        <p>One-step and two-step prop firm challenges compared: targets, drawdown types, fees, pass math, and how to pick the structure that fits how you trade.</p>
+        <span class="meta">8 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/risk-management-for-funded-traders/">
-      <img class="etok etok-card" src="/assets/editorial/risk.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Risk</span>
-      <h3>Risk Management That Survives Prop Firm Rules: A Practical System</h3>
-      <p>A complete risk system built backwards from the rules: sizing maths on $100,000, a daily circuit breaker, correlation caps, and trailing drawdown traps.</p>
-      <span class="meta">4 July 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/desk-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/desk-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Risk</span>
+        <h3>Risk Management That Survives Prop Firm Rules: A Practical System</h3>
+        <p>A complete risk system built backwards from the rules: sizing maths on $100,000, a daily circuit breaker, correlation caps, and trailing drawdown traps.</p>
+        <span class="meta">4 July 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/drawdown-types-explained/">
-      <img class="etok etok-card" src="/assets/editorial/risk.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Prop Firm Drawdown Rules: Daily, Static, Trailing &amp; EOD Explained</h3>
-      <p>Prop firm drawdown rules with real numbers: what daily drawdown is, how static, trailing and end-of-day max drawdown move, when a $100,000 account breaches, plus two calculators.</p>
-      <span class="meta">1 July 2026 · 9 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/risk-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/risk-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Prop Firm Drawdown Rules: Daily, Static, Trailing &amp; EOD Explained</h3>
+        <p>Prop firm drawdown rules with real numbers: what daily drawdown is, how static, trailing and end-of-day max drawdown move, when a $100,000 account breaches, plus two calculators.</p>
+        <span class="meta">1 July 2026 · 9 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/practice-prop-firm-challenges-free/">
-      <img class="etok etok-card" src="/assets/editorial/practice.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Practice</span>
-      <h3>How to Practice a Prop Firm Challenge Before Paying for One</h3>
-      <p>Evaluation fees run $50 to $600 per attempt. How to rehearse the exact rules first, what a realistic run must include, and when you are ready to pay.</p>
-      <span class="meta">27 June 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/practice-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/practice-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Practice</span>
+        <h3>How to Practice a Prop Firm Challenge Before Paying for One</h3>
+        <p>Evaluation fees run $50 to $600 per attempt. How to rehearse the exact rules first, what a realistic run must include, and when you are ready to pay.</p>
+        <span class="meta">27 June 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/prop-firm-rules-explained/">
-      <img class="etok etok-card" src="/assets/editorial/rules.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss &amp; Targets</h3>
-      <p>Prop firm rules explained in dollars: daily loss limit (daily drawdown), max drawdown, profit targets, minimum days and consistency rules, with a firm-by-firm table and a calculator.</p>
-      <span class="meta">24 June 2026 · 9 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/rules-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/rules-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss &amp; Targets</h3>
+        <p>Prop firm rules explained in dollars: daily loss limit (daily drawdown), max drawdown, profit targets, minimum days and consistency rules, with a firm-by-firm table and a calculator.</p>
+        <span class="meta">24 June 2026 · 9 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/why-traders-fail-prop-firm-challenges/">
-      <img class="etok etok-card" src="/assets/editorial/psychology.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Psychology</span>
-      <h3>Why Most Traders Fail Prop Firm Challenges (and the Fix for Each Cause)</h3>
-      <p>Commonly cited estimates put challenge failure near 90 percent. Here are the five causes behind most failed evaluations, with a concrete fix for each.</p>
-      <span class="meta">20 June 2026 · 6 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/psychology-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/psychology-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Psychology</span>
+        <h3>Why Most Traders Fail Prop Firm Challenges (and the Fix for Each Cause)</h3>
+        <p>Commonly cited estimates put challenge failure near 90 percent. Here are the five causes behind most failed evaluations, with a concrete fix for each.</p>
+        <span class="meta">20 June 2026 · 6 min read</span>
+      </div>
     </a>
 <a class="post-card" href="/blog/what-is-a-prop-firm-challenge/">
-      <img class="etok etok-card" src="/assets/editorial/challenge.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <span class="cat">Guides</span>
-      <h3>What Is a Prop Firm Challenge? How It Works, Rules &amp; Cost (2026)</h3>
-      <p>A prop firm challenge is a paid trading evaluation: hit the profit target without breaking the daily loss or max drawdown rule to get a funded account. How it works, step by step, with rules, costs and FAQ.</p>
-      <span class="meta">17 June 2026 · 9 min read</span>
+      <div class="pc-cover"><span class="etok ptile twin pcover"><img class="for-dark" src="/assets/print/challenge-d-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/challenge-l-640.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span></div>
+      <div class="pc-text">
+        <span class="cat">Guides</span>
+        <h3>What Is a Prop Firm Challenge? How It Works, Rules &amp; Cost (2026)</h3>
+        <p>A prop firm challenge is a paid trading evaluation: hit the profit target without breaking the daily loss or max drawdown rule to get a funded account. How it works, step by step, with rules, costs and FAQ.</p>
+        <span class="meta">17 June 2026 · 9 min read</span>
+      </div>
     </a>
   </div>
 </div></section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -299,11 +359,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -414,7 +474,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -457,6 +517,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

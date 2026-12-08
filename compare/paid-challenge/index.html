@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Isn't a cheap $50 challenge better practice than any simulator?","acceptedAnswer":{"@type":"Answer","text":"It's the strongest version of the pay-first case — and it still buys you exactly one run, with feedback limited to a \"failed\" email. A simulator gives you unlimited runs with a full autopsy of each. The efficient combination is obvious: unlimited cheap reps first, the $50 pressure test after."}},{"@type":"Question","name":"Does practising delay my funded-trading goal?","acceptedAnswer":{"@type":"Answer","text":"Usually the opposite. The pay-first path spends its weeks waiting out retries and daily-loss cooldowns on burned fees. A focused practice block covers the same learning in the same weeks — then the paid attempt happens once. Timelines are covered in how long passing takes ."}},{"@type":"Question","name":"Can FundedLot replicate the pressure of a paid fee?","acceptedAnswer":{"@type":"Answer","text":"Not fully — nothing free can, and we won't pretend. What it replicates is everything pressure acts on: the rules, the measurements, and your patterns under them. Traders who breach with no pressure breach faster with it. Fix the mechanics free, then buy the pressure once."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://www.fundedlot.com/compare/"},{"@type":"ListItem","position":3,"name":"vs paying first","item":"https://www.fundedlot.com/compare/paid-challenge/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,10 +97,10 @@
 </header>
 
 <main id="main">
-<div class="page-hero"><div class="container"><div class="inner">
+<div class="page-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="23" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container"><div class="inner">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/compare/">Compare</a><span class="sep">/</span><span>vs paying first</span></nav>
   <span class="eyebrow">Practice first vs pay first</span>
-  <img class="etok etok-article" src="/assets/editorial/payout.webp" width="96" height="96" alt="" decoding="async" style="margin-bottom:24px">
+  <span class="etok ptile twin etok-article" style="margin-bottom:24px"><img class="for-dark" src="/assets/print/payout-d-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/payout-l-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span>
   <h1>The $500 question: rehearse, or <span style="color:var(--accent)">go straight in</span>?</h1>
   <p class="sub">Plenty of traders skip practice and buy an evaluation on day one. Some pass. This page takes their argument seriously first — then does the arithmetic on what "eventually passing" costs each way.</p>
 </div></div></div>
@@ -201,10 +208,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="cta-panel reveal">
-      <div class="cta-art" aria-hidden="true">
-        <img src="/assets/heroart/hero_ascent.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-      </div>
+    <div class="cta-panel reveal"><div class="ph-plate is-left" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.15" data-ht-seed="28" data-ht-ink=".02,.94" data-ht-side="1,-.3" data-ht-fade=".25,1" data-ht-speed=".3"></canvas></div><div class="ph-plate is-right" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.15" data-ht-seed="32" data-ht-ink=".02,.94" data-ht-side="-.3,1" data-ht-fade="1,.25" data-ht-speed=".3"></canvas></div>
       <span class="eyebrow">FundedLot</span>
       <h2>Pay for one attempt.<br>Not for four lessons.</h2>
       <p>Free to start — rehearse your target firm's exact rules first.</p>
@@ -216,6 +220,7 @@
     </div>
   </div>
 </section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -224,11 +229,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -339,7 +344,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -382,6 +387,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

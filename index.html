@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/","logo":"https://www.fundedlot.com/assets/apple-touch-icon.png","image":"https://www.fundedlot.com/assets/og.png","email":"support@fundedlot.com","sameAs":["https://www.instagram.com/fundedlot","https://x.com/fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387","https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"],"slogan":"Signals sized to your rules","contactPoint":{"@type":"ContactPoint","email":"support@fundedlot.com","contactType":"customer support","availableLanguage":"en"}},{"@context":"https://schema.org","@type":"WebSite","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FundedLot a prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt."}},{"@type":"Question","name":"Is the membership a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded."}},{"@type":"Question","name":"Are the prices and rules realistic?","acceptedAnswer":{"@type":"Answer","text":"Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves."}},{"@type":"Question","name":"Will passing a FundedLot challenge get me a funded account?","acceptedAnswer":{"@type":"Answer","text":"No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns."}},{"@type":"Question","name":"Where does it run?","acceptedAnswer":{"@type":"Answer","text":"On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app from the download page ."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure ."}}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,73 +97,310 @@
 </header>
 
 <main id="main">
-<!-- Desk homepage (docs/web/DESIGN_DIRECTION.md). Every picture is a real
-     capture; the only generated art is the environment behind the terminal. -->
-<section class="dk-hero">
-  <div class="container">
-    <div class="dk-hero-copy">
-      <p class="eyebrow">Practice account · virtual funds · live prices</p>
-      <h1 class="dk-display">Practice for your next funded challenge.</h1>
-      <p class="dk-lead">Rehearse your firm's rules on virtual funds at live market prices, in the app or right here in your browser. Signals sized to your plan, an AI coach and a human mentor all work from the same account.</p>
-      <div class="dk-ctas">
-        <a class="btn btn-volt btn-lg" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-        <a class="btn btn-volt btn-lg" href="/app/" data-auth-in hidden>Open workspace</a>
-        <a class="btn btn-ghost btn-lg" href="#record">See the record</a>
-      </div>
-      <p class="dk-fine">Virtual funds only. FundedLot is not a broker and offers no funded accounts or payouts.</p>
+<!-- Print homepage (docs/web/PRINT_DIRECTION.md). Two papers, night and cream,
+     and colour that arrives as halftone plates (static/halftone.js). Every
+     product picture is a real capture of a practice account; every number is
+     a rule, a spec or a count the server publishes. -->
+<div class="nx">
+
+<section class="nx-hero">
+  <div class="container nx-hero-copy">
+    <a class="nx-pill" href="#platform"><b>New</b><span>The web terminal is live. Trade in your browser</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <h1 class="nx-display">Trade the challenge <span class="nx-hl">before you pay for it.</span></h1>
+    <p class="nx-lead">Real firm rules, live market prices and up to <span data-top-size>$200K</span> in virtual funds. Practice in your browser or the app, with signals, an AI coach and a human mentor on the same account.</p>
+    <div class="nx-ctas">
+      <a class="btn btn-volt btn-lg nx-go" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
+      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open workspace</a>
+      <a class="btn btn-ghost btn-lg" href="#challenge">See the rules</a>
+    </div>
+    <ul class="nx-trust">
+      <li>No card, no deposit</li>
+      <li>Virtual funds at live prices</li>
+      <li>Web, iPhone and Android</li>
+    </ul>
+  </div>
+
+  <div class="nx-stage-wrap">
+    <div class="nx-plate nx-hero-plate" aria-hidden="true"><canvas data-ht="dawn" data-ht-paper="none" data-ht-cell="7" data-ht-zoom=".8" data-ht-ink=".2,.8" data-ht-fade="0,1.6" data-ht-rise=".6,.93"></canvas></div>
+    <div class="container">
+      <figure class="nx-stage" data-tilt>
+        <div class="nx-shot">
+          <div class="nx-chrome" aria-hidden="true"><i></i><i></i><i></i><span>fundedlot.com/app/trade</span></div>
+          <picture>
+            <source media="(max-width: 699px)" width="780" height="1200" type="image/avif" srcset="/assets/desk/terminal-mobile-480.avif 480w, /assets/desk/terminal-mobile-768.avif 768w" sizes="min(82vw, 360px)">
+            <source media="(max-width: 699px)" width="780" height="1200" type="image/webp" srcset="/assets/desk/terminal-mobile-480.webp 480w, /assets/desk/terminal-mobile-768.webp 768w" sizes="min(82vw, 360px)">
+            <source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w, /assets/desk/terminal-2560.avif 2560w, /assets/desk/terminal-2880.avif 2880w" sizes="(max-width: 1440px) 92vw, 1340px">
+            <source type="image/webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w, /assets/desk/terminal-2560.webp 2560w, /assets/desk/terminal-2880.webp 2880w" sizes="(max-width: 1440px) 92vw, 1340px">
+            <img src="/assets/desk/terminal-1280.webp" width="2880" height="1800" fetchpriority="high" decoding="async"
+              alt="The FundedLot web terminal: a live EUR/USD chart with a practice position, its stop loss and a pending buy limit drawn on it, the order ticket on the right and open positions below.">
+          </picture>
+        </div>
+        <ul class="nx-chips" aria-label="Practice challenge rules">
+          <li class="nx-chip c1"><span>Profit target</span><b><span data-rule="target">10</span>%</b><i class="nx-meter" aria-hidden="true"><u style="width:62%"></u></i></li>
+          <li class="nx-chip c2"><span>Daily loss limit</span><b><span data-rule="daily">4</span>%</b><small>checked on equity</small></li>
+          <li class="nx-chip c3"><span>Max drawdown</span><b><span data-rule="maxdd">8</span>%</b><small data-rule="ddtype">trailing</small></li>
+        </ul>
+      </figure>
     </div>
   </div>
+</section>
+<div class="nx-hero-foot nx-paper">
   <div class="container">
-    <figure class="dk-stage">
-      <div class="dk-stage-box">
-      <picture class="dk-env" aria-hidden="true">
-        <source type="image/avif" srcset="/assets/desk/env-hero-768.avif 768w, /assets/desk/env-hero-1280.avif 1280w, /assets/desk/env-hero-1820.avif 1820w" sizes="(max-width: 1240px) 96vw, 1180px">
-        <source type="image/webp" srcset="/assets/desk/env-hero-768.webp 768w, /assets/desk/env-hero-1280.webp 1280w, /assets/desk/env-hero-1820.webp 1820w" sizes="(max-width: 1240px) 96vw, 1180px">
-        <img src="/assets/desk/env-hero-1280.webp" alt="" width="1820" height="1024" decoding="async" fetchpriority="low">
-      </picture>
-      <picture class="dk-capture">
-        <source media="(max-width: 699px)" width="780" height="1200" type="image/avif" srcset="/assets/desk/terminal-mobile-480.avif 480w, /assets/desk/terminal-mobile-768.avif 768w" sizes="min(78vw, 340px)">
-        <source media="(max-width: 699px)" width="780" height="1200" type="image/webp" srcset="/assets/desk/terminal-mobile-480.webp 480w, /assets/desk/terminal-mobile-768.webp 768w" sizes="min(78vw, 340px)">
-        <source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w, /assets/desk/terminal-2560.avif 2560w" sizes="(max-width: 1240px) 86vw, 1060px">
-        <source type="image/webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w, /assets/desk/terminal-2560.webp 2560w" sizes="(max-width: 1240px) 86vw, 1060px">
-        <img src="/assets/desk/terminal-1280.webp" width="2560" height="1600" fetchpriority="high" decoding="async"
-          alt="The FundedLot web terminal: a live EUR/USD chart with a practice position, its stop loss and a pending buy limit drawn on it, the order ticket on the right and open positions below.">
-      </picture>
-      </div>
-      <figcaption>The web terminal on a practice account. The prices are live; the money is virtual.</figcaption>
-    </figure>
+    <p>The web terminal, pictured on a test account with example prices. Inside, the prices are live and the money is virtual.</p>
+    <p>FundedLot is not a broker and offers no funded accounts or payouts.</p>
+  </div>
+</div>
+
+<section class="nx-tape nx-paper" aria-label="Live market prices">
+  <div class="nx-tape-label"><i aria-hidden="true"></i><span data-tape-label>Markets</span></div>
+  <div class="nx-tape-box" data-tape>
+    <ul class="nx-tape-static" aria-hidden="true"><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/eu.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>EUR/USD</b><span>Forex</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/gb.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>GBP/USD</b><span>Forex</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/jp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>USD/JPY</b><span>Forex</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/xau.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>XAU/USD</b><span>Gold</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/xag.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>XAG/USD</b><span>Silver</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">100</i></span><b>NAS100</b><span>US Tech 100</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">500</i></span><b>SPX500</b><span>US 500</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">30</i></span><b>US30</b><span>US 30</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/de.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">40</i></span><b>GER40</b><span>Germany 40</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/btc.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>BTCUSD</b><span>Bitcoin</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/eth.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>ETHUSD</b><span>Ethereum</span></li><li><span class="sym-ic sm" aria-hidden="true"><img class="sa" src="/assets/sym/sol.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><b>SOLUSD</b><span>Solana</span></li></ul>
   </div>
 </section>
 
-<section class="dk-section" id="how">
+<section class="nx-stats nx-paper">
   <div class="container">
-    <header class="dk-head">
-      <p class="eyebrow">How it works</p>
-      <h2>Plan, practice, review, improve.</h2>
-      <p>One loop on one account. The app and the web workspace read the same plan, the same practice balance and the same membership.</p>
+    <dl class="nx-stat-row">
+      <div class="rv"><dt>Markets<small>Forex, metals, indices and crypto</small></dt><dd><span data-count="62">62</span></dd></div>
+      <div class="rv"><dt>Largest practice account<small>Every size runs on virtual funds</small></dt><dd><span data-top-size>$200K</span></dd></div>
+      <div class="rv"><dt>Top leverage, on forex<small>1:50 on metals and indices, 1:20 on crypto</small></dt><dd>1:<span data-count="100">100</span></dd></div>
+      <div class="rv"><dt>To start<small>No card and no deposit</small></dt><dd>$0</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="nx-section nx-paper" id="challenge">
+  <div class="container">
+    <div class="nx-cfg" data-cfg>
+      <div class="nx-cfg-pick">
+        <header class="nx-head rv">
+          <p class="nx-eyebrow">Practice challenge</p>
+          <h2>Pick a size. Trade it under real rules.</h2>
+          <p>The rules prop firms publish, checked against your equity on every price, open trades included. Break one and the run ends, the way it would on a paid evaluation.</p>
+        </header>
+        <div class="rv">
+          <p class="nx-label" id="cfg-size-label">Account size</p>
+          <div class="nx-sizes" role="group" aria-labelledby="cfg-size-label" data-cfg-sizes>
+            <button type="button" data-size="5000" aria-pressed="false">$5K</button>
+            <button type="button" data-size="10000" aria-pressed="false">$10K</button>
+            <button type="button" data-size="25000" aria-pressed="false">$25K</button>
+            <button type="button" data-size="50000" aria-pressed="false">$50K</button>
+            <button type="button" data-size="100000" aria-pressed="true">$100K</button>
+            <button type="button" data-size="200000" aria-pressed="false">$200K</button>
+          </div>
+        </div>
+        <p class="nx-note rv">These are FundedLot's practice rules. You can also pick a firm's rule profile or type your firm's numbers in. FundedLot is not affiliated with, endorsed by or connected to any prop firm; firms change their rules, so check the current terms of the firm you choose.</p>
+      </div>
+      <div class="nx-cfg-card nx-night rv" aria-live="polite">
+        <div class="nx-plate" aria-hidden="true"><canvas data-ht="ember" data-ht-paper="none" data-ht-cell="6" data-ht-fade="1.3,-.1" data-ht-side="-.75,1.5" data-ht-seed="3"></canvas></div>
+        <div class="nx-cfg-top">
+          <div>
+            <p class="nx-label">Practice account</p>
+            <p class="nx-cfg-size" data-cfg-out="size">$100,000</p>
+          </div>
+          <span class="nx-tag">Virtual funds</span>
+        </div>
+        <dl class="nx-cfg-big">
+          <div><dt>Profit target</dt><dd><b data-cfg-out="target">$10,000</b><small data-cfg-out="targetPct">10% of the account</small></dd></div>
+          <div><dt>Daily loss limit</dt><dd class="is-dn"><b data-cfg-out="daily">$4,000</b><small data-cfg-out="dailyPct">4% in one day</small></dd></div>
+          <div><dt>Max drawdown</dt><dd class="is-dn"><b data-cfg-out="maxdd">$8,000</b><small data-cfg-out="maxddPct">8%, trailing</small></dd></div>
+        </dl>
+        <dl class="nx-cfg-rows" data-cfg-rows>
+          <div><dt>Minimum trading days</dt><dd>5 days</dd></div>
+          <div><dt>Best single day</dt><dd>At most 40% of total profit</dd></div>
+          <div><dt>Risk on one trade</dt><dd>Up to 2% ($2,000)</dd></div>
+          <div><dt>Weekend holding</dt><dd>Not allowed</dd></div>
+          <div><dt>First evaluation</dt><dd class="is-up">Free in the app</dd></div>
+        </dl>
+        <div class="nx-cfg-cta">
+          <a class="btn btn-volt nx-go" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
+          <a class="btn btn-volt nx-go" href="/app/challenges/" data-auth-in hidden>Open challenges</a>
+          <a class="btn btn-ghost" href="/prop-firm-challenge-simulator/">How challenges work</a>
+        </div>
+        <p class="nx-cfg-fine">Your first evaluation is free in the app. Starting one from the web is part of the membership. A pass earns a simulated funded stage and a certificate, never a payout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nx-wrap nx-paper" id="platform">
+  <div class="nx-panel nx-night">
+  <div class="container">
+    <header class="nx-head nx-center rv">
+      <p class="nx-eyebrow">The platform</p>
+      <h2>One account. Every screen you trade on.</h2>
+      <p>The web terminal and the app read the same practice balance, the same plan and the same membership. Open a trade on one, manage it on the other.</p>
     </header>
-    <ol class="dk-loop">
-      <li>
-        <span class="dk-num">1</span>
+    <div class="nx-bento">
+      <article class="nx-tile t-term rv">
+        <div class="nx-plate" aria-hidden="true"><canvas data-ht="night" data-ht-paper="none" data-ht-cell="6" data-ht-zoom="1.4" data-ht-fade="1.3,-.2" data-ht-side="-.5,1.5" data-ht-seed="5"></canvas></div>
+        <div class="nx-tile-copy">
+          <p class="nx-kicker">Web terminal</p>
+          <h3>A real terminal, right in your browser</h3>
+          <p>Live charts, market and pending orders, stop loss and take profit drawn on the chart, positions and history. Nothing to install.</p>
+          <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2Ftrade%2F" data-auth-out>Open the terminal</a>
+          <a class="link-arrow" href="/app/trade/" data-auth-in hidden>Open the terminal</a>
+        </div>
+        <picture class="nx-tile-shot">
+          <source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w" sizes="(max-width: 899px) 120vw, 900px">
+          <img src="/assets/desk/terminal-1280.webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w" sizes="(max-width: 899px) 120vw, 900px" width="2560" height="1600" loading="lazy" decoding="async" alt="The web terminal's chart, order ticket and open positions on a practice account.">
+        </picture>
+      </article>
+      <article class="nx-tile t-phone rv">
+        <div class="nx-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="6" data-ht-fade="-.1,1.05" data-ht-ink=".2,.9" data-ht-seed="8"></canvas></div>
+        <div class="nx-tile-copy">
+          <p class="nx-kicker">iPhone and Android</p>
+          <h3>Your challenge in your pocket</h3>
+          <p>Progress to target, drawdown used and every rule's status, live.</p>
+        </div>
+        <picture class="nx-tile-phone">
+          <source type="image/avif" srcset="/assets/desk/app-challenge-480.avif 480w, /assets/desk/app-challenge-768.avif 768w" sizes="(max-width: 699px) 70vw, 300px">
+          <img src="/assets/desk/app-challenge-480.webp" srcset="/assets/desk/app-challenge-480.webp 480w, /assets/desk/app-challenge-768.webp 768w" sizes="(max-width: 699px) 70vw, 300px" width="768" height="1180" loading="lazy" decoding="async"
+            alt="The app's challenge screen: a 100K practice evaluation, progress to the profit target, daily and total drawdown used, and each rule with its status.">
+        </picture>
+      </article>
+      <article class="nx-tile t-fact rv">
+        <i class="nx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></i>
+        <p class="nx-kicker">Honest fills</p>
+        <h3>Filled at the price when your order arrives</h3>
+        <p>No requotes. If the price moved before your order arrived, the slippage is shown on the trade.</p>
+      </article>
+      <article class="nx-tile t-fact rv">
+        <i class="nx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></i>
+        <p class="nx-kicker">The report</p>
+        <h3>When a run ends, you learn why</h3>
+        <p>The verdict names the rule it hit, the trade behind it and what staying inside would have taken.</p>
+      </article>
+      <article class="nx-tile t-fact rv">
+        <i class="nx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4M9 18V9M14 18v-7M19 18V5"/></svg></i>
+        <p class="nx-kicker">Straight data</p>
+        <h3>If a feed is delayed, it says so</h3>
+        <p>When a market is closed or a price is late, the terminal tells you instead of guessing.</p>
+      </article>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="nx-section nx-paper" id="markets">
+  <div class="container">
+    <header class="nx-head rv">
+      <p class="nx-eyebrow">Markets</p>
+      <h2>62 markets on one practice account.</h2>
+      <p>Forex pairs, gold and silver, stock indices and crypto, each with the spread, leverage and lot sizes the practice account uses.</p>
+    </header>
+    <div class="nx-mk rv" data-mk>
+      <div class="nx-mk-tabs" role="tablist" aria-label="Asset classes">
+      <button type="button" role="tab" id="mk-tab-forex" data-mk-tab="forex" aria-controls="mk-panel-forex" aria-selected="true" tabindex="0">
+        <span class="nx-sw p-cyan" aria-hidden="true"><canvas data-ht="cyan" data-ht-cell="5" data-ht-zoom="1.5" data-ht-seed="31"></canvas></span>
+        <span class="nx-sw-label"><span class="nx-mk-name"><b>Forex</b><small>28 pairs</small></span><span class="nx-mk-lev"><small>Leverage</small>1:100</span></span>
+      </button>
+      <button type="button" role="tab" id="mk-tab-metals" data-mk-tab="metals" aria-controls="mk-panel-metals" aria-selected="false" tabindex="-1">
+        <span class="nx-sw p-sun" aria-hidden="true"><canvas data-ht="sun" data-ht-cell="5" data-ht-zoom="1.5" data-ht-seed="32"></canvas></span>
+        <span class="nx-sw-label"><span class="nx-mk-name"><b>Metals</b><small>2 metals</small></span><span class="nx-mk-lev"><small>Leverage</small>1:50</span></span>
+      </button>
+      <button type="button" role="tab" id="mk-tab-indices" data-mk-tab="indices" aria-controls="mk-panel-indices" aria-selected="false" tabindex="-1">
+        <span class="nx-sw p-riso" aria-hidden="true"><canvas data-ht="riso" data-ht-cell="5" data-ht-zoom="1.5" data-ht-seed="33"></canvas></span>
+        <span class="nx-sw-label"><span class="nx-mk-name"><b>Indices</b><small>5 indices</small></span><span class="nx-mk-lev"><small>Leverage</small>1:50</span></span>
+      </button>
+      <button type="button" role="tab" id="mk-tab-crypto" data-mk-tab="crypto" aria-controls="mk-panel-crypto" aria-selected="false" tabindex="-1">
+        <span class="nx-sw p-ember" aria-hidden="true"><canvas data-ht="ember" data-ht-cell="5" data-ht-zoom="1.5" data-ht-seed="34"></canvas></span>
+        <span class="nx-sw-label"><span class="nx-mk-name"><b>Crypto</b><small>27 markets</small></span><span class="nx-mk-lev"><small>Leverage</small>1:20</span></span>
+      </button>
+    </div>
+    <div class="nx-mk-panels">
+      <div role="tabpanel" id="mk-panel-forex" data-mk-panel="forex" aria-labelledby="mk-tab-forex">
+        <table class="nx-mk-table">
+          <thead><tr><th scope="col">Market</th><th scope="col">Spread</th><th scope="col">Leverage</th><th scope="col">Lot size</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/eu.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>EUR/USD</b><small>Euro / US dollar</small></span></div></th><td data-l="Spread">0.8 pips</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/gb.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>GBP/USD</b><small>British pound / US dollar</small></span></div></th><td data-l="Spread">1.2 pips</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/jp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>USD/JPY</b><small>US dollar / Japanese yen</small></span></div></th><td data-l="Spread">1 pip</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/au.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>AUD/USD</b><small>Australian dollar / US dollar</small></span></div></th><td data-l="Spread">1 pip</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/nz.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>NZD/USD</b><small>New Zealand dollar / US dollar</small></span></div></th><td data-l="Spread">1.4 pips</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/ca.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>USD/CAD</b><small>US dollar / Canadian dollar</small></span></div></th><td data-l="Spread">1.2 pips</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/ch.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>USD/CHF</b><small>US dollar / Swiss franc</small></span></div></th><td data-l="Spread">1.2 pips</td><td data-l="Leverage">1:100</td><td data-l="Lot size">0.01 to 100</td></tr>
+          </tbody>
+        </table>
+        <p class="nx-mk-foot"><span>Plus 21 more forex pairs in the terminal.</span>
+          <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2Fmarkets%2F" data-auth-out>Trade forex</a><a class="link-arrow" href="/app/markets/" data-auth-in hidden>Trade forex</a></p>
+      </div>
+      <div role="tabpanel" id="mk-panel-metals" data-mk-panel="metals" aria-labelledby="mk-tab-metals" hidden>
+        <table class="nx-mk-table">
+          <thead><tr><th scope="col">Market</th><th scope="col">Spread</th><th scope="col">Leverage</th><th scope="col">Lot size</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/xau.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>XAU/USD</b><small>Gold</small></span></div></th><td data-l="Spread">$0.25</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/xag.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>XAG/USD</b><small>Silver</small></span></div></th><td data-l="Spread">$0.03</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+          </tbody>
+        </table>
+        <p class="nx-mk-foot"><span>All 2 metals on the practice account.</span>
+          <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2Fmarkets%2F" data-auth-out>Trade metals</a><a class="link-arrow" href="/app/markets/" data-auth-in hidden>Trade metals</a></p>
+      </div>
+      <div role="tabpanel" id="mk-panel-indices" data-mk-panel="indices" aria-labelledby="mk-tab-indices" hidden>
+        <table class="nx-mk-table">
+          <thead><tr><th scope="col">Market</th><th scope="col">Spread</th><th scope="col">Leverage</th><th scope="col">Lot size</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">30</i></span><span><b>US30</b><small>US 30</small></span></div></th><td data-l="Spread">3 pts</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">100</i></span><span><b>NAS100</b><small>US Tech 100</small></span></div></th><td data-l="Spread">2 pts</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">500</i></span><span><b>SPX500</b><small>US 500</small></span></div></th><td data-l="Spread">0.8 pts</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/de.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">40</i></span><span><b>GER40</b><small>Germany 40</small></span></div></th><td data-l="Spread">1.5 pts</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/gb.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><i class="sn">100</i></span><span><b>UK100</b><small>UK 100</small></span></div></th><td data-l="Spread">1.5 pts</td><td data-l="Leverage">1:50</td><td data-l="Lot size">0.01 to 50</td></tr>
+          </tbody>
+        </table>
+        <p class="nx-mk-foot"><span>All 5 indices on the practice account.</span>
+          <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2Fmarkets%2F" data-auth-out>Trade indices</a><a class="link-arrow" href="/app/markets/" data-auth-in hidden>Trade indices</a></p>
+      </div>
+      <div role="tabpanel" id="mk-panel-crypto" data-mk-panel="crypto" aria-labelledby="mk-tab-crypto" hidden>
+        <table class="nx-mk-table">
+          <thead><tr><th scope="col">Market</th><th scope="col">Spread</th><th scope="col">Leverage</th><th scope="col">Lot size</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/btc.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>BTCUSD</b><small>Bitcoin / US dollar</small></span></div></th><td data-l="Spread">0.05%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/eth.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>ETHUSD</b><small>Ethereum / US dollar</small></span></div></th><td data-l="Spread">0.06%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/sol.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>SOLUSD</b><small>Solana / US dollar</small></span></div></th><td data-l="Spread">0.1%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/xrp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>XRPUSD</b><small>XRP / US dollar</small></span></div></th><td data-l="Spread">0.1%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/doge.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>DOGEUSD</b><small>Dogecoin / US dollar</small></span></div></th><td data-l="Spread">0.15%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/bnb.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>BNBUSD</b><small>BNB / US dollar</small></span></div></th><td data-l="Spread">0.08%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+            <tr><th scope="row"><div class="nx-mk-cell"><span class="sym-ic" aria-hidden="true"><img class="sa" src="/assets/sym/ada.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="sb" src="/assets/sym/us.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>ADAUSD</b><small>Cardano / US dollar</small></span></div></th><td data-l="Spread">0.12%</td><td data-l="Leverage">1:20</td><td data-l="Lot size">0.01 to 20</td></tr>
+          </tbody>
+        </table>
+        <p class="nx-mk-foot"><span>Plus 20 more crypto markets in the terminal.</span>
+          <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2Fmarkets%2F" data-auth-out>Trade crypto</a><a class="link-arrow" href="/app/markets/" data-auth-in hidden>Trade crypto</a></p>
+      </div>
+    </div>
+    </div>
+    <p class="nx-mk-fine">Spreads and leverage are the practice account's own. Live prices show in the terminal once you sign in. <a href="/signals/">Signals by market</a></p>
+  </div>
+</section>
+
+<section class="nx-section nx-paper nx-tint" id="how">
+  <div class="container">
+    <header class="nx-head nx-center rv">
+      <p class="nx-eyebrow">How it works</p>
+      <h2>Plan, practice, review, improve.</h2>
+      <p>One loop on one account, as many times as it takes.</p>
+    </header>
+    <ol class="nx-loop">
+      <li class="rv">
+        <span class="nx-num">01</span>
         <h3>Plan</h3>
         <p>Write down your firm's rules once: account size, daily loss limit, maximum drawdown and target. Lot sizes and warnings work from them.</p>
         <a class="link-arrow" href="/account/" data-signin data-next="/account/">Build my plan</a>
       </li>
-      <li>
-        <span class="dk-num">2</span>
+      <li class="rv">
+        <span class="nx-num">02</span>
         <h3>Practice</h3>
         <p>Trade forex, gold, indices and crypto at live prices with virtual funds. Fills use the price when your order arrives, and any slippage is shown.</p>
         <a class="link-arrow" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Open the web terminal</a>
         <a class="link-arrow" href="/app/" data-auth-in hidden>Open the web terminal</a>
       </li>
-      <li>
-        <span class="dk-num">3</span>
+      <li class="rv">
+        <span class="nx-num">03</span>
         <h3>Review</h3>
         <p>When a practice challenge ends, the report names the rule it hit, the trade behind it and what staying inside would have taken.</p>
         <a class="link-arrow" href="/prop-firm-challenge-simulator/">How challenges work</a>
       </li>
-      <li>
-        <span class="dk-num">4</span>
+      <li class="rv">
+        <span class="nx-num">04</span>
         <h3>Improve</h3>
         <p>The AI coach points at the habit that costs you most. Members take it to a human mentor, then start a fresh run.</p>
         <a class="link-arrow" href="/mentor/">Coaching and mentorship</a>
@@ -165,145 +409,80 @@
   </div>
 </section>
 
-<section class="dk-section dk-alt">
-  <div class="container dk-split">
-    <div class="dk-copy">
-      <p class="eyebrow">When a practice run fails</p>
-      <h2>Find the trade that ended it, then fix one thing.</h2>
-      <ol class="dk-steps">
-        <li><b>The verdict.</b> Which rule ended the run, when, and by how much.</li>
-        <li><b>The cause.</b> The trade behind it, and the habit the coach sees across your history: size, a missing stop, a trade straight after a loss.</li>
-        <li><b>The next step.</b> One change to make and a size that keeps a stop inside your daily limit. Then a fresh run.</li>
-      </ol>
-      <p class="dk-note">Challenge reports and the coach are in the app today. The web workspace shows the same practice account, its trades and its history.</p>
-    </div>
-    <div class="dk-pair" role="group" aria-label="Two screens from the FundedLot app">
-      <figure class="dk-phone">
-        <picture>
-          <source type="image/avif" srcset="/assets/desk/app-challenge-480.avif 480w, /assets/desk/app-challenge-768.avif 768w" sizes="(max-width: 699px) 44vw, 260px">
-          <img src="/assets/desk/app-challenge-480.webp" srcset="/assets/desk/app-challenge-480.webp 480w, /assets/desk/app-challenge-768.webp 768w" sizes="(max-width: 699px) 44vw, 260px" width="768" height="1180" loading="lazy" decoding="async"
-            alt="The app's challenge screen: a 100K practice evaluation on day 30, progress to the profit target, daily and total drawdown used, and each rule with its status.">
-        </picture>
-        <figcaption>A practice challenge and its rules</figcaption>
-      </figure>
-      <figure class="dk-phone">
-        <picture>
-          <source type="image/avif" srcset="/assets/desk/app-coach-480.avif 480w, /assets/desk/app-coach-768.avif 768w" sizes="(max-width: 699px) 44vw, 260px">
-          <img src="/assets/desk/app-coach-480.webp" srcset="/assets/desk/app-coach-480.webp 480w, /assets/desk/app-coach-768.webp 768w" sizes="(max-width: 699px) 44vw, 260px" width="768" height="1180" loading="lazy" decoding="async"
-            alt="The app's coach screen before any trades: the Mistake Center, a readiness estimate and the analyst report, each waiting for practice trades to read.">
-        </picture>
-        <figcaption>The coach, waiting for practice trades</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="dk-section" id="signals">
-  <div class="container dk-split dk-split-rev">
-    <div class="dk-copy">
-      <p class="eyebrow">Signals</p>
+<section class="nx-wrap nx-paper" id="signals">
+  <div class="nx-panel nx-night">
+  <div class="container nx-split">
+    <div class="nx-copy rv">
+      <p class="nx-eyebrow">Signals</p>
       <h2>Signals you can check, sized to your plan.</h2>
       <p>The desk posts each signal by hand with an entry, a stop loss and three targets. Live prices then carry it to a target or the stop. Members see live signals in the app and on the web, with the lot size worked out from their plan.</p>
-      <ul class="dk-ticks">
+      <ul class="nx-ticks">
         <li>While a signal is live, non-members see the market and the time, never a level.</li>
         <li>Once it closes, everyone sees its levels and its result, win or loss.</li>
         <li>Educational market analysis, not investment advice. You decide whether to trade.</li>
       </ul>
       <a class="link-arrow" href="/signals/">How signals work</a>
     </div>
-    <figure class="dk-phone dk-phone-lg">
+    <figure class="nx-sigshot rv">
+      <div class="nx-plate" aria-hidden="true"><canvas data-ht="night" data-ht-paper="none" data-ht-cell="6" data-ht-ink=".05,.7" data-ht-spot=".5,.5,.46,.48" data-ht-seed="11"></canvas></div>
       <picture>
-        <source type="image/avif" srcset="/assets/desk/app-sizing-480.avif 480w, /assets/desk/app-sizing-768.avif 768w" sizes="(max-width: 699px) 64vw, 300px">
-        <img src="/assets/desk/app-sizing-480.webp" srcset="/assets/desk/app-sizing-480.webp 480w, /assets/desk/app-sizing-768.webp 768w" sizes="(max-width: 699px) 64vw, 300px" width="768" height="1393" loading="lazy" decoding="async"
-          alt="The app's sizing screen with a signal marked Example: EUR/USD sell on a $100K account at 0.5% risk, its entry, stop and three targets, and the lot size worked out.">
+        <source type="image/avif" srcset="/assets/desk/signal-card-420.avif 420w, /assets/desk/signal-card-640.avif 640w, /assets/desk/signal-card-840.avif 840w" sizes="(max-width: 699px) 84vw, 420px">
+        <img src="/assets/desk/signal-card-420.webp" srcset="/assets/desk/signal-card-420.webp 420w, /assets/desk/signal-card-640.webp 640w, /assets/desk/signal-card-840.webp 840w" sizes="(max-width: 699px) 84vw, 420px" width="840" height="1009" loading="lazy" decoding="async"
+          alt="A signal card in the web workspace: EUR/USD long with its entry, stop and two targets as prices and as multiples of the risk, a prompt to set up a plan for the lot size, and buttons to open it in the terminal or ask the mentor room.">
       </picture>
-      <figcaption>In the app: an example signal, marked as one, sized for a $100K practice plan.</figcaption>
+      <figcaption>The signal card in the web workspace, on a test account: an example of the layout, not a live call.</figcaption>
     </figure>
   </div>
-  <div class="container">
-    <h3 class="dk-sub">Latest from the public record</h3>
-    <div class="sig-grid" data-rec="cards" data-n="3"><article class="sig-card" data-cat="metals"><header><b>Gold</b><span class="side is-buy">BUY</span><time datetime="2026-12-04T03:12:09.532Z">4 Dec, 03:12 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3695.75</dd></div><div class="stop hit"><dt>Stop</dt><dd>3663.21</dd></div><div class=""><dt>TP1</dt><dd>3710.00</dd></div><div class=""><dt>TP2</dt><dd>3748.25</dd></div><div class=""><dt>TP3</dt><dd>3778.25</dd></div></dl><footer><span class="oc is-loss">Stop</span><span class="mv">−325.4 pips</span></footer></article><article class="sig-card" data-cat="forex"><header><b>Gold</b><span class="side is-sell">SELL</span><time datetime="2026-11-25T10:29:10.120Z">25 Nov, 10:29 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3533.07</dd></div><div class="stop"><dt>Stop</dt><dd>3563.02</dd></div><div class="hit"><dt>TP1</dt><dd>3516.07 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP2</dt><dd>3480.57 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP3</dt><dd>3452.69 <i aria-label="reached">✓</i></dd></div></dl><footer><span class="oc is-win">TP3 hit</span><span class="mv">+803.8 pips</span></footer></article></div>
-  </div>
-</section>
-
-<section class="dk-section dk-alt">
-  <div class="container">
-    <header class="dk-head">
-      <p class="eyebrow">Coaching</p>
-      <h2>Software that reads your trades. A person who knows your plan.</h2>
-    </header>
-    <div class="dk-two">
-      <article class="dk-card dk-card-media">
-        <picture class="dk-media">
-          <source type="image/avif" srcset="/assets/desk/env-coach-480.avif 480w, /assets/desk/env-coach-768.avif 768w, /assets/desk/env-coach-1280.avif 1280w" sizes="(max-width: 760px) 92vw, 590px">
-          <img src="/assets/desk/env-coach-768.webp" srcset="/assets/desk/env-coach-480.webp 480w, /assets/desk/env-coach-768.webp 768w, /assets/desk/env-coach-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 590px" width="1280" height="853" alt="" loading="lazy" decoding="async">
-        </picture>
-        <p class="dk-kicker">AI coach</p>
-        <h3>Reads every practice trade</h3>
-        <p>It looks for the habits that cost the most, like oversizing, missing stops and trades straight after a loss, and answers questions about your own trades in plain words. It is software, and it says so.</p>
-        <dl class="dk-facts"><div><dt>Where</dt><dd>In the app</dd></div><div><dt>Full coach</dt><dd>Members</dd></div></dl>
-      </article>
-      <article class="dk-card dk-card-media">
-        <picture class="dk-media">
-          <source type="image/avif" srcset="/assets/desk/env-mentor-480.avif 480w, /assets/desk/env-mentor-768.avif 768w, /assets/desk/env-mentor-1280.avif 1280w" sizes="(max-width: 760px) 92vw, 590px">
-          <img src="/assets/desk/env-mentor-768.webp" srcset="/assets/desk/env-mentor-480.webp 480w, /assets/desk/env-mentor-768.webp 768w, /assets/desk/env-mentor-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 590px" width="1280" height="853" alt="" loading="lazy" decoding="async">
-        </picture>
-        <p class="dk-kicker">Human mentor</p>
-        <h3>One to one, about your plan</h3>
-        <p>A chat with the desk about your rules, your trades and what to change, plus a monthly review of how you trade. A mentor helps you practice; nobody can promise a pass.</p>
-        <dl class="dk-facts"><div><dt>Where</dt><dd>In the app</dd></div><div><dt>Who</dt><dd>Members</dd></div></dl>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="dk-section">
-  <div class="container dk-split">
-    <div class="dk-copy">
-      <p class="eyebrow">Firm rules</p>
-      <h2>Practice under the rules firms publish.</h2>
-      <p>Pick a rule profile or type your firm's numbers in. A practice challenge checks them against equity, open trades included, the way evaluations measure them.</p>
-      <p class="dk-note">FundedLot is not affiliated with, endorsed by or connected to any prop firm. Firms change their rules, so check the current terms of the firm you choose.</p>
-      <a class="link-arrow" href="/prop-firm-challenge-simulator/">The challenge simulator</a>
-    </div>
-    <div class="dk-rules-col">
-      <picture class="dk-media dk-media-wide">
-          <source type="image/avif" srcset="/assets/desk/env-rules-480.avif 480w, /assets/desk/env-rules-768.avif 768w, /assets/desk/env-rules-1280.avif 1280w" sizes="(max-width: 899px) 92vw, 560px">
-          <img src="/assets/desk/env-rules-768.webp" srcset="/assets/desk/env-rules-480.webp 480w, /assets/desk/env-rules-768.webp 768w, /assets/desk/env-rules-1280.webp 1280w" sizes="(max-width: 899px) 92vw, 560px" width="1280" height="578" alt="" loading="lazy" decoding="async">
-        </picture>
-    <dl class="dk-rules">
-      <div><dt>Daily loss limit</dt><dd>Checked against equity, open trades included</dd></div>
-      <div><dt>Maximum drawdown</dt><dd>Static or trailing, as the profile sets it</dd></div>
-      <div><dt>Profit target</dt><dd>For each phase</dd></div>
-      <div><dt>Minimum trading days</dt><dd>Counted by trading day</dd></div>
-      <div><dt>Consistency</dt><dd>Where the profile has one</dd></div>
-      <div><dt>Weekend and news</dt><dd>Holding and trading windows, where the profile has them</dd></div>
-    </dl>
-    </div>
-  </div>
-</section>
-
-<section class="dk-section dk-alt" id="record">
-  <div class="container">
-    <header class="dk-head">
-      <p class="eyebrow">The public record</p>
-      <h2>Every closed signal, losses included.</h2>
-      <p>Each signal stays on the record with its result. One taken down after it traded still counts.</p>
+  <div class="container nx-record" id="record">
+    <header class="nx-subhead rv">
+      <h3>The public record</h3>
+      <p>Every closed signal stays on it with its result, losses included. One taken down after it traded still counts.</p>
     </header>
     <div class="dk-record" data-rec="tally"><div class="rec-tally"><div class="rt"><b>—</b><span>win rate, from 5 closed</span></div><div class="rt"><b>1</b><span>won</span></div><div class="rt"><b>1</b><span>lost</span></div><div class="rt is-win"><b>+478.4</b><span>pips net</span></div></div><p class="rec-note">Every FundedLot desk signal that closed in the last 30 days, each decided by live prices. Past results never promise future ones.</p></div>
-    <p class="dk-more"><a class="link-arrow" href="/free-trading-signals/">See every closed signal</a></p>
+    <div class="sig-grid" data-rec="cards" data-n="3"><article class="sig-card" data-cat="metals"><header><b>Gold</b><span class="side is-buy">BUY</span><time datetime="2026-12-04T03:12:09.532Z">4 Dec, 03:12 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3695.75</dd></div><div class="stop hit"><dt>Stop</dt><dd>3663.21</dd></div><div class=""><dt>TP1</dt><dd>3710.00</dd></div><div class=""><dt>TP2</dt><dd>3748.25</dd></div><div class=""><dt>TP3</dt><dd>3778.25</dd></div></dl><footer><span class="oc is-loss">Stop</span><span class="mv">−325.4 pips</span></footer></article><article class="sig-card" data-cat="forex"><header><b>Gold</b><span class="side is-sell">SELL</span><time datetime="2026-11-25T10:29:10.120Z">25 Nov, 10:29 UTC</time></header><dl class="lv"><div><dt>Entry</dt><dd>3533.07</dd></div><div class="stop"><dt>Stop</dt><dd>3563.02</dd></div><div class="hit"><dt>TP1</dt><dd>3516.07 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP2</dt><dd>3480.57 <i aria-label="reached">✓</i></dd></div><div class="hit"><dt>TP3</dt><dd>3452.69 <i aria-label="reached">✓</i></dd></div></dl><footer><span class="oc is-win">TP3 hit</span><span class="mv">+803.8 pips</span></footer></article></div>
+    <p class="nx-more"><a class="link-arrow" href="/free-trading-signals/">See every closed signal</a></p>
+  </div>
   </div>
 </section>
 
-<section class="dk-section" id="membership">
+<section class="nx-section nx-paper">
   <div class="container">
-    <header class="dk-head">
-      <p class="eyebrow">Membership</p>
+    <header class="nx-head nx-center rv">
+      <p class="nx-eyebrow">Coaching</p>
+      <h2>Software that reads your trades. A person who knows your plan.</h2>
+    </header>
+    <div class="nx-two">
+      <article class="nx-card rv">
+        <div class="nx-card-art"><div class="nx-plate" aria-hidden="true"><canvas data-ht="tide" data-ht-cell="6" data-ht-seed="13"></canvas></div></div>
+        <div class="nx-card-body">
+          <p class="nx-kicker">AI coach</p>
+          <h3>Reads every practice trade</h3>
+          <p>It looks for the habits that cost the most, like oversizing, missing stops and trades straight after a loss, and answers questions about your own trades in plain words. It is software, and it says so.</p>
+          <dl class="nx-facts"><div><dt>Where</dt><dd>App and web</dd></div><div><dt>Full coach</dt><dd>Members</dd></div></dl>
+        </div>
+      </article>
+      <article class="nx-card rv">
+        <div class="nx-card-art"><div class="nx-plate" aria-hidden="true"><canvas data-ht="cyan" data-ht-cell="6" data-ht-seed="17"></canvas></div></div>
+        <div class="nx-card-body">
+          <p class="nx-kicker">Human mentor</p>
+          <h3>One to one, about your plan</h3>
+          <p>A chat with the desk about your rules, your trades and what to change, plus a monthly review of how you trade. A mentor helps you practice; nobody can promise a pass.</p>
+          <dl class="nx-facts"><div><dt>Where</dt><dd>App and web</dd></div><div><dt>Who</dt><dd>Members</dd></div></dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="nx-section nx-paper nx-tint" id="membership">
+  <div class="container">
+    <header class="nx-head nx-center rv">
+      <p class="nx-eyebrow">Membership</p>
       <h2>Free to practice. One membership for the rest.</h2>
       <p>A membership is a subscription. It is never a deposit and never trading capital; practice always uses virtual funds.</p>
     </header>
     <p class="whop-paid" data-whop-paid hidden role="status">Thanks: your payment went through. Your membership opens on your FundedLot account in a moment, on the web and in the app.</p>
-    <div class="pricing dk-pricing">
+    <div class="pricing dk-pricing nx-pricing rv">
       <div class="price-card">
         <h3>Free</h3>
         <div class="amount">$0</div>
@@ -317,7 +496,8 @@
         <a class="btn btn-ghost" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start free</a>
         <a class="btn btn-ghost" href="/app/" data-auth-in hidden>Open workspace</a>
       </div>
-      <div class="price-card featured">
+      <div class="price-card featured nx-night">
+        <div class="nx-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="6" data-ht-fade="1.3,0" data-ht-side=".2,1.3" data-ht-seed="21"></canvas></div>
         <span class="flag">Money-back guarantee</span>
         <h3>FundedLot Mentorship</h3>
         <div class="amount dk-amount">Monthly or yearly</div>
@@ -343,10 +523,10 @@
   </div>
 </section>
 
-<section class="dk-section dk-alt">
-  <div class="container dk-narrow">
-    <header class="dk-head">
-      <p class="eyebrow">Questions</p>
+<section class="nx-section nx-paper">
+  <div class="container nx-narrow">
+    <header class="nx-head nx-center rv">
+      <p class="nx-eyebrow">Questions</p>
       <h2>Asked often, answered straight.</h2>
     </header>
     <div class="faq-list">
@@ -375,28 +555,170 @@
         <div class="a"><p>No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the <a href="/risk-disclosure/">risk disclosure</a>.</p></div>
       </details>
     </div>
-    <p class="dk-more"><a class="link-arrow" href="/faq/">Read the full FAQ</a></p>
+    <p class="nx-more nx-center"><a class="link-arrow" href="/faq/">Read the full FAQ</a></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="cta-panel dk-final">
-      <p class="eyebrow">Start with practice</p>
-      <h2>Learn the rules before they cost you.</h2>
-      <p>Free to start, on virtual funds, in the app or in your browser.</p>
-      <div class="dk-ctas">
-        <a class="btn btn-volt btn-lg" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-        <a class="btn btn-volt btn-lg" href="/app/" data-auth-in hidden>Open workspace</a>
-        <a class="btn btn-ghost btn-lg" href="/download/" data-get-app>Get the app</a>
-      </div>
-      <div class="store-badges">
+<section class="nx-final">
+  <div class="nx-plate nx-final-plate" aria-hidden="true"><canvas data-ht="dawn" data-ht-paper="none" data-ht-cell="7" data-ht-zoom=".8" data-ht-ink=".2,.8" data-ht-fade="1.5,0" data-ht-rise=".3,.04" data-ht-seed="4"></canvas></div>
+  <div class="container nx-final-copy rv">
+    <p class="nx-eyebrow">Start with practice</p>
+    <h2>Learn the rules before they cost you.</h2>
+    <p>Free to start, on virtual funds, in your browser or the app.</p>
+    <div class="nx-ctas">
+      <a class="btn btn-volt btn-lg nx-go" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
+      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open workspace</a>
+      <a class="btn btn-ghost btn-lg" href="/download/" data-get-app>Get the app</a>
+    </div>
+    <div class="store-badges">
 <a class="badge-store" href="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg><span class="txt"><small>Download on the</small><span>App Store</span></span></a>
 <a class="badge-store" href="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.02c-.34.18-.56.54-.56.98v18c0 .44.22.8.56.98l9.9-9.98-9.9-9.98zM15.3 10.7 6.06 1.4l11.6 6.66-2.36 2.64zm0 2.6 2.36 2.64L6.06 22.6l9.24-9.3zm4.9-2.02-2.77-1.59-2.6 2.31 2.6 2.31 2.77-1.59c.83-.48.83-1.96 0-2.44z" transform="translate(1.5 0)"/></svg><span class="txt"><small>Get it on</small><span>Google Play</span></span></a>
 </div>
-    </div>
   </div>
 </section>
+
+</div>
+<script>
+/* Print homepage: scroll reveal, the stage tilt, the challenge sizes, the
+   market tabs and the live tape. Everything here is progressive: with no
+   script the page shows the $100K rules, the forex table and a plain list. */
+(function () {
+  var d = document, html = d.documentElement;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var meta = function (n) { var m = d.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
+
+  /* reveal */
+  var rv = [].slice.call(d.querySelectorAll('.nx .rv'));
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    rv.forEach(function (el, i) { el.style.setProperty('--rv-d', (i % 4) * 70 + 'ms'); io.observe(el); });
+    setTimeout(function () { rv.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+  }
+
+  /* the terminal lies back at the top and stands up as it scrolls in */
+  var stage = d.querySelector('[data-tilt]');
+  if (stage && !calm) {
+    var tick = false;
+    var tilt = function () {
+      tick = false;
+      var r = stage.getBoundingClientRect(), vh = window.innerHeight || 800;
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+      stage.style.setProperty('--tilt', (1 - p).toFixed(3));
+    };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(tilt); } }, { passive: true });
+    window.addEventListener('resize', tilt);
+    tilt();
+  }
+
+  /* challenge sizes: the server's published practice rules, the page's own as the fallback */
+  var cfg = d.querySelector('[data-cfg]');
+  var firm = { profitTargetPct: 10, maxDailyDrawdownPct: 4, maxTotalDrawdownPct: 8, drawdownType: 'trailing', minTradingDays: 5,
+    consistencyMaxDayShare: 0.4, forbidWeekendHolding: true, maxRiskPctPerTrade: 2 };
+  var plans = [5000, 10000, 25000, 50000, 100000, 200000], size = 100000;
+  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var short = function (n) { return '$' + (n >= 1000000 ? (n / 1000000) + 'M' : n >= 1000 ? (n / 1000) + 'K' : n); };
+  var pct = function (n) { return (Math.round(n * 100) / 100) + '%'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function put(key, text) { if (!cfg) return; var el = cfg.querySelector('[data-cfg-out="' + key + '"]'); if (el && el.textContent !== text) { el.textContent = text; if (!calm) { el.classList.remove('nx-flip'); void el.offsetWidth; el.classList.add('nx-flip'); } } }
+  function draw() {
+    if (!cfg) return;
+    put('size', usd(size));
+    put('target', usd(size * firm.profitTargetPct / 100)); put('targetPct', pct(firm.profitTargetPct) + ' of the account');
+    put('daily', usd(size * firm.maxDailyDrawdownPct / 100)); put('dailyPct', pct(firm.maxDailyDrawdownPct) + ' in one day');
+    put('maxdd', usd(size * firm.maxTotalDrawdownPct / 100)); put('maxddPct', pct(firm.maxTotalDrawdownPct) + (firm.drawdownType === 'trailing' ? ', trailing' : ', from the starting balance'));
+    var rows = [];
+    if (firm.minTradingDays > 0) rows.push(['Minimum trading days', firm.minTradingDays + (firm.minTradingDays === 1 ? ' day' : ' days')]);
+    if (firm.consistencyMaxDayShare > 0 && firm.consistencyMaxDayShare < 1) rows.push(['Best single day', 'At most ' + pct(firm.consistencyMaxDayShare * 100) + ' of total profit']);
+    if (firm.maxRiskPctPerTrade > 0) rows.push(['Risk on one trade', 'Up to ' + pct(firm.maxRiskPctPerTrade) + ' (' + usd(size * firm.maxRiskPctPerTrade / 100) + ')']);
+    rows.push(['Weekend holding', firm.forbidWeekendHolding ? 'Not allowed' : 'Allowed']);
+    rows.push(['First evaluation', 'Free in the app', 'is-up']);
+    var box = cfg.querySelector('[data-cfg-rows]');
+    if (box) box.innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('');
+    [].forEach.call(cfg.querySelectorAll('[data-size]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-size') === size)); });
+  }
+  function sizes() {
+    var box = cfg && cfg.querySelector('[data-cfg-sizes]'); if (!box) return;
+    box.innerHTML = plans.map(function (n) { return '<button type="button" data-size="' + n + '" aria-pressed="' + (n === size) + '">' + short(n) + '</button>'; }).join('');
+  }
+  function facts() {
+    var top = short(Math.max.apply(null, plans));
+    [].forEach.call(d.querySelectorAll('[data-top-size]'), function (el) { el.textContent = top; });
+    var map = { target: pct(firm.profitTargetPct).replace('%', ''), daily: pct(firm.maxDailyDrawdownPct).replace('%', ''), maxdd: pct(firm.maxTotalDrawdownPct).replace('%', ''),
+      ddtype: firm.drawdownType === 'trailing' ? 'trailing' : 'from the start' };
+    Object.keys(map).forEach(function (k) { [].forEach.call(d.querySelectorAll('[data-rule="' + k + '"]'), function (el) { el.textContent = map[k]; }); });
+  }
+  if (cfg) {
+    cfg.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-size]'); if (!b) return;
+      size = +b.getAttribute('data-size'); draw();
+    });
+    var api = meta('fl-api');
+    if (api && window.fetch) {
+      fetch(api + '/api/web/practice/rules').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.firm || !j.plans) return;
+        var live = j.plans.filter(function (p) { return p && p.active && p.size > 0; }).map(function (p) { return p.size; }).sort(function (a, b) { return a - b; });
+        if (!live.length || !(j.firm.profitTargetPct > 0)) return;
+        plans = live; firm = j.firm;
+        if (plans.indexOf(size) < 0) { var pop = j.plans.filter(function (p) { return p.popular && p.active; })[0]; size = pop ? pop.size : plans[plans.length - 1]; }
+        sizes(); draw(); facts();
+      }).catch(function () {});
+    }
+  }
+
+  /* market tabs */
+  var mk = d.querySelector('[data-mk]');
+  if (mk) {
+    mk.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-mk-tab]'); if (!t) return;
+      var id = t.getAttribute('data-mk-tab');
+      [].forEach.call(mk.querySelectorAll('[data-mk-tab]'), function (b) { b.setAttribute('aria-selected', String(b === t)); b.tabIndex = b === t ? 0 : -1; });
+      [].forEach.call(mk.querySelectorAll('[data-mk-panel]'), function (p) { p.hidden = p.getAttribute('data-mk-panel') !== id; });
+    });
+    mk.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var tabs = [].slice.call(mk.querySelectorAll('[data-mk-tab]')), i = tabs.indexOf(d.activeElement); if (i < 0) return;
+      e.preventDefault();
+      var n = tabs[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); n.click();
+    });
+  }
+
+  /* the live tape: TradingView's own embed, loaded only when the strip is near the screen */
+  var tape = d.querySelector('[data-tape]');
+  if (tape && 'IntersectionObserver' in window) {
+    var once = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      once.disconnect();
+      var host = d.createElement('div'); host.className = 'tradingview-widget-container nx-tape-live';
+      var inner = d.createElement('div'); inner.className = 'tradingview-widget-container__widget'; host.appendChild(inner);
+      var s = d.createElement('script'); s.async = true;
+      s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      s.text = JSON.stringify({
+        symbols: [
+          { proName: 'FX_IDC:EURUSD', title: 'EUR/USD' }, { proName: 'FX_IDC:GBPUSD', title: 'GBP/USD' }, { proName: 'FX_IDC:USDJPY', title: 'USD/JPY' },
+          { proName: 'OANDA:XAUUSD', title: 'Gold' }, { proName: 'OANDA:XAGUSD', title: 'Silver' },
+          { proName: 'FOREXCOM:NSXUSD', title: 'US 100' }, { proName: 'FOREXCOM:SPXUSD', title: 'US 500' }, { proName: 'FOREXCOM:DJI', title: 'US 30' },
+          { proName: 'KRAKEN:BTCUSD', title: 'Bitcoin' }, { proName: 'KRAKEN:ETHUSD', title: 'Ethereum' }, { proName: 'KRAKEN:SOLUSD', title: 'Solana' }
+        ],
+        showSymbolLogo: true, isTransparent: true, displayMode: 'regular', colorTheme: 'light', locale: 'en'
+      });
+      s.onerror = function () { host.remove(); };
+      host.appendChild(s);
+      tape.appendChild(host);
+      /* the plain list stays until the embed has really drawn its frame */
+      var tries = 0, wait = setInterval(function () {
+        var f = host.querySelector('iframe');
+        if (f && f.offsetHeight > 20) { clearInterval(wait); setTimeout(function () { tape.parentNode.classList.add('is-live'); var l = d.querySelector('[data-tape-label]'); if (l) l.textContent = 'Live markets'; }, 1200); }
+        else if (++tries > 40) { clearInterval(wait); host.remove(); }
+      }, 300);
+    }, { rootMargin: '300px' });
+    once.observe(tape);
+  }
+})();
+</script>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -405,11 +727,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -520,7 +842,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -563,6 +885,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

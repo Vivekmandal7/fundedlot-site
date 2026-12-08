@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FundedLot a prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot does not fund accounts or pay out profits. It is the platform you use alongside your prop firm: signals sized to its rules, a mentor, an AI coach and free practice challenges on virtual funds."}},{"@type":"Question","name":"Which prop firms does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any. The app has presets for firms like FTMO, FundedNext, The5ers, FundingPips, E8 Markets, Topstep and others, and you can type any firm's daily loss, max loss and target yourself. FundedLot is not affiliated with any of them."}},{"@type":"Question","name":"Do I need a funded account to use it?","acceptedAnswer":{"@type":"Answer","text":"No. Many members are still in phase 1 or practicing first, and personal accounts work too: you set your own risk per trade."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Practice challenges, the public signal record and the lessons are free. FundedLot Mentorship, with live signals, the mentor and the AI coach, is monthly or yearly in the app, priced in your currency by the App Store or Google Play."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Funded trading platform","item":"https://www.fundedlot.com/funded-trading-platform/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,9 +97,9 @@
 </header>
 
 <main id="main">
-<section class="sg-hero"><div class="container">
+<section class="sg-hero ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="12" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Funded trading platform</span></nav>
-  <div class="sg-hero-grid">
+  <div class="sg-hero-grid has-shot">
     <div>
       <span class="eyebrow">one app for funded traders</span>
       <h1>The funded trading platform for <span class="accent">prop traders</span></h1>
@@ -103,8 +110,10 @@
       </div>
       <ul class="sg-trust"><li>MT4 · MT5 · cTrader · DXtrade</li><li>Any prop firm</li><li>15 languages in the lessons</li></ul>
     </div>
-    <figure class="island term" data-glow style="margin:0;padding:18px">
-      <img src="/assets/screens/app-3-mentor-430.webp" srcset="/assets/screens/app-3-mentor-430.webp 430w, /assets/screens/app-3-mentor.webp 860w" sizes="(max-width: 1000px) 80vw, 420px" width="860" height="1864" alt="FundedLot Mentorship screen in the app: signals with entry, stop loss and 3 targets, your lot size on every signal, a mentor 1:1 and the AI coach" style="border-radius:22px;max-height:560px;width:auto;margin:0 auto" decoding="async">
+    <figure class="ph-shot">
+      <div class="nx-chrome" aria-hidden="true"><i></i><i></i><i></i><span>fundedlot.com/app/trade</span></div>
+      <picture><source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w, /assets/desk/terminal-2560.avif 2560w, /assets/desk/terminal-2880.avif 2880w" sizes="(max-width: 1000px) 92vw, 620px"><img src="/assets/desk/terminal-1280.webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w, /assets/desk/terminal-2560.webp 2560w, /assets/desk/terminal-2880.webp 2880w" sizes="(max-width: 1000px) 92vw, 620px" width="2880" height="1800" alt="The FundedLot web terminal: a EUR/USD chart with a practice position, its stop loss and a pending order drawn on it, the order ticket on the right and the open positions below." loading="lazy" decoding="async"></picture>
+      <figcaption>The web terminal, pictured on a test account with example prices and virtual funds.</figcaption>
     </figure>
   </div>
 </div></section>
@@ -176,6 +185,7 @@
     </div>
   </div>
 </section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -184,11 +194,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -299,7 +309,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -342,6 +352,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

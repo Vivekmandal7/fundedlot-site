@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets","description":"Prop firm rules explained in dollars: daily loss limit (daily drawdown), max drawdown, profit targets, minimum days and consistency rules, with a firm-by-firm table and a calculator.","datePublished":"2026-06-24","dateModified":"2026-10-24","articleSection":"Guides","wordCount":1432,"timeRequired":"PT9M","author":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"publisher":{"@type":"Organization","name":"FundedLot","logo":{"@type":"ImageObject","url":"https://www.fundedlot.com/assets/og.png"}},"image":"https://www.fundedlot.com/assets/og/blog-prop-firm-rules-explained.png","mainEntityOfPage":"https://www.fundedlot.com/blog/prop-firm-rules-explained/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the most common prop firm rules?","acceptedAnswer":{"@type":"Answer","text":"A profit target per phase, a daily loss limit, a maximum loss (drawdown) limit and a minimum number of trading days. Many firms add consistency rules, news-trading restrictions, weekend holding rules and bans on copy trading or account sharing."}},{"@type":"Question","name":"What is the daily drawdown rule in a prop firm?","acceptedAnswer":{"@type":"Answer","text":"The daily drawdown, or daily loss limit, is the most your account may lose in one trading day, commonly 4% to 5% of the starting balance. It is measured from the day's starting balance or equity and usually counts open losses, so a losing open trade can breach it before you close anything."}},{"@type":"Question","name":"Does the daily loss limit count open trades?","acceptedAnswer":{"@type":"Answer","text":"At most firms, yes. The limit is checked against equity, which includes floating profit and loss on open positions. A trade that is $5,000 under water on a $100,000 account with a 5% limit breaches the account even if you never close it."}},{"@type":"Question","name":"What happens if I break a prop firm rule?","acceptedAnswer":{"@type":"Answer","text":"Breaking a loss rule (daily loss or max loss) ends the challenge or funded account immediately; you lose the fee or the account. Breaking a fine-print rule, such as a consistency or news rule, more often delays a pass or a payout, or voids profits made against the rule."}},{"@type":"Question","name":"Can I hold trades over the weekend or through news?","acceptedAnswer":{"@type":"Answer","text":"It depends on the firm and the program. Some allow both, some ban holding over the weekend on funded accounts, and many restrict opening or closing trades in the minutes around major scheduled news. Check the firm's rules for your exact program."}},{"@type":"Question","name":"Which prop firm has the easiest rules?","acceptedAnswer":{"@type":"Answer","text":"There is no single answer, but rules are easier to follow when the max loss is static rather than trailing, the daily limit is anchored to balance rather than equity, there is no consistency rule and no time limit. Compare those four points, then practice the exact numbers before you pay."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.fundedlot.com/blog/"},{"@type":"ListItem","position":3,"name":"Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets","item":"https://www.fundedlot.com/blog/prop-firm-rules-explained/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/" aria-current="page">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -91,21 +98,23 @@
 
 <main id="main">
 
-<div class="container">
+<div class="page-hero ph-article ph"><div class="ph-plate" aria-hidden="true"><canvas data-ht="night" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="16" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog/">Blog</a><span class="sep">/</span><span>Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss &amp; Targets</span></nav>
-  <div class="article-head">
-    <img class="etok etok-article" src="/assets/editorial/rules.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
+  <div class="article-head has-rail">
     <div class="article-head-text">
+      <span class="eyebrow">Guides</span>
       <h1>Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss &amp; Targets</h1>
       <div class="article-meta">
-        <span class="chip">Guides</span>
         <span>Updated 24 October 2026</span><span class="dot">·</span>
         <span>9 min read</span><span class="dot">·</span>
         <span>By the FundedLot team</span>
       </div>
     </div>
+    <span class="etok ptile twin etok-article"><img class="for-dark" src="/assets/print/rules-d-640.webp" width="220" height="220" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/rules-l-640.webp" width="220" height="220" alt="" loading="lazy" decoding="async"></span>
   </div>
-  <div class="article-layout"><div class="prose">
+</div></div>
+<div class="container">
+  <div class="article-layout has-rail"><div class="prose">
 <p class="lede">Every prop firm publishes the same four headline rules, and most traders still fail on one of them within two weeks. The difference between passing and paying again is knowing exactly what each rule measures, in dollars, before you place a trade. This guide converts a typical rulebook into numbers on a $100,000 account.</p>
 <div class="quick"><b>Quick answer</b><p>Prop firm rules are the limits a funded-account challenge enforces: a <strong>profit target</strong> (often 8–10% in phase 1 and 5% in phase 2), a <strong>daily loss limit</strong>, also called daily drawdown (often 4–5% of the starting balance), a <strong>max loss</strong> or max drawdown (often 8–10%), <strong>minimum trading days</strong> (often 3–5) and fine print such as consistency and news rules. Break a loss rule once and the account is over.</p></div>
 
@@ -259,12 +268,23 @@
   </div>
   <a class="btn btn-green" href="/signals/">See the signals</a>
 </div>
-  </div></div>
+  </div>
+  <aside class="article-rail" aria-label="Practice what you read">
+  <div class="rail-card">
+    <span class="etok ptile twin rail-pic"><img class="for-dark" src="/assets/print/practice-d-640.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/practice-l-640.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span>
+    <b>Practise the rule before it costs you</b>
+    <p>Practice challenges on virtual funds, with a profit target, a daily loss limit and a maximum loss checked on every price.</p>
+    <a class="btn btn-volt" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
+    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open workspace</a>
+    <a class="rail-link" href="/signals/">See the signals →</a>
+  </div>
+</aside></div>
   <div class="related">
     <h2>Keep reading</h2>
     <div class="related-grid"><a class="rel-card" href="/blog/how-to-pass-a-prop-firm-evaluation/"><span class="cat">Guides</span><b>How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip</b></a><a class="rel-card" href="/blog/prop-firm-phase-2-guide/"><span class="cat">Guides</span><b>Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different</b></a><a class="rel-card" href="/blog/payout-denied-reasons/"><span class="cat">Guides</span><b>Why Prop Firm Payouts Get Denied: 9 Clauses to Read First</b></a></div>
   </div>
 </div>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -273,11 +293,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -388,7 +408,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -431,6 +451,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>

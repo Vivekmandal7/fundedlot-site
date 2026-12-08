@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,26 @@
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="theme-color" content="#F6F6F2">
+<meta name="theme-color" content="#F6F1E7">
 <script>
 (function () {
   var d = document.documentElement; d.classList.add('js');
-  /* Light (Ink & Lime) is the default; a stored choice wins; ?theme= is a
+  /* Paper (light) is the default; a stored choice wins on every page but the
+     homepage, which sets its own papers under a night header; ?theme= is a
      preview override for QA and screenshots. */
+  var home = /^\/(index\.html)?$/.test(location.pathname);
   var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
   var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = (qs === 'light' || qs === 'dark') ? qs
+  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
     : (stored === 'light' || stored === 'dark') ? stored : 'light';
   d.setAttribute('data-theme', theme);
+  if (home) {
+    d.setAttribute('data-page', 'home');
+    /* arm the scroll reveal before first paint, so nothing flashes in and out */
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+  }
   var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0A0B0C');
+  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 })();
 </script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
@@ -47,7 +54,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=0595681d">
+<link rel="stylesheet" href="/assets/styles.css?v=37f8d7b5">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is prop firm practice on FundedLot really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The simulator, real market prices, all instruments and one full evaluation cost $0, with no card required. The free tier is ad-supported; paid tiers remove ads and add unlimited evaluations and deeper analysis."}},{"@type":"Question","name":"Why is it free — what do you get out of it?","acceptedAnswer":{"@type":"Answer","text":"The honest answer: ads on the free tier, and a share of users who want unlimited runs and full analysis upgrading to packs or Pro . We sell practice depth. We never sell funded accounts, signals, or promises."}},{"@type":"Question","name":"Can I practise a specific firm's challenge for free?","acceptedAnswer":{"@type":"Answer","text":"Yes — rule profiles are editable on every tier. Copy the target, daily loss, drawdown style and minimum days from the firm's published rules and run your free evaluation on those exact settings."}},{"@type":"Question","name":"Do free evaluations use real market prices?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free and paid tiers share the same live price pipeline across forex, metals, indices and crypto. A rehearsal on fake prices would be theatre."}},{"@type":"Question","name":"What happens when my free evaluation ends?","acceptedAnswer":{"@type":"Answer","text":"You get the full result either way — pass or a complete failure autopsy. For more evaluations, FundedLot Mentorship includes unlimited runs at every account size. Your history, grades and mistake data stay with you."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Free practice","item":"https://www.fundedlot.com/free-prop-firm-practice/"}]}]</script>
 </head>
 <body>
@@ -57,11 +64,11 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="/" aria-label="FundedLot home">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
         <span>Funded<span class="lot">lot</span></span>
       </a>
@@ -71,7 +78,7 @@
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/download/" data-get-app>Get the app</a></li>
+        <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F">Start free</a></li>
         <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
@@ -90,16 +97,22 @@
 </header>
 
 <main id="main">
-<div class="page-hero">
-<div class="pano twin" aria-hidden="true">
-  <img class="for-dark" src="/assets/heroart/hero_wide_vault.webp" width="1200" height="900" alt="" decoding="async">
-  <img class="for-light" src="/assets/heroart/hero_wide_vault_light.webp" width="1200" height="900" alt="" decoding="async">
-</div>
+<div class="page-hero ph has-stage"><div class="ph-plate" aria-hidden="true"><canvas data-ht="ember" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.05" data-ht-seed="7" data-ht-ink=".02,.94" data-ht-side="-.25,1" data-ht-fade="1,.42" data-ht-speed=".35"></canvas></div>
 <div class="container"><div class="inner">
   <span class="eyebrow">Free prop firm practice</span>
   <h1>The expensive way to learn the rules is <span style="color:var(--accent)">$540</span>. This way is $0.</h1>
   <p class="sub">Every rule you've never felt costs a fee to feel. FundedLot's free tier exists so your first daily-loss breach, your first drawdown squeeze, and your first revenge spiral happen on virtual funds — not on a paid attempt.</p>
 </div></div></div>
+
+<section class="ph-stage" aria-label="The web terminal">
+  <div class="container">
+    <figure class="ph-shot ph-shot-wide">
+      <div class="nx-chrome" aria-hidden="true"><i></i><i></i><i></i><span>fundedlot.com/app/trade</span></div>
+      <picture><source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w, /assets/desk/terminal-2560.avif 2560w, /assets/desk/terminal-2880.avif 2880w" sizes="(max-width: 1400px) 94vw, 1280px"><img src="/assets/desk/terminal-1280.webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w, /assets/desk/terminal-2560.webp 2560w, /assets/desk/terminal-2880.webp 2880w" sizes="(max-width: 1400px) 94vw, 1280px" width="2880" height="1800" alt="The FundedLot web terminal: a EUR/USD chart with a practice position, its stop loss and a pending order drawn on it, the order ticket on the right and the open positions below." fetchpriority="high" decoding="async"></picture>
+    </figure>
+    <p class="ph-stage-cap">The web terminal, pictured on a test account with example prices. Inside, the prices are live and the money is virtual.</p>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -144,7 +157,7 @@
       <h2>What practising free actually saves</h2>
       <p>Real evaluation fees are commonly $50–$540 per attempt, and the fee is gone the moment you breach. The math of rehearsing first is not subtle.</p>
     </div>
-    <img class="etok etok-tile reveal" src="/assets/editorial/payout.webp" width="640" height="640" alt="" loading="lazy" decoding="async" style="margin-bottom:36px">
+    <span class="etok ptile twin etok-tile reveal" style="margin-bottom:36px"><img class="for-dark" src="/assets/print/payout-d-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="for-light" src="/assets/print/payout-l-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></span>
     <div class="compare-wrap reveal">
       <table class="compare">
         <thead>
@@ -209,10 +222,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="cta-panel reveal">
-      <div class="cta-art" aria-hidden="true">
-        <img src="/assets/heroart/hero_ascent.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-      </div>
+    <div class="cta-panel reveal"><div class="ph-plate is-left" aria-hidden="true"><canvas data-ht="ember" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.15" data-ht-seed="12" data-ht-ink=".02,.94" data-ht-side="1,-.3" data-ht-fade=".25,1" data-ht-speed=".3"></canvas></div><div class="ph-plate is-right" aria-hidden="true"><canvas data-ht="ember" data-ht-paper="none" data-ht-cell="7" data-ht-zoom="1.15" data-ht-seed="16" data-ht-ink=".02,.94" data-ht-side="-.3,1" data-ht-fade="1,.25" data-ht-speed=".3"></canvas></div>
       <span class="eyebrow">FundedLot</span>
       <h2>Fail here for free.<br>Not out there for $500.</h2>
       <p>Your first full evaluation is on us. No card, no trial timer.</p>
@@ -224,6 +234,7 @@
     </div>
   </div>
 </section>
+<script src="/assets/halftone.js" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -232,11 +243,11 @@
       <div class="footer-brand">
         <a class="brand" href="/">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect width="32" height="32" rx="9.6" fill="#C9F158"/>
-<path d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke="#101109" stroke-width="1.5" stroke-linecap="round"/>
-<rect x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95" fill="#101109"/>
-<rect x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95" fill="#101109"/>
-<rect x="20.5" y="9" width="3.9" height="13" rx="1.95" fill="#101109"/>
+<rect class="mark-bg" width="32" height="32" rx="9.6"/>
+<path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
+<rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
+<rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
+<rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg>
           <span>Funded<span class="lot">lot</span></span>
         </a>
@@ -347,7 +358,7 @@
       mc = document.createElement('meta'); mc.name = 'theme-color';
       document.head.appendChild(mc);
     }
-    mc.content = next === 'light' ? '#F6F6F2' : '#0A0B0C';
+    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
   });
 
   /* mono numeral count-up: [data-count] rolls from 0 on first view */
@@ -390,6 +401,6 @@
   }
 })();
 </script>
-<script src="/assets/fl.js?v=4d0f5543" defer></script>
+<script src="/assets/fl.js?v=28a10e6d" defer></script>
 </body>
 </html>
