@@ -12,7 +12,8 @@
  *
  *   data-ht        palette name (below)
  *   data-ht-paper  "none" leaves the paper stop clear so the page shows through
- *   data-ht-cell   dot pitch in CSS px (default 7)
+ *   data-ht-cell   dot pitch in CSS px (default 7), or in em of the plate's own
+ *                  type size ("0.06em", never under 4 px) for a plate set in a line of type
  *   data-ht-zoom   size of the colour field (default 1; larger = finer forms)
  *   data-ht-seed   which part of the field (default 0)
  *   data-ht-ink    field values mapped to the ramp's ends "lo,hi" (default .16,.74)
@@ -36,7 +37,9 @@
 
   /* ramps, paper first. The eight from the halftone set, plus two on the night
      paper with the riso inks: dusk ends on a pale highlight, dawn on the page's
-     paper, so it can carry a night section into a paper one. */
+     paper, so it can carry a night section into a paper one. press is for
+     letters cut out of a plate on the night paper: every stop is a bright ink,
+     so the words read wherever the field stands. */
   var PAL = {
     sun:    ['#FFF4ED', '#FFE9C4', '#FFD23F', '#EF6F26', '#A32D0C'],
     ember:  ['#120806', '#1A0B07', '#FF5A1F', '#FF9B3D', '#FFE1B8'],
@@ -47,7 +50,8 @@
     sage:   ['#EEF0E6', '#E3E7D6', '#A8C78A', '#5C8A68', '#2F4A3A'],
     forest: ['#EEF3E4', '#DFE9D0', '#B8E04B', '#2F7A44', '#16341F'],
     dusk:   ['#0B090C', '#1F3FFF', '#FF4F7B', '#FFB800', '#FFE9C4'],
-    dawn:   ['#0B090C', '#1F3FFF', '#FF4F7B', '#FFB800', '#F6F1E7']
+    dawn:   ['#0B090C', '#1F3FFF', '#FF4F7B', '#FFB800', '#F6F1E7'],
+    press:  ['#FFD23F', '#FFB80C', '#FF7A1F', '#FF4F7B', '#FF4F7B']
   };
   var rgb = function (h) { var n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   var nums = function (s, def) { if (!s) return def; var a = s.split(',').map(Number); return a.some(isNaN) || a.length !== def.length ? def : a; };
@@ -113,7 +117,7 @@
     return {
       el: el, ctx: null, w: 0, h: 0, k: 1, seen: false, drawn: false, last: 0,
       stops: new Float32Array(stops),
-      cell: +el.getAttribute('data-ht-cell') || 7, zoom: +el.getAttribute('data-ht-zoom') || 1,
+      cell: +el.getAttribute('data-ht-cell') || 7, cellEm: /em$/.test(el.getAttribute('data-ht-cell') || '') ? parseFloat(el.getAttribute('data-ht-cell')) || 0 : 0, zoom: +el.getAttribute('data-ht-zoom') || 1,
       seed: +el.getAttribute('data-ht-seed') || 0, ink: nums(el.getAttribute('data-ht-ink'), [.16, .74]),
       fade: nums(el.getAttribute('data-ht-fade'), [1, 1]), side: nums(el.getAttribute('data-ht-side'), [1, 1]), rise: nums(el.getAttribute('data-ht-rise'), [0, 0]),
       clear: clear, spot: nums(spot, [.5, .5, 1, 1]), spotAmt: spot ? 1 : 0,
@@ -127,7 +131,10 @@
     /* large plates render at 1.5x at most: the dots are coarse and the saving is large */
     var k = Math.min(w.devicePixelRatio || 1, r.width * r.height > 500000 ? 1.5 : 2);
     var cw = Math.round(r.width * k), ch = Math.round(r.height * k);
-    if (cw !== s.w || ch !== s.h) { s.w = s.el.width = cw; s.h = s.el.height = ch; s.k = k; s.drawn = false; }
+    if (cw !== s.w || ch !== s.h) {
+      s.w = s.el.width = cw; s.h = s.el.height = ch; s.k = k; s.drawn = false;
+      if (s.cellEm) s.cell = Math.max(4, s.cellEm * (parseFloat(getComputedStyle(s.el).fontSize) || 16));
+    }
     return true;
   }
 

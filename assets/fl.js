@@ -152,7 +152,7 @@
       var parts = netParts(t.net), main = parts[0], rate = num(t.winRate);
       var how = t.verified === t.closed ? 'each decided by live prices' : t.verified + ' of ' + t.closed + ' decided by live prices, the rest marked by the desk';
       return '<div class="rec-tally">' +
-        '<div class="rt"><b>' + (rate === null ? '—' : Math.round(rate * 100) + '%') + '</b><span>' + (rate === null ? 'win rate, from ' + g.min + ' closed' : 'win rate') + '</span></div>' +
+        '<div class="rt"><b>' + (rate === null ? '—' : Math.round(rate * 100) + '%') + '</b><span>' + (rate === null ? 'win rate, shown from ' + g.min + ' closed' : 'win rate') + '</span></div>' +
         '<div class="rt"><b>' + t.won + '</b><span>won</span></div>' +
         '<div class="rt"><b>' + t.lost + '</b><span>lost</span></div>' +
         '<div class="rt ' + (main && main.v > 0 ? 'is-win' : main && main.v < 0 ? 'is-loss' : '') + '"><b>' + (main ? signed(main.v, main.u === '%' ? 2 : 1) + (main.u === '%' ? '%' : '') : '0') +
