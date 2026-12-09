@@ -27,6 +27,9 @@ RedirectMatch 301 ^/fundedlot(/.*)?$ /
   <Files "llms.txt">
     Header set Cache-Control "public, max-age=3600"
   </Files>
+  <Files "llms-full.txt">
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
 </IfModule>
 
 <IfModule mod_expires.c>

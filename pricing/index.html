@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -55,7 +60,7 @@
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=7e6d3e9f">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Who is Whop?","acceptedAnswer":{"@type":"Answer","text":"Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account."}},{"@type":"Question","name":"Why is the price not on this page?","acceptedAnswer":{"@type":"Answer","text":"The App Store and Google Play set the price in your own currency, and the app shows it before you confirm. Showing one dollar figure here would be wrong for most of the world."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Sign in and save your plan here, then join in the app. On an Android phone the button opens Google Play; on an iPhone it opens the App Store."}},{"@type":"Question","name":"How do I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service ."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership."}},{"@type":"Question","name":"Am I buying a funded account?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.fundedlot.com/pricing/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Who is Whop?","acceptedAnswer":{"@type":"Answer","text":"Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account."}},{"@type":"Question","name":"How do I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership."}},{"@type":"Question","name":"Am I buying a funded account?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.fundedlot.com/pricing/"}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -126,8 +131,8 @@
         <span class="flag">Money-back guarantee</span>
         <h3>FundedLot Mentorship</h3>
         <div class="amount" style="font-size:clamp(28px,2.6vw,36px)">Monthly or yearly</div>
-        <div class="per" data-whop-off>Price shown in the app, in your currency</div>
-        <div class="per" data-whop hidden>On the web <span data-whop-label="monthly"></span><span data-whop-sep hidden> · </span><span data-whop-label="annual"></span></div>
+        <div class="per" data-whop-off hidden>Price shown in the app, in your currency</div>
+        <div class="per" data-whop>On the web <span data-whop-label="monthly">$8.99 / month</span><span data-whop-sep> · </span><span data-whop-label="annual">$49.99 / year</span></div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Live signals: entry, stop loss and 3 targets</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lot size for your account, inside your rules</li>
@@ -138,18 +143,18 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited practice evaluations, every size</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No ads</li>
         </ul>
-        <div class="whop-buy" data-whop hidden id="join">
+        <div class="whop-buy" data-whop id="join">
           <button class="btn btn-volt" type="button" data-whop-plan="monthly">Pay monthly on the web</button>
           <button class="btn btn-ghost" type="button" data-whop-plan="annual">Pay yearly on the web</button>
           <p class="whop-err" role="alert" hidden></p>
           <p class="fine">Secure checkout by Whop: card, Apple Pay or Google Pay. You sign in first, so the membership lands on your FundedLot account and opens in the app too.</p>
           <a class="link-arrow" href="/download/" data-get-app>Or join in the app</a>
         </div>
-        <a class="btn btn-volt" href="/download/" data-get-app data-whop-off>Join in the app</a>
+        <a class="btn btn-volt" href="/download/" data-get-app data-whop-off hidden>Join in the app</a>
       </div>
     </div>
-    <p class="price-note" data-whop-off>A membership is a subscription: never a deposit, never trading capital. Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency. Cancel any time in your store's subscriptions.</p>
-    <p class="price-note" data-whop hidden>A membership is a subscription: never a deposit, never trading capital. Pay on the web through Whop, or in the app through the App Store or Google Play. It is one membership on one FundedLot account: whichever way you pay, the app, the website and the Telegram room open for you. Cancel a web payment in your Whop account and an app payment in your store's subscriptions.</p>
+    <p class="price-note" data-whop-off hidden>A membership is a subscription: never a deposit, never trading capital. Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency. Cancel any time in your store's subscriptions.</p>
+    <p class="price-note" data-whop>A membership is a subscription: never a deposit, never trading capital. Pay on the web through Whop, or in the app through the App Store or Google Play. It is one membership on one FundedLot account: whichever way you pay, the app, the website and the Telegram room open for you. Cancel a web payment in your Whop account and an app payment in your store's subscriptions.</p>
   </div>
 </section>
 
@@ -172,13 +177,13 @@
 <section class="section well">
   <div class="container">
     <div class="mk-two">
-      <div class="section-head" style="margin:0" data-whop hidden>
+      <div class="section-head" style="margin:0" data-whop>
         <span class="eyebrow">Two ways to pay</span>
         <h2>On the web or in the app. One membership.</h2>
         <p>On fundedlot.com, Whop takes the payment: card, Apple Pay or Google Pay, managed in your Whop account. In the app, the App Store or Google Play bills it. Either way it unlocks the same FundedLot account on every device.</p>
         <p><a class="link-arrow" href="/mentor/#guarantee">The money-back guarantee</a></p>
       </div>
-      <div class="section-head" style="margin:0" data-whop-off>
+      <div class="section-head" style="margin:0" data-whop-off hidden>
         <span class="eyebrow">Why in the app</span>
         <h2>Pay where your phone already keeps your subscriptions</h2>
         <p>Your App Store or Google Play account bills it, shows it next to your other subscriptions and cancels it in two taps. No card form on a website, and a refund path you already know. On a phone, every "Get the app" button on this site opens your own store.</p>
@@ -189,7 +194,8 @@
         <div class="cfg-lines">
           <div><span>1 · Sign in on the website</span><b>free</b></div>
           <div><span>2 · Save your plan</span><b>2 min</b></div>
-          <div><span>3 · Join in the app</span><b>store</b></div>
+          <div data-whop-off hidden><span>3 · Join in the app</span><b>store</b></div>
+          <div data-whop><span>3 · Join, on the web or in the app</span><b>card or store</b></div>
           <div><span>4 · Signals, sized for you</span><b class="pos">app + Telegram</b></div>
         </div>
         <a class="btn btn-volt" href="/account/" data-signin data-next="/account/">Sign in &amp; build my plan</a>
@@ -205,19 +211,19 @@
       <h2>Pricing questions</h2>
     </div>
     <div class="faq-list">
-      <details class="faq" data-whop hidden>
+      <details class="faq" data-whop>
         <summary>Can I pay on the website?</summary>
         <div class="a"><p>Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play.</p></div>
       </details>
-      <details class="faq" data-whop hidden>
+      <details class="faq" data-whop>
         <summary>Who is Whop?</summary>
         <div class="a"><p>Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account.</p></div>
       </details>
-      <details class="faq" data-whop-off>
+      <details class="faq" data-whop-off hidden>
         <summary>Why is the price not on this page?</summary>
         <div class="a"><p>The App Store and Google Play set the price in your own currency, and the app shows it before you confirm. Showing one dollar figure here would be wrong for most of the world.</p></div>
       </details>
-      <details class="faq" data-whop-off>
+      <details class="faq" data-whop-off hidden>
         <summary>Can I pay on the website?</summary>
         <div class="a"><p>Not yet. Sign in and save your plan here, then join in the app. On an Android phone the button opens Google Play; on an iPhone it opens the App Store.</p></div>
       </details>
@@ -250,7 +256,7 @@
     </div>
   </div>
 </section>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -354,69 +360,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

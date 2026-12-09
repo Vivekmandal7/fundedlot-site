@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -55,7 +60,7 @@
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=7e6d3e9f">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot trading signals","serviceType":"Trading signals and mentorship","description":"Trading signals with entry, stop loss and three targets on forex, gold, indices and crypto, sized to your account and prop firm rules on any platform. Public record, app and Telegram.","url":"https://www.fundedlot.com/signals/","areaServed":"Worldwide","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a FundedLot signal contain?","acceptedAnswer":{"@type":"Answer","text":"A market, a direction, an entry, a stop loss and three take-profit targets (TP1, TP2, TP3), with the reasoning in plain words. Updates follow when a target is reached or the stop moves. In the app, each signal also shows the lot size for your own account."}},{"@type":"Question","name":"Which markets do the signals cover?","acceptedAnswer":{"@type":"Answer","text":"The desk posts on forex pairs, majors and crosses, on gold and silver, on the Dow, the Nasdaq 100 and the S&amp;P 500, and on crypto such as Bitcoin, Ethereum and Solana, whenever it has a clean setup. The mentor's signals and your plan can take in any market worldwide, India and Japan included."}},{"@type":"Question","name":"Which trading platforms can I use?","acceptedAnswer":{"@type":"Answer","text":"Any. MT4, MT5, cTrader, DXtrade, Match-Trader, TradeLocker, TradingView, NinjaTrader, Tradovate, or any broker or exchange. A signal is a set of prices you place yourself; FundedLot never connects to your trading account."}},{"@type":"Question","name":"How is the lot size worked out?","acceptedAnswer":{"@type":"Answer","text":"From your account size and your risk per trade, divided by the distance from entry to stop. The app then caps it so one full stop never uses more than a quarter of your firm's daily loss limit or a tenth of its max loss, and rounds down, never up. The calculator on this page runs the same arithmetic."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. On the pricing page , sign in and pay through Whop with a card, Apple Pay or Google Pay; the membership opens in the app on the same account. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The website is for your account and your plan. The subscription, FundedLot Mentorship, is bought in the app, monthly or yearly, through the App Store or Google Play, in your own currency. On a phone, every \"Get the app\" button on this site opens your store directly."}},{"@type":"Question","name":"What is free?","acceptedAnswer":{"@type":"Answer","text":"Signing in and saving your plan, the public signal record on this site and in the app, the sizing calculator, free prop firm challenge practice on virtual funds, and the lessons. Live signals, the mentor, the AI coach and the full Mistake Lab come with the subscription."}},{"@type":"Question","name":"Are the results real?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each signal posts at the live price before the move, never after it, and a tracker follows it on 1-minute bars to a target or the stop; a result the desk closes by hand says so. Losses stay on the record next to the wins, and a signal taken down after it traded still counts. A past record never promises future results."}},{"@type":"Question","name":"Does my prop firm allow signals?","acceptedAnswer":{"@type":"Answer","text":"Most firms allow you to trade your own decisions from any analysis, and many forbid copy trading, shared accounts or trading tools run by someone else. With FundedLot you read the signal and place the trade yourself, at your own size. Check your firm's rules on third-party signals before you start."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Signals are educational market analysis. You decide whether to trade, where and at what size. Trading involves substantial risk of loss."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Signals","item":"https://www.fundedlot.com/signals/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot trading signals","serviceType":"Trading signals and mentorship","description":"Trading signals with entry, stop loss and three targets on forex, gold, indices and crypto, sized to your account and prop firm rules on any platform. Public record, app and Telegram.","url":"https://www.fundedlot.com/signals/","areaServed":"Worldwide","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a FundedLot signal contain?","acceptedAnswer":{"@type":"Answer","text":"A market, a direction, an entry, a stop loss and three take-profit targets (TP1, TP2, TP3), with the reasoning in plain words. Updates follow when a target is reached or the stop moves. In the app, each signal also shows the lot size for your own account."}},{"@type":"Question","name":"Which markets do the signals cover?","acceptedAnswer":{"@type":"Answer","text":"The desk posts on forex pairs, majors and crosses, on gold and silver, on the Dow, the Nasdaq 100 and the S&amp;P 500, and on crypto such as Bitcoin, Ethereum and Solana, whenever it has a clean setup. The mentor's signals and your plan can take in any market worldwide, India and Japan included."}},{"@type":"Question","name":"Which trading platforms can I use?","acceptedAnswer":{"@type":"Answer","text":"Any. MT4, MT5, cTrader, DXtrade, Match-Trader, TradeLocker, TradingView, NinjaTrader, Tradovate, or any broker or exchange. A signal is a set of prices you place yourself; FundedLot never connects to your trading account."}},{"@type":"Question","name":"How is the lot size worked out?","acceptedAnswer":{"@type":"Answer","text":"From your account size and your risk per trade, divided by the distance from entry to stop. The app then caps it so one full stop never uses more than a quarter of your firm's daily loss limit or a tenth of its max loss, and rounds down, never up. The calculator on this page runs the same arithmetic."}},{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. On the pricing page, sign in and pay through Whop with a card, Apple Pay or Google Pay; the membership opens in the app on the same account. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"What is free?","acceptedAnswer":{"@type":"Answer","text":"Signing in and saving your plan, the public signal record on this site and in the app, the sizing calculator, free prop firm challenge practice on virtual funds, and the lessons. Live signals, the mentor, the AI coach and the full Mistake Lab come with the subscription."}},{"@type":"Question","name":"Are the results real?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each signal posts at the live price before the move, never after it, and a tracker follows it on 1-minute bars to a target or the stop; a result the desk closes by hand says so. Losses stay on the record next to the wins, and a signal taken down after it traded still counts. A past record never promises future results."}},{"@type":"Question","name":"Does my prop firm allow signals?","acceptedAnswer":{"@type":"Answer","text":"Most firms allow you to trade your own decisions from any analysis, and many forbid copy trading, shared accounts or trading tools run by someone else. With FundedLot you read the signal and place the trade yourself, at your own size. Check your firm's rules on third-party signals before you start."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Signals are educational market analysis. You decide whether to trade, where and at what size. Trading involves substantial risk of loss."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Signals","item":"https://www.fundedlot.com/signals/"}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -341,11 +346,11 @@
         <summary>How is the lot size worked out?</summary>
         <div class="a"><p>From your account size and your risk per trade, divided by the distance from entry to stop. The app then caps it so one full stop never uses more than a quarter of your firm's daily loss limit or a tenth of its max loss, and rounds down, never up. The calculator on this page runs the same arithmetic.</p></div>
       </details>
-      <details class="faq" data-whop hidden>
+      <details class="faq" data-whop>
         <summary>Can I pay on the website?</summary>
         <div class="a"><p>Yes. On the <a href="/pricing/#join">pricing page</a>, sign in and pay through Whop with a card, Apple Pay or Google Pay; the membership opens in the app on the same account. You can also join in the app through the App Store or Google Play.</p></div>
       </details>
-      <details class="faq" data-whop-off>
+      <details class="faq" data-whop-off hidden>
         <summary>Can I pay on the website?</summary>
         <div class="a"><p>Not yet. The website is for your account and your plan. The subscription, FundedLot Mentorship, is bought in the app, monthly or yearly, through the App Store or Google Play, in your own currency. On a phone, every "Get the app" button on this site opens your store directly.</p></div>
       </details>
@@ -385,93 +390,85 @@
   </div>
 </section>
 
-<script>
-(function () {
-  /* The sizing calculator: the app's own rule (lib/features/mentor/signal_sizing.dart). */
-  var FIRMS = [
-    ['FTMO', 5, 10], ['FundedNext', 5, 10], ['The5ers', 5, 10], ['FundingPips', 5, 10], ['Alpha Capital', 5, 10],
-    ['E8 Markets', 5, 8], ['MyFundedFX', 5, 8], ['FXIFY', 4, 10], ['Maven Trading', 4, 8], ['Blue Guardian', 4, 8],
-    ['Topstep', 2, 4], ['Apex Trader Funding', null, 5], ['Other: 5% daily, 10% max', 5, 10]
-  ];
-  var EXAMPLE = {
-    forex: { name: 'EUR/USD', side: 'long', entry: 1.0850, stop: 1.0835, targets: [1.0865, 1.0880, 1.0895] },
-    metals: { name: 'Gold', side: 'long', entry: 4000, stop: 3985, targets: [4015, 4030, 4045] },
-    indices: { name: 'Nasdaq 100', side: 'long', entry: 25000, stop: 24900, targets: [25100, 25200, 25300] },
-    crypto: { name: 'Bitcoin', side: 'long', entry: 100000, stop: 99000, targets: [101000, 102000, 103000] }
-  };
-  var st = { market: 'forex', goal: 'prop', size: 100000, risk: 0.5, firm: 0 };
-  var root = document.getElementById('cfg');
-  if (!root) return;
-  var $ = function (id) { return document.getElementById(id); };
-  var firmSel = $('cfg-firm');
-  FIRMS.forEach(function (f, i) { var o = document.createElement('option'); o.value = i; o.textContent = f[0]; firmSel.appendChild(o); });
-
-  function levels() { try { return JSON.parse($('rec-levels').textContent || '{}'); } catch (e) { return {}; } }
-  function unitValue(sym, entry, market) {
-    if (market === 'forex') return /USD$/.test(sym) ? 100000 : 100000 / entry;
-    if (market === 'metals') return /XAG/.test(sym) ? 5000 : 100;
-    return 1;
-  }
-  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-  var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
-
-  function render() {
-    var real = levels()[st.market];
-    var sig = real || EXAMPLE[st.market];
-    var sym = real ? real.instrument : ({ forex: 'EURUSD', metals: 'XAUUSD', indices: 'NAS100', crypto: 'BTCUSD' })[st.market];
-    var firm = FIRMS[st.firm];
-    var daily = st.goal === 'prop' ? firm[1] : null, overall = st.goal === 'prop' ? firm[2] : null;
-    $('cfg-firm-row').hidden = st.goal !== 'prop';
-    $('cfg-rules').value = (daily == null ? 'none' : daily + '%') + ' · ' + overall + '%';
-
-    var dist = Math.abs(sig.entry - sig.stop);
-    var risk = st.risk, capped = null;
-    if (daily != null && risk > daily * 0.25) { risk = daily * 0.25; capped = 'daily'; }
-    if (overall != null && risk > overall * 0.10) { risk = overall * 0.10; capped = 'overall'; }
-    var budget = st.size * risk / 100;
-    var unit = unitValue(sym, sig.entry, st.market);
-    var lots = Math.floor((budget / (dist * unit) + 1e-9) / 0.01) * 0.01;
-    var tooSmall = lots < 0.01;
-    if (tooSmall) lots = 0.01;
-    var lossAtStop = lots * dist * unit;
-
-    $('cfg-k').textContent = real ? 'The newest real ' + ({ forex: 'forex', metals: 'metals', indices: 'index', crypto: 'crypto' })[st.market] + ' signal' : 'Example levels';
-    $('cfg-title').textContent = sig.name + ' ' + (sig.side === 'short' ? 'SELL' : 'BUY') + ' at ' + sig.entry;
-    $('cfg-src').textContent = real ? 'Posted ' + real.when + ' · stop ' + sig.stop : 'No closed signal in this market on the record yet, so these levels are an example.';
-    $('cfg-lots').textContent = fmt(lots);
-    $('cfg-unit').textContent = st.market === 'crypto' ? 'coins' : 'lots';
-    var rows = [['If the stop is hit', '−' + usd(lossAtStop) + ' (' + fmt(lossAtStop / st.size * 100) + '%)', 'neg']];
-    sig.targets.forEach(function (t, i) { rows.push(['TP' + (i + 1) + ' at ' + t, '+' + usd(lots * Math.abs(t - sig.entry) * unit), 'pos']); });
-    $('cfg-lines').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b class="' + r[2] + '">' + r[1] + '</b></div>'; }).join('');
-    var safe;
-    if (tooSmall) safe = 'This account is small for this stop: even the smallest size, 0.01, risks more than your setting.';
-    else if (daily != null) safe = '<strong>' + Math.floor(st.size * daily / 100 / lossAtStop + 1e-9) + ' full stops in a row</strong> before your ' + daily + '% daily limit.' + (capped ? ' Your risk was lowered to ' + fmt(risk) + '% to stay inside the firm’s ' + (capped === 'daily' ? 'daily' : 'max') + ' limit.' : '');
-    else if (st.goal === 'prop') safe = 'This firm counts drawdown in dollars. A full stop uses ' + fmt(lossAtStop / (st.size * overall / 100) * 100) + '% of its ' + overall + '% max loss.';
-    else safe = 'A full stop costs <strong>' + fmt(lossAtStop / st.size * 100) + '%</strong> of your account. Your own risk, your own rules.';
-    $('cfg-safe').innerHTML = safe;
-    var q = '?goal=' + st.goal + '&size=' + st.size + '&risk=' + st.risk + '&markets=' + st.market + (st.goal === 'prop' && st.firm < FIRMS.length - 1 ? '&firm=' + encodeURIComponent(firm[0]) : '');
-    var save = $('cfg-save');
-    save.href = '/account/' + q;
-    save.setAttribute('data-next', '/account/' + q);
-  }
-
-  root.querySelectorAll('.opts').forEach(function (group) {
-    var k = group.getAttribute('data-k');
-    group.addEventListener('click', function (e) {
-      var b = e.target.closest('.opt');
-      if (!b) return;
-      group.querySelectorAll('.opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var v = b.getAttribute('data-v');
-      st[k] = (k === 'size' || k === 'risk') ? parseFloat(v) : v;
-      render();
-    });
-  });
-  firmSel.addEventListener('change', function () { st.firm = parseInt(firmSel.value, 10); render(); });
-  document.addEventListener('fl:catalog', render);
-  render();
-})();
-</script>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script>(function () {
+var FIRMS = [
+['FTMO', 5, 10], ['FundedNext', 5, 10], ['The5ers', 5, 10], ['FundingPips', 5, 10], ['Alpha Capital', 5, 10],
+['E8 Markets', 5, 8], ['MyFundedFX', 5, 8], ['FXIFY', 4, 10], ['Maven Trading', 4, 8], ['Blue Guardian', 4, 8],
+['Topstep', 2, 4], ['Apex Trader Funding', null, 5], ['Other: 5% daily, 10% max', 5, 10]
+];
+var EXAMPLE = {
+forex: { name: 'EUR/USD', side: 'long', entry: 1.0850, stop: 1.0835, targets: [1.0865, 1.0880, 1.0895] },
+metals: { name: 'Gold', side: 'long', entry: 4000, stop: 3985, targets: [4015, 4030, 4045] },
+indices: { name: 'Nasdaq 100', side: 'long', entry: 25000, stop: 24900, targets: [25100, 25200, 25300] },
+crypto: { name: 'Bitcoin', side: 'long', entry: 100000, stop: 99000, targets: [101000, 102000, 103000] }
+};
+var st = { market: 'forex', goal: 'prop', size: 100000, risk: 0.5, firm: 0 };
+var root = document.getElementById('cfg');
+if (!root) return;
+var $ = function (id) { return document.getElementById(id); };
+var firmSel = $('cfg-firm');
+FIRMS.forEach(function (f, i) { var o = document.createElement('option'); o.value = i; o.textContent = f[0]; firmSel.appendChild(o); });
+function levels() { try { return JSON.parse($('rec-levels').textContent || '{}'); } catch (e) { return {}; } }
+function unitValue(sym, entry, market) {
+if (market === 'forex') return /USD$/.test(sym) ? 100000 : 100000 / entry;
+if (market === 'metals') return /XAG/.test(sym) ? 5000 : 100;
+return 1;
+}
+var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+function render() {
+var real = levels()[st.market];
+var sig = real || EXAMPLE[st.market];
+var sym = real ? real.instrument : ({ forex: 'EURUSD', metals: 'XAUUSD', indices: 'NAS100', crypto: 'BTCUSD' })[st.market];
+var firm = FIRMS[st.firm];
+var daily = st.goal === 'prop' ? firm[1] : null, overall = st.goal === 'prop' ? firm[2] : null;
+$('cfg-firm-row').hidden = st.goal !== 'prop';
+$('cfg-rules').value = (daily == null ? 'none' : daily + '%') + ' · ' + overall + '%';
+var dist = Math.abs(sig.entry - sig.stop);
+var risk = st.risk, capped = null;
+if (daily != null && risk > daily * 0.25) { risk = daily * 0.25; capped = 'daily'; }
+if (overall != null && risk > overall * 0.10) { risk = overall * 0.10; capped = 'overall'; }
+var budget = st.size * risk / 100;
+var unit = unitValue(sym, sig.entry, st.market);
+var lots = Math.floor((budget / (dist * unit) + 1e-9) / 0.01) * 0.01;
+var tooSmall = lots < 0.01;
+if (tooSmall) lots = 0.01;
+var lossAtStop = lots * dist * unit;
+$('cfg-k').textContent = real ? 'The newest real ' + ({ forex: 'forex', metals: 'metals', indices: 'index', crypto: 'crypto' })[st.market] + ' signal' : 'Example levels';
+$('cfg-title').textContent = sig.name + ' ' + (sig.side === 'short' ? 'SELL' : 'BUY') + ' at ' + sig.entry;
+$('cfg-src').textContent = real ? 'Posted ' + real.when + ' · stop ' + sig.stop : 'No closed signal in this market on the record yet, so these levels are an example.';
+$('cfg-lots').textContent = fmt(lots);
+$('cfg-unit').textContent = st.market === 'crypto' ? 'coins' : 'lots';
+var rows = [['If the stop is hit', '−' + usd(lossAtStop) + ' (' + fmt(lossAtStop / st.size * 100) + '%)', 'neg']];
+sig.targets.forEach(function (t, i) { rows.push(['TP' + (i + 1) + ' at ' + t, '+' + usd(lots * Math.abs(t - sig.entry) * unit), 'pos']); });
+$('cfg-lines').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b class="' + r[2] + '">' + r[1] + '</b></div>'; }).join('');
+var safe;
+if (tooSmall) safe = 'This account is small for this stop: even the smallest size, 0.01, risks more than your setting.';
+else if (daily != null) safe = '<strong>' + Math.floor(st.size * daily / 100 / lossAtStop + 1e-9) + ' full stops in a row</strong> before your ' + daily + '% daily limit.' + (capped ? ' Your risk was lowered to ' + fmt(risk) + '% to stay inside the firm’s ' + (capped === 'daily' ? 'daily' : 'max') + ' limit.' : '');
+else if (st.goal === 'prop') safe = 'This firm counts drawdown in dollars. A full stop uses ' + fmt(lossAtStop / (st.size * overall / 100) * 100) + '% of its ' + overall + '% max loss.';
+else safe = 'A full stop costs <strong>' + fmt(lossAtStop / st.size * 100) + '%</strong> of your account. Your own risk, your own rules.';
+$('cfg-safe').innerHTML = safe;
+var q = '?goal=' + st.goal + '&size=' + st.size + '&risk=' + st.risk + '&markets=' + st.market + (st.goal === 'prop' && st.firm < FIRMS.length - 1 ? '&firm=' + encodeURIComponent(firm[0]) : '');
+var save = $('cfg-save');
+save.href = '/account/' + q;
+save.setAttribute('data-next', '/account/' + q);
+}
+root.querySelectorAll('.opts').forEach(function (group) {
+var k = group.getAttribute('data-k');
+group.addEventListener('click', function (e) {
+var b = e.target.closest('.opt');
+if (!b) return;
+group.querySelectorAll('.opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+var v = b.getAttribute('data-v');
+st[k] = (k === 'size' || k === 'risk') ? parseFloat(v) : v;
+render();
+});
+});
+firmSel.addEventListener('change', function () { st.firm = parseInt(firmSel.value, 10); render(); });
+document.addEventListener('fl:catalog', render);
+render();
+})();</script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -575,69 +572,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

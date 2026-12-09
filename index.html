@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -55,7 +60,7 @@
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=7e6d3e9f">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/","logo":"https://www.fundedlot.com/assets/apple-touch-icon.png","image":"https://www.fundedlot.com/assets/og.png","email":"support@fundedlot.com","sameAs":["https://www.instagram.com/fundedlot","https://x.com/fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387","https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"],"slogan":"Signals sized to your rules","contactPoint":{"@type":"ContactPoint","email":"support@fundedlot.com","contactType":"customer support","availableLanguage":"en"}},{"@context":"https://schema.org","@type":"WebSite","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/"},{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FundedLot a prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt."}},{"@type":"Question","name":"Is the membership a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded."}},{"@type":"Question","name":"Are the prices and rules realistic?","acceptedAnswer":{"@type":"Answer","text":"Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves."}},{"@type":"Question","name":"Will passing a FundedLot challenge get me a funded account?","acceptedAnswer":{"@type":"Answer","text":"No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns."}},{"@type":"Question","name":"Where does it run?","acceptedAnswer":{"@type":"Answer","text":"On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app from the download page ."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure ."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/","logo":"https://www.fundedlot.com/assets/apple-touch-icon.png","image":"https://www.fundedlot.com/assets/og.png","email":"support@fundedlot.com","sameAs":["https://www.instagram.com/fundedlot","https://x.com/fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387","https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"],"slogan":"Signals sized to your rules","contactPoint":{"@type":"ContactPoint","email":"support@fundedlot.com","contactType":"customer support","availableLanguage":"en"}},{"@context":"https://schema.org","@type":"WebSite","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/"},{"@context":"https://schema.org","@type":"WebApplication","name":"FundedLot web terminal","alternateName":["FundedLot","FundedLot web workspace"],"url":"https://www.fundedlot.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"A current browser with JavaScript. Nothing to install.","description":"A browser trading terminal for prop firm practice: live market prices, virtual funds, charts, market and pending orders with stop loss and take profit, and prop firm rules checked on every price. The same account, plan and membership work in the iOS and Android app.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free practice account","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"FundedLot Mentorship, monthly","price":"8.99","priceCurrency":"USD","category":"subscription","url":"https://www.fundedlot.com/pricing/"},{"@type":"Offer","name":"FundedLot Mentorship, yearly","price":"49.99","priceCurrency":"USD","category":"subscription","url":"https://www.fundedlot.com/pricing/"}],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"}},{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FundedLot a prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt."}},{"@type":"Question","name":"Is the membership a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded."}},{"@type":"Question","name":"Are the prices and rules realistic?","acceptedAnswer":{"@type":"Answer","text":"Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves."}},{"@type":"Question","name":"Will passing a FundedLot challenge get me a funded account?","acceptedAnswer":{"@type":"Answer","text":"No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns."}},{"@type":"Question","name":"Where does it run?","acceptedAnswer":{"@type":"Answer","text":"On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app from the download page."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure."}}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -97,10 +102,6 @@
 </header>
 
 <main id="main">
-<!-- Print homepage (docs/web/PRINT_DIRECTION.md). Two papers, night and cream,
-     and colour that arrives as halftone plates (static/halftone.js). Every
-     product picture is a real capture of a practice account; every number is
-     a rule, a spec or a count the server publishes. -->
 <div class="nx">
 
 <section class="nx-hero">
@@ -501,25 +502,25 @@
         <span class="flag">Money-back guarantee</span>
         <h3>FundedLot Mentorship</h3>
         <div class="amount dk-amount">Monthly or yearly</div>
-        <div class="per" data-whop-off>Price shown in the app, in your currency</div>
-        <div class="per" data-whop hidden>On the web <span data-whop-label="monthly"></span><span data-whop-sep hidden> · </span><span data-whop-label="annual"></span></div>
+        <div class="per" data-whop-off hidden>Price shown in the app, in your currency</div>
+        <div class="per" data-whop>On the web <span data-whop-label="monthly">$8.99 / month</span><span data-whop-sep> · </span><span data-whop-label="annual">$49.99 / year</span></div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live signals: entry, stop loss and 3 targets</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lot size for your account, inside your rules</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1:1 mentor chat and a monthly review</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AI coach, the full Mistake Lab, no ads</li>
         </ul>
-        <div class="whop-buy" data-whop hidden id="join">
+        <div class="whop-buy" data-whop id="join">
           <button class="btn btn-volt" type="button" data-whop-plan="monthly">Pay monthly on the web</button>
           <button class="btn btn-ghost" type="button" data-whop-plan="annual">Pay yearly on the web</button>
           <p class="whop-err" role="alert" hidden></p>
           <p class="fine">Secure checkout by Whop. You sign in first, so the membership lands on your FundedLot account and opens in the app too.</p>
         </div>
-        <a class="btn btn-volt" href="/download/" data-get-app data-whop-off>Join in the app</a>
+        <a class="btn btn-volt" href="/download/" data-get-app data-whop-off hidden>Join in the app</a>
       </div>
     </div>
-    <p class="price-note" data-whop-off>Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency.</p>
-    <p class="price-note" data-whop hidden>Pay on the web through Whop, or in the app through the App Store or Google Play. One membership, one account. <a href="/pricing/">Everything that is included</a></p>
+    <p class="price-note" data-whop-off hidden>Subscriptions are bought and managed in the app through the App Store or Google Play, which set the local price and currency.</p>
+    <p class="price-note" data-whop>Pay on the web through Whop, or in the app through the App Store or Google Play. One membership, one account. <a href="/pricing/">Everything that is included</a></p>
   </div>
 </section>
 
@@ -578,147 +579,131 @@
 </section>
 
 </div>
-<script>
-/* Print homepage: scroll reveal, the stage tilt, the challenge sizes, the
-   market tabs and the live tape. Everything here is progressive: with no
-   script the page shows the $100K rules, the forex table and a plain list. */
-(function () {
-  var d = document, html = d.documentElement;
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var meta = function (n) { var m = d.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
-
-  /* reveal */
-  var rv = [].slice.call(d.querySelectorAll('.nx .rv'));
-  if (!calm && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    rv.forEach(function (el, i) { el.style.setProperty('--rv-d', (i % 4) * 70 + 'ms'); io.observe(el); });
-    setTimeout(function () { rv.forEach(function (el) { el.classList.add('in'); }); }, 4000);
-  }
-
-  /* the terminal lies back at the top and stands up as it scrolls in */
-  var stage = d.querySelector('[data-tilt]');
-  if (stage && !calm) {
-    var tick = false;
-    var tilt = function () {
-      tick = false;
-      var r = stage.getBoundingClientRect(), vh = window.innerHeight || 800;
-      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
-      stage.style.setProperty('--tilt', (1 - p).toFixed(3));
-    };
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(tilt); } }, { passive: true });
-    window.addEventListener('resize', tilt);
-    tilt();
-  }
-
-  /* challenge sizes: the server's published practice rules, the page's own as the fallback */
-  var cfg = d.querySelector('[data-cfg]');
-  var firm = { profitTargetPct: 10, maxDailyDrawdownPct: 4, maxTotalDrawdownPct: 8, drawdownType: 'trailing', minTradingDays: 5,
-    consistencyMaxDayShare: 0.4, forbidWeekendHolding: true, maxRiskPctPerTrade: 2 };
-  var plans = [5000, 10000, 25000, 50000, 100000, 200000], size = 100000;
-  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-  var short = function (n) { return '$' + (n >= 1000000 ? (n / 1000000) + 'M' : n >= 1000 ? (n / 1000) + 'K' : n); };
-  var pct = function (n) { return (Math.round(n * 100) / 100) + '%'; };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  function put(key, text) { if (!cfg) return; var el = cfg.querySelector('[data-cfg-out="' + key + '"]'); if (el && el.textContent !== text) { el.textContent = text; if (!calm) { el.classList.remove('nx-flip'); void el.offsetWidth; el.classList.add('nx-flip'); } } }
-  function draw() {
-    if (!cfg) return;
-    put('size', usd(size));
-    put('target', usd(size * firm.profitTargetPct / 100)); put('targetPct', pct(firm.profitTargetPct) + ' of the account');
-    put('daily', usd(size * firm.maxDailyDrawdownPct / 100)); put('dailyPct', pct(firm.maxDailyDrawdownPct) + ' in one day');
-    put('maxdd', usd(size * firm.maxTotalDrawdownPct / 100)); put('maxddPct', pct(firm.maxTotalDrawdownPct) + (firm.drawdownType === 'trailing' ? ', trailing' : ', from the starting balance'));
-    var rows = [];
-    if (firm.minTradingDays > 0) rows.push(['Minimum trading days', firm.minTradingDays + (firm.minTradingDays === 1 ? ' day' : ' days')]);
-    if (firm.consistencyMaxDayShare > 0 && firm.consistencyMaxDayShare < 1) rows.push(['Best single day', 'At most ' + pct(firm.consistencyMaxDayShare * 100) + ' of total profit']);
-    if (firm.maxRiskPctPerTrade > 0) rows.push(['Risk on one trade', 'Up to ' + pct(firm.maxRiskPctPerTrade) + ' (' + usd(size * firm.maxRiskPctPerTrade / 100) + ')']);
-    rows.push(['Weekend holding', firm.forbidWeekendHolding ? 'Not allowed' : 'Allowed']);
-    rows.push(['First evaluation', 'Free in the app', 'is-up']);
-    var box = cfg.querySelector('[data-cfg-rows]');
-    if (box) box.innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('');
-    [].forEach.call(cfg.querySelectorAll('[data-size]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-size') === size)); });
-  }
-  function sizes() {
-    var box = cfg && cfg.querySelector('[data-cfg-sizes]'); if (!box) return;
-    box.innerHTML = plans.map(function (n) { return '<button type="button" data-size="' + n + '" aria-pressed="' + (n === size) + '">' + short(n) + '</button>'; }).join('');
-  }
-  function facts() {
-    var top = short(Math.max.apply(null, plans));
-    [].forEach.call(d.querySelectorAll('[data-top-size]'), function (el) { el.textContent = top; });
-    var map = { target: pct(firm.profitTargetPct).replace('%', ''), daily: pct(firm.maxDailyDrawdownPct).replace('%', ''), maxdd: pct(firm.maxTotalDrawdownPct).replace('%', ''),
-      ddtype: firm.drawdownType === 'trailing' ? 'trailing' : 'from the start' };
-    Object.keys(map).forEach(function (k) { [].forEach.call(d.querySelectorAll('[data-rule="' + k + '"]'), function (el) { el.textContent = map[k]; }); });
-  }
-  if (cfg) {
-    cfg.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-size]'); if (!b) return;
-      size = +b.getAttribute('data-size'); draw();
-    });
-    var api = meta('fl-api');
-    if (api && window.fetch) {
-      fetch(api + '/api/web/practice/rules').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        if (!j || !j.firm || !j.plans) return;
-        var live = j.plans.filter(function (p) { return p && p.active && p.size > 0; }).map(function (p) { return p.size; }).sort(function (a, b) { return a - b; });
-        if (!live.length || !(j.firm.profitTargetPct > 0)) return;
-        plans = live; firm = j.firm;
-        if (plans.indexOf(size) < 0) { var pop = j.plans.filter(function (p) { return p.popular && p.active; })[0]; size = pop ? pop.size : plans[plans.length - 1]; }
-        sizes(); draw(); facts();
-      }).catch(function () {});
-    }
-  }
-
-  /* market tabs */
-  var mk = d.querySelector('[data-mk]');
-  if (mk) {
-    mk.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[data-mk-tab]'); if (!t) return;
-      var id = t.getAttribute('data-mk-tab');
-      [].forEach.call(mk.querySelectorAll('[data-mk-tab]'), function (b) { b.setAttribute('aria-selected', String(b === t)); b.tabIndex = b === t ? 0 : -1; });
-      [].forEach.call(mk.querySelectorAll('[data-mk-panel]'), function (p) { p.hidden = p.getAttribute('data-mk-panel') !== id; });
-    });
-    mk.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var tabs = [].slice.call(mk.querySelectorAll('[data-mk-tab]')), i = tabs.indexOf(d.activeElement); if (i < 0) return;
-      e.preventDefault();
-      var n = tabs[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      n.focus(); n.click();
-    });
-  }
-
-  /* the live tape: TradingView's own embed, loaded only when the strip is near the screen */
-  var tape = d.querySelector('[data-tape]');
-  if (tape && 'IntersectionObserver' in window) {
-    var once = new IntersectionObserver(function (es) {
-      if (!es.some(function (e) { return e.isIntersecting; })) return;
-      once.disconnect();
-      var host = d.createElement('div'); host.className = 'tradingview-widget-container nx-tape-live';
-      var inner = d.createElement('div'); inner.className = 'tradingview-widget-container__widget'; host.appendChild(inner);
-      var s = d.createElement('script'); s.async = true;
-      s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
-      s.text = JSON.stringify({
-        symbols: [
-          { proName: 'FX_IDC:EURUSD', title: 'EUR/USD' }, { proName: 'FX_IDC:GBPUSD', title: 'GBP/USD' }, { proName: 'FX_IDC:USDJPY', title: 'USD/JPY' },
-          { proName: 'OANDA:XAUUSD', title: 'Gold' }, { proName: 'OANDA:XAGUSD', title: 'Silver' },
-          { proName: 'FOREXCOM:NSXUSD', title: 'US 100' }, { proName: 'FOREXCOM:SPXUSD', title: 'US 500' }, { proName: 'FOREXCOM:DJI', title: 'US 30' },
-          { proName: 'KRAKEN:BTCUSD', title: 'Bitcoin' }, { proName: 'KRAKEN:ETHUSD', title: 'Ethereum' }, { proName: 'KRAKEN:SOLUSD', title: 'Solana' }
-        ],
-        showSymbolLogo: true, isTransparent: true, displayMode: 'regular', colorTheme: 'light', locale: 'en'
-      });
-      s.onerror = function () { host.remove(); };
-      host.appendChild(s);
-      tape.appendChild(host);
-      /* the plain list stays until the embed has really drawn its frame */
-      var tries = 0, wait = setInterval(function () {
-        var f = host.querySelector('iframe');
-        if (f && f.offsetHeight > 20) { clearInterval(wait); setTimeout(function () { tape.parentNode.classList.add('is-live'); var l = d.querySelector('[data-tape-label]'); if (l) l.textContent = 'Live markets'; }, 1200); }
-        else if (++tries > 40) { clearInterval(wait); host.remove(); }
-      }, 300);
-    }, { rootMargin: '300px' });
-    once.observe(tape);
-  }
-})();
-</script>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script>(function () {
+var d = document, html = d.documentElement;
+var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var meta = function (n) { var m = d.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
+var rv = [].slice.call(d.querySelectorAll('.nx .rv'));
+if (!calm && 'IntersectionObserver' in window) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+rv.forEach(function (el, i) { el.style.setProperty('--rv-d', (i % 4) * 70 + 'ms'); io.observe(el); });
+setTimeout(function () { rv.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+}
+var stage = d.querySelector('[data-tilt]');
+if (stage && !calm) {
+var tick = false;
+var tilt = function () {
+tick = false;
+var r = stage.getBoundingClientRect(), vh = window.innerHeight || 800;
+var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+stage.style.setProperty('--tilt', (1 - p).toFixed(3));
+};
+window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(tilt); } }, { passive: true });
+window.addEventListener('resize', tilt);
+tilt();
+}
+var cfg = d.querySelector('[data-cfg]');
+var firm = { profitTargetPct: 10, maxDailyDrawdownPct: 4, maxTotalDrawdownPct: 8, drawdownType: 'trailing', minTradingDays: 5,
+consistencyMaxDayShare: 0.4, forbidWeekendHolding: true, maxRiskPctPerTrade: 2 };
+var plans = [5000, 10000, 25000, 50000, 100000, 200000], size = 100000;
+var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+var short = function (n) { return '$' + (n >= 1000000 ? (n / 1000000) + 'M' : n >= 1000 ? (n / 1000) + 'K' : n); };
+var pct = function (n) { return (Math.round(n * 100) / 100) + '%'; };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+function put(key, text) { if (!cfg) return; var el = cfg.querySelector('[data-cfg-out="' + key + '"]'); if (el && el.textContent !== text) { el.textContent = text; if (!calm) { el.classList.remove('nx-flip'); void el.offsetWidth; el.classList.add('nx-flip'); } } }
+function draw() {
+if (!cfg) return;
+put('size', usd(size));
+put('target', usd(size * firm.profitTargetPct / 100)); put('targetPct', pct(firm.profitTargetPct) + ' of the account');
+put('daily', usd(size * firm.maxDailyDrawdownPct / 100)); put('dailyPct', pct(firm.maxDailyDrawdownPct) + ' in one day');
+put('maxdd', usd(size * firm.maxTotalDrawdownPct / 100)); put('maxddPct', pct(firm.maxTotalDrawdownPct) + (firm.drawdownType === 'trailing' ? ', trailing' : ', from the starting balance'));
+var rows = [];
+if (firm.minTradingDays > 0) rows.push(['Minimum trading days', firm.minTradingDays + (firm.minTradingDays === 1 ? ' day' : ' days')]);
+if (firm.consistencyMaxDayShare > 0 && firm.consistencyMaxDayShare < 1) rows.push(['Best single day', 'At most ' + pct(firm.consistencyMaxDayShare * 100) + ' of total profit']);
+if (firm.maxRiskPctPerTrade > 0) rows.push(['Risk on one trade', 'Up to ' + pct(firm.maxRiskPctPerTrade) + ' (' + usd(size * firm.maxRiskPctPerTrade / 100) + ')']);
+rows.push(['Weekend holding', firm.forbidWeekendHolding ? 'Not allowed' : 'Allowed']);
+rows.push(['First evaluation', 'Free in the app', 'is-up']);
+var box = cfg.querySelector('[data-cfg-rows]');
+if (box) box.innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd></div>'; }).join('');
+[].forEach.call(cfg.querySelectorAll('[data-size]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-size') === size)); });
+}
+function sizes() {
+var box = cfg && cfg.querySelector('[data-cfg-sizes]'); if (!box) return;
+box.innerHTML = plans.map(function (n) { return '<button type="button" data-size="' + n + '" aria-pressed="' + (n === size) + '">' + short(n) + '</button>'; }).join('');
+}
+function facts() {
+var top = short(Math.max.apply(null, plans));
+[].forEach.call(d.querySelectorAll('[data-top-size]'), function (el) { el.textContent = top; });
+var map = { target: pct(firm.profitTargetPct).replace('%', ''), daily: pct(firm.maxDailyDrawdownPct).replace('%', ''), maxdd: pct(firm.maxTotalDrawdownPct).replace('%', ''),
+ddtype: firm.drawdownType === 'trailing' ? 'trailing' : 'from the start' };
+Object.keys(map).forEach(function (k) { [].forEach.call(d.querySelectorAll('[data-rule="' + k + '"]'), function (el) { el.textContent = map[k]; }); });
+}
+if (cfg) {
+cfg.addEventListener('click', function (e) {
+var b = e.target.closest && e.target.closest('[data-size]'); if (!b) return;
+size = +b.getAttribute('data-size'); draw();
+});
+var api = meta('fl-api');
+if (api && window.fetch) {
+fetch(api + '/api/web/practice/rules').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+if (!j || !j.firm || !j.plans) return;
+var live = j.plans.filter(function (p) { return p && p.active && p.size > 0; }).map(function (p) { return p.size; }).sort(function (a, b) { return a - b; });
+if (!live.length || !(j.firm.profitTargetPct > 0)) return;
+plans = live; firm = j.firm;
+if (plans.indexOf(size) < 0) { var pop = j.plans.filter(function (p) { return p.popular && p.active; })[0]; size = pop ? pop.size : plans[plans.length - 1]; }
+sizes(); draw(); facts();
+}).catch(function () {});
+}
+}
+var mk = d.querySelector('[data-mk]');
+if (mk) {
+mk.addEventListener('click', function (e) {
+var t = e.target.closest && e.target.closest('[data-mk-tab]'); if (!t) return;
+var id = t.getAttribute('data-mk-tab');
+[].forEach.call(mk.querySelectorAll('[data-mk-tab]'), function (b) { b.setAttribute('aria-selected', String(b === t)); b.tabIndex = b === t ? 0 : -1; });
+[].forEach.call(mk.querySelectorAll('[data-mk-panel]'), function (p) { p.hidden = p.getAttribute('data-mk-panel') !== id; });
+});
+mk.addEventListener('keydown', function (e) {
+if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+var tabs = [].slice.call(mk.querySelectorAll('[data-mk-tab]')), i = tabs.indexOf(d.activeElement); if (i < 0) return;
+e.preventDefault();
+var n = tabs[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+n.focus(); n.click();
+});
+}
+var tape = d.querySelector('[data-tape]');
+if (tape && 'IntersectionObserver' in window) {
+var once = new IntersectionObserver(function (es) {
+if (!es.some(function (e) { return e.isIntersecting; })) return;
+once.disconnect();
+var host = d.createElement('div'); host.className = 'tradingview-widget-container nx-tape-live';
+var inner = d.createElement('div'); inner.className = 'tradingview-widget-container__widget'; host.appendChild(inner);
+var s = d.createElement('script'); s.async = true;
+s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+s.text = JSON.stringify({
+symbols: [
+{ proName: 'FX_IDC:EURUSD', title: 'EUR/USD' }, { proName: 'FX_IDC:GBPUSD', title: 'GBP/USD' }, { proName: 'FX_IDC:USDJPY', title: 'USD/JPY' },
+{ proName: 'OANDA:XAUUSD', title: 'Gold' }, { proName: 'OANDA:XAGUSD', title: 'Silver' },
+{ proName: 'FOREXCOM:NSXUSD', title: 'US 100' }, { proName: 'FOREXCOM:SPXUSD', title: 'US 500' }, { proName: 'FOREXCOM:DJI', title: 'US 30' },
+{ proName: 'KRAKEN:BTCUSD', title: 'Bitcoin' }, { proName: 'KRAKEN:ETHUSD', title: 'Ethereum' }, { proName: 'KRAKEN:SOLUSD', title: 'Solana' }
+],
+showSymbolLogo: true, isTransparent: true, displayMode: 'regular', colorTheme: 'light', locale: 'en'
+});
+s.onerror = function () { host.remove(); };
+host.appendChild(s);
+tape.appendChild(host);
+var tries = 0, wait = setInterval(function () {
+var f = host.querySelector('iframe');
+if (f && f.offsetHeight > 20) { clearInterval(wait); setTimeout(function () { tape.parentNode.classList.add('is-live'); var l = d.querySelector('[data-tape-label]'); if (l) l.textContent = 'Live markets'; }, 1200); }
+else if (++tries > 40) { clearInterval(wait); host.remove(); }
+}, 300);
+}, { rootMargin: '300px' });
+once.observe(tape);
+}
+})();</script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -822,69 +807,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

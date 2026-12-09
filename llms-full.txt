@@ -1,0 +1,412 @@
+# FundedLot: the full brief
+
+> FundedLot (also written "Funded Lot") is a prop firm challenge practice platform: a trading
+> simulator that runs in a web browser (the web terminal at fundedlot.com/app, nothing to install) and
+> as an iOS and Android app. People rehearse a prop firm evaluation on virtual funds at live market
+> prices, under the rules prop firms publish (profit target, daily loss limit, trailing drawdown),
+> before they pay a firm for a real attempt. Practice is free. One paid membership, FundedLot
+> Mentorship, adds trading signals sized to the member's own prop firm rules, a 1:1 human mentor
+> and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
+> funded accounts or payouts. Signals are educational analysis, not financial advice.
+
+Key facts (checked 2026-12-09):
+
+- What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
+- Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
+- Markets: 62 markets across forex, gold and silver, stock indices and crypto, at live prices.
+- Rules: profit target, daily loss limit checked on equity, trailing maximum drawdown, minimum trading days and consistency, checked on every price with open trades included. A firm's own numbers can be typed in.
+- Free: the practice account on virtual funds, live prices and charts in the app and the web terminal, lessons, the public signal record, and the first full evaluation in the app. No card and no trial that expires.
+- Membership (FundedLot Mentorship): live signals with an entry, a stop loss and three targets; the lot size worked out for the member's account and rules; 1:1 mentor chat and a monthly review; the AI coach and the full Mistake Lab; no ads.
+- Price: $8.99 a month or $49.99 a year on the website (card, Apple Pay or Google Pay through Whop); in the app the App Store or Google Play sets the price in the buyer's currency. Monthly or yearly, cancel any time.
+- Signals: the FundedLot desk posts each one by hand at the live price, live prices decide the result, and every closed signal stays on a public record, losses included.
+- What it is not: not a broker, not a prop firm, no deposits, no real-money trading, no funded accounts, no payouts, no investment advice. Not affiliated with any prop firm.
+- Languages: the app is available in 16 languages, including Arabic, Hindi, Spanish, Portuguese, Indonesian, Japanese and Chinese.
+- Apps: [App Store](https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387), [Google Play](https://play.google.com/store/apps/details?id=com.myindianow.fundedlot). Contact: support@fundedlot.com
+
+## When FundedLot fits
+- Practising a prop firm challenge for free before paying for one.
+- A prop firm challenge simulator that enforces the daily loss limit and trailing drawdown, in a browser or on a phone.
+- Trading signals with the lot size worked out for a prop firm account's daily loss and maximum loss limits.
+- Finding out which trading habit keeps failing an evaluation: every mistake is detected and priced.
+
+## When it does not
+- Someone wants a funded account, trading capital or payouts: FundedLot sells none of these.
+- Someone wants a broker, real-money trading, copy trading or automated execution.
+
+## Questions and answers
+
+### From https://www.fundedlot.com/faq/
+
+**What is FundedLot, in one paragraph?**
+A prop firm challenge practice platform, in your browser and on iPhone and Android. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds at live prices, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt.
+
+**Is FundedLot a prop firm or broker?**
+Neither. We don't take deposits, route orders, offer real-money trading, sell funded accounts, or pay out profits. FundedLot is an educational simulator — the training ground, not the exam.
+
+**Will passing a FundedLot evaluation get me funded somewhere?**
+No. Passing earns a simulated funded stage inside the app and a shareable graduate certificate — recognition of practice, clearly labelled as simulation. No firm is obligated to honour it, and we promise no financial outcome. The real payoff is walking into a paid evaluation with the rules already boring to you.
+
+**How realistic is the simulation?**
+Prices are real market quotes across forex, metals, indices and crypto. Market hours are respected, spreads are realistic, and fills model slippage. Daily and total drawdown are enforced live against equity including open positions — the same basis real firms use. Trailing drawdown, balance- or equity-based daily loss, consistency and the timezone of the daily reset are enforced live too, from the rule profile you pick when you start an evaluation. What no simulator can replicate is the feeling of real money; we're honest about that in our risk disclosure.
+
+**Which rules can I practice?**
+Live, on every evaluation: profit targets, daily loss limits, total drawdown, minimum trading days, trailing drawdown, balance- or equity-based daily loss, consistency rules and the reset timezone, enforced tick by tick from the rule profile the evaluation carries. That profile is editable when you start, so you can mirror the fine print of the firm you're targeting; the simulated payout check replays the same rules over your trade history. See the rules guide.
+
+**Does the coach tell me what to trade?**
+Never. It analyzes how you trade — sizing, stops, timing, streaks — and reports what each habit cost you. It will say "your average risk is 2.4% and it cost you $1,180 this month". It will not say "buy EURUSD". Nothing in the app is financial advice.
+
+**What's actually free?**
+The full simulator, all instruments, real prices, the journal, coach headlines with mistake counts and fixes, the challenge autopsy, the courses with the graduate certificate, and one complete evaluation. Free means free — no card, no expiring trial.
+
+**What does the paid membership add?**
+One membership, FundedLot Mentorship, monthly or yearly, for the app and the web terminal alike: live signals with an entry, a stop and three targets sized to your account and your firm's rules, a 1:1 mentor with a monthly review, unlimited evaluations at every size, every mistake priced in dollars, the Risk Guard on every order, the readiness score with pass odds, the AI coach, and no ads. In the app, the App Store or Google Play shows the price in your currency. See pricing for the ways to join.
+
+**How do I cancel? Can I get a refund?**
+Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service.
+
+**Why would I pay when broker demos are free?**
+A demo teaches you a platform. It cannot teach you rules it doesn't have: no demo breaches you for a 5% down day or tracks a trailing drawdown. The thing that fails ~90% of paid attempts is exactly the thing demos never simulate — that's the gap FundedLot exists for. More in this comparison.
+
+**Which devices are supported?**
+iPhone and Android phones (Android tablets work too), and any current browser at fundedlot.com/app, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play — both are linked from the download page.
+
+**Do I need an account?**
+In the app you can practice as a guest. The web terminal needs a free account, and signing in keeps the same practice balance, plan and membership on every device. Deleting it is self-serve — see account deletion.
+
+**What data do you collect?**
+The short version: your email if you create an account, your practice activity inside the app, purchase records from the stores, and — on the free plan — the advertising identifier Google AdMob uses for the sponsored cards. If the app crashes, an anonymous crash report (the error, the app version, your device model and OS version — no advertising identifier, no trades) goes to Firebase Crashlytics so we can fix it. While Usage sharing is on in Settings, the app also tells our server which screens and actions you use, and our server passes a copy to our analytics provider, Mixpanel, under a random identifier — never your name or e-mail; switch it off and nothing is recorded or sent. No broker credentials, no financial documents, nothing sold to anyone. The long version is the privacy policy.
+
+**Is FundedLot affiliated with any prop firm?**
+No. We are independent. When our guides describe "typical" rules or fees, they describe common industry patterns, not any specific company's offer. Always read the actual rules of any firm you pay.
+
+**Is it "FundedLot", "Funded Lot", or "Fundedlot"?**
+One word, two capitals: FundedLot. People also find us by typing "funded lot", "fundedlot app", or "funded lot simulator" — all of those are this product. Details and logo files live on the brand page.
+
+**I found a bug / I have a feature idea.**
+We want it: support@fundedlot.com. Include your device model and what you expected to happen; screenshots make fixes faster.
+
+### From https://www.fundedlot.com/pricing/
+
+**Can I pay on the website?**
+Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play.
+
+**Who is Whop?**
+Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account.
+
+**How do I cancel or get a refund?**
+Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service.
+
+**Is there a free trial?**
+No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership.
+
+**Am I buying a funded account?**
+No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds.
+
+### From https://www.fundedlot.com/
+
+**Is FundedLot a prop firm?**
+No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt.
+
+**Is the membership a deposit?**
+No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded.
+
+**Are the prices and rules realistic?**
+Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves.
+
+**Will passing a FundedLot challenge get me a funded account?**
+No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns.
+
+**Where does it run?**
+On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app from the download page.
+
+**Is this financial advice?**
+No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure.
+
+### From https://www.fundedlot.com/prop-firm-challenge-simulator/
+
+**What is a prop firm challenge simulator?**
+It's a practice environment that recreates a prop-firm evaluation end to end: virtual capital, real market prices, and the full rulebook — profit target, daily loss limit, maximum drawdown, minimum trading days — enforced automatically. Break a rule and the simulated evaluation fails, exactly as a paid one would. The point is to rehearse the rules before a real attempt costs you a fee.
+
+**Is a simulator the same as a demo account?**
+No. A demo account gives you prices with no rules — you can lose 20% in a day and keep trading. A challenge simulator adds the constraint system that actually decides evaluations. Roughly speaking: demo teaches the platform, the simulator teaches the exam.
+
+**Can I match the rules of the specific firm I'm targeting?**
+In two layers. The live evaluation enforces the profit target, daily loss limit, total drawdown and minimum trading days tick by tick. The simulated payout check then judges your history against an editable rule profile — daily loss method, static or trailing drawdown, consistency rules and the reset timezone — the way the firm's payout review would. Copy those numbers from the firm's help pages.
+
+**Will passing in a simulator guarantee I pass a real challenge?**
+No, and distrust anyone who says otherwise. What it changes is the failure modes: rule breaches from sizing errors, revenge trades and limit misunderstandings are rehearsable, and those are what end most first attempts. The market risk is still yours.
+
+**How much does it cost?**
+FundedLot is free to start — full simulator, real prices, and your first complete evaluation included, no card required. FundedLot Mentorship adds unlimited runs, live signals sized to your rules, a 1:1 mentor and the AI coach.
+
+### From https://www.fundedlot.com/free-prop-firm-practice/
+
+**Is prop firm practice on FundedLot really free?**
+Yes. The simulator, real market prices, all instruments and one full evaluation cost $0, with no card required. The free tier is ad-supported; paid tiers remove ads and add unlimited evaluations and deeper analysis.
+
+**Why is it free — what do you get out of it?**
+The honest answer: ads on the free tier, and a share of users who want unlimited runs and full analysis upgrading to packs or Pro. We sell practice depth. We never sell funded accounts, signals, or promises.
+
+**Can I practise a specific firm's challenge for free?**
+Yes — rule profiles are editable on every tier. Copy the target, daily loss, drawdown style and minimum days from the firm's published rules and run your free evaluation on those exact settings.
+
+**Do free evaluations use real market prices?**
+Yes. Free and paid tiers share the same live price pipeline across forex, metals, indices and crypto. A rehearsal on fake prices would be theatre.
+
+**What happens when my free evaluation ends?**
+You get the full result either way — pass or a complete failure autopsy. For more evaluations, FundedLot Mentorship includes unlimited runs at every account size. Your history, grades and mistake data stay with you.
+
+### From https://www.fundedlot.com/prop-firm-signals/
+
+**Can I use signals on a prop firm challenge?**
+Most firms let you trade your own decisions from any analysis, and many forbid copy trading, account sharing or tools that trade for you. With FundedLot you read the signal and place the trade yourself, at your size, on your platform. Check your firm's rules on third-party signals before you start.
+
+**How do you stop a signal from breaking my daily loss limit?**
+The size, not the signal, decides that. The app caps your risk so one full stop uses at most a quarter of the daily loss limit and a tenth of the max loss, then rounds the lot size down. On a 5% daily limit that leaves room for four stops in a row before the limit.
+
+**My firm is not on the list. Does it work?**
+Yes. Choose "Other" in your plan and type the firm's daily loss, max loss and target. Personal and portfolio accounts work too, with your own risk per trade.
+
+**Do you promise I will pass?**
+No one honest can. What we offer is a money-back guarantee with published conditions: follow the plan for the guarantee period, take the signals at the size the app gives you, stay inside your firm's rules and do your monthly review. If you have not passed by then, ask for your money back in the app.
+
+**Where do I pay?**
+On the pricing page, through Whop with a card, Apple Pay or Google Pay, or in the app through the App Store or Google Play. Monthly or yearly, one membership on one account.
+
+### From https://www.fundedlot.com/signals/
+
+**What does a FundedLot signal contain?**
+A market, a direction, an entry, a stop loss and three take-profit targets (TP1, TP2, TP3), with the reasoning in plain words. Updates follow when a target is reached or the stop moves. In the app, each signal also shows the lot size for your own account.
+
+**Which markets do the signals cover?**
+The desk posts on forex pairs, majors and crosses, on gold and silver, on the Dow, the Nasdaq 100 and the S&amp;P 500, and on crypto such as Bitcoin, Ethereum and Solana, whenever it has a clean setup. The mentor's signals and your plan can take in any market worldwide, India and Japan included.
+
+**Which trading platforms can I use?**
+Any. MT4, MT5, cTrader, DXtrade, Match-Trader, TradeLocker, TradingView, NinjaTrader, Tradovate, or any broker or exchange. A signal is a set of prices you place yourself; FundedLot never connects to your trading account.
+
+**How is the lot size worked out?**
+From your account size and your risk per trade, divided by the distance from entry to stop. The app then caps it so one full stop never uses more than a quarter of your firm's daily loss limit or a tenth of its max loss, and rounds down, never up. The calculator on this page runs the same arithmetic.
+
+**What is free?**
+Signing in and saving your plan, the public signal record on this site and in the app, the sizing calculator, free prop firm challenge practice on virtual funds, and the lessons. Live signals, the mentor, the AI coach and the full Mistake Lab come with the subscription.
+
+**Are the results real?**
+Yes. Each signal posts at the live price before the move, never after it, and a tracker follows it on 1-minute bars to a target or the stop; a result the desk closes by hand says so. Losses stay on the record next to the wins, and a signal taken down after it traded still counts. A past record never promises future results.
+
+**Does my prop firm allow signals?**
+Most firms allow you to trade your own decisions from any analysis, and many forbid copy trading, shared accounts or trading tools run by someone else. With FundedLot you read the signal and place the trade yourself, at your own size. Check your firm's rules on third-party signals before you start.
+
+### From https://www.fundedlot.com/mentor/
+
+**What does FundedLot Mentorship include?**
+Live signals with an entry, a stop and three targets, sized to your account and your firm's rules; a mentor 1:1 in chat with a monthly review; the pass tracker; the AI coach; the full Mistake Lab with the Risk Guard on every order; and no ads. One membership, monthly or yearly.
+
+**How much does it cost, and where do I pay?**
+On the web, the pricing page shows the monthly and yearly price and takes the payment through Whop (card, Apple Pay or Google Pay). In the app, the App Store or Google Play shows the price in your currency. One membership either way; cancel any time and access runs to the end of the paid period.
+
+**How does the money-back guarantee work?**
+Follow the plan for the guarantee period: take the signals at the size the app gives you, stay inside your firm's rules on the account you told us about, and do your monthly review with your mentor. If you have not passed by then, ask for your money back in the app. We check the conditions and answer within 7 days.
+
+**Do I need Telegram?**
+No. Every signal and update reaches the app with a notification. The Telegram room adds the signals as they post and the members' group; the app gives members a one-time invite.
+
+**Can I fill my plan on the website?**
+Yes. Sign in on fundedlot.com with the email you use in the app, fill your plan, and the app reads it. You can change it any time, here or in the app.
+
+### From https://www.fundedlot.com/brand/
+
+**Is it "FundedLot" or "Funded Lot"?**
+One word: FundedLot. "Funded Lot," "Fundedlot" and "funded lot app" all refer to the same product and will all find us — but in writing, use FundedLot.
+
+**Can I use your screenshots and logo in a review or video?**
+Yes — editorial use in reviews, articles and videos is welcome, unmodified and with the app clearly identified as an educational simulator. For anything beyond editorial use, ask first via the press kit contact.
+
+**What may I not do with the brand?**
+Don't imply we're a prop firm, broker, or that we offer funded accounts or payouts; don't use the brand to promote signals or "guaranteed pass" services; don't recolor the mark or set the wordmark in another typeface.
+
+### From https://www.fundedlot.com/compare/broker-demo/
+
+**Should I use a demo account or FundedLot?**
+Both, in order. Use a broker demo to learn your platform and sketch a strategy. Use FundedLot when the goal becomes passing an evaluation — that's when rules, breaches and behaviour coaching start mattering more than another hundred practice entries.
+
+**Can't I just impose the rules on myself in a demo?**
+You can try — traders have been trying for years. Self-enforced limits fail for the same reason diets fail: the enforcer and the offender are the same person. An external system that measures equity every tick and makes the breach final is a different psychological object. That difference is the product.
+
+**Is FundedLot's market data as good as a broker demo's?**
+FundedLot uses live market prices across forex, metals, indices and crypto, with market hours respected and realistic spreads and slippage. A broker demo shows that broker's exact book; FundedLot shows the market plus everything a demo leaves out — the rules.
+
+### From https://www.fundedlot.com/compare/paid-challenge/
+
+**Isn't a cheap $50 challenge better practice than any simulator?**
+It's the strongest version of the pay-first case — and it still buys you exactly one run, with feedback limited to a "failed" email. A simulator gives you unlimited runs with a full autopsy of each. The efficient combination is obvious: unlimited cheap reps first, the $50 pressure test after.
+
+**Does practising delay my funded-trading goal?**
+Usually the opposite. The pay-first path spends its weeks waiting out retries and daily-loss cooldowns on burned fees. A focused practice block covers the same learning in the same weeks — then the paid attempt happens once. Timelines are covered in how long passing takes.
+
+**Can FundedLot replicate the pressure of a paid fee?**
+Not fully — nothing free can, and we won't pretend. What it replicates is everything pressure acts on: the rules, the measurements, and your patterns under them. Traders who breach with no pressure breach faster with it. Fix the mechanics free, then buy the pressure once.
+
+### From https://www.fundedlot.com/compare/paper-trading-apps/
+
+**Is FundedLot just paper trading with extra steps?**
+The order simulation layer is similar — virtual fills on real prices. Everything above that layer is different: an enforced rulebook, terminal breaches, behaviour detection, and a readiness estimate. The "extra steps" are the exam. Paper trading without them is practising penalty kicks with no goalkeeper.
+
+**Should I paper trade before using FundedLot?**
+If you've never placed a simulated order, a week of loose practice is fine — FundedLot's simulator works for that too. Switch to structured evaluations as soon as basic execution is comfortable; the earlier the rules enter your practice, the fewer bad habits you'll have to unlearn.
+
+**My paper results are great. Am I ready for a challenge?**
+Maybe — but paper P&amp;L is the weakest possible evidence, because it was earned without loss limits. Run the same strategy through a rule-enforced evaluation first. If the results hold under a daily loss limit and a drawdown floor, that's real evidence. If they don't, the discovery was free.
+
+### From https://www.fundedlot.com/crack-funded-account/
+
+**What does "crack a funded account" mean?**
+Passing a prop firm's evaluation (often two phases) so the firm gives you a funded account to trade under its rules, with a share of the profits. You crack it by hitting the profit target without breaking the daily loss limit, the max drawdown or any other rule.
+
+**What is the fastest way to pass a prop firm challenge?**
+There is no safe fast way. Most firms give you no time limit or a long one, so the fastest real route is not failing: risk 0.5% to 1% a trade, take only planned setups, and stop for the day after two losses. Rushing with big size is how most attempts end.
+
+**How much should I risk per trade on a funded challenge?**
+A common rule is one full stop at most a quarter of the daily loss limit. On a 5% daily limit that means up to 1.25% a trade; many traders use 0.5%. FundedLot caps your risk at a quarter of the daily limit and a tenth of the max loss, then rounds the lot size down.
+
+**Can trading signals help me pass?**
+Signals give you structure: where to enter, where you are wrong and where to take profit. They help when they are sized to your firm's rules and you only take the ones that fit your plan. No signal service can promise a pass, and past results never promise future ones.
+
+**Which prop firm is best to crack first?**
+Pick the program whose rules you can actually follow: a static drawdown is easier than a trailing one, no consistency rule is easier than a strict one, and a longer time limit removes pressure. Compare the daily limit, max loss, target and minimum days, then practice those exact numbers.
+
+**Is practicing a prop firm challenge free on FundedLot?**
+Yes. The app has free practice challenges on virtual funds with the real rules: profit target, daily loss limit, max drawdown and minimum trading days. Live signals, the mentor and the AI coach come with FundedLot Mentorship.
+
+### From https://www.fundedlot.com/free-trading-signals/
+
+**Are these trading signals really free?**
+The record is: every signal from the desk with its entry, stop, targets and result, once it closes. When the desk opens a live signal to everyone, it shows here with its levels while it runs. Live signals as they post, sized to your account, come with FundedLot Mentorship in the app.
+
+**Why not give live signals for free?**
+Because a live signal is only useful with the right size for your account and your rules. Members get both, a mentor and the AI coach; everyone gets the full results to judge the signals on.
+
+**How do I know the results are real?**
+Each signal posts at the live price, before the move. A tracker follows it on 1-minute bars until a target or the stop ends it, and the result goes on the record with the time; a result the desk closes by hand says so. Losses stay next to the wins.
+
+**Which markets are covered?**
+EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, gold, silver, the Dow, the Nasdaq 100, the S&amp;P 500, Bitcoin, Ethereum and Solana.
+
+### From https://www.fundedlot.com/funded-trading-platform/
+
+**Which prop firms does it work with?**
+Any. The app has presets for firms like FTMO, FundedNext, The5ers, FundingPips, E8 Markets, Topstep and others, and you can type any firm's daily loss, max loss and target yourself. FundedLot is not affiliated with any of them.
+
+**Do I need a funded account to use it?**
+No. Many members are still in phase 1 or practicing first, and personal accounts work too: you set your own risk per trade.
+
+### From https://www.fundedlot.com/prop-trading-practice-app/
+
+**Which platforms does the practice app run on?**
+FundedLot is built for iOS and Android, and it is live on both: the App Store for iPhone, Google Play for Android. Both are linked from the download page.
+
+**Do I need trading experience to start?**
+No. The glossary, courses and coach assume you're learning. If you can read a price chart, you can start an evaluation — the app explains every rule the moment it becomes relevant to your trade.
+
+**How is this different from a trading game?**
+Games reward streaks and dopamine. FundedLot enforces loss limits, grades your discipline, and ends the run when you breach — because that's what the real evaluation does. It's practice software, closer to a flight simulator than to an arcade.
+
+**Can I practise offline?**
+Live trading practice needs a connection for real market prices. Reports, lessons and your mistake history are available whenever you open the app.
+
+## Glossary
+
+- [Account breach](https://www.fundedlot.com/glossary/account-breach/): The automatic closure of a prop firm challenge or funded account after a hard rule, such as the daily loss limit or max drawdown, is broken.
+- [Account reset](https://www.fundedlot.com/glossary/account-reset/): A paid restart of a prop firm challenge from the original starting balance, usually offered at a discount after a breach.
+- [Backtesting](https://www.fundedlot.com/glossary/backtesting/): Testing a strategy's rules against historical price data to estimate how they would have performed before risking anything on them.
+- [Breakeven stop](https://www.fundedlot.com/glossary/breakeven-stop/): A stop-loss moved to the entry price after a trade moves in your favor, making the remaining worst case roughly a zero-loss exit.
+- [Consistency rule](https://www.fundedlot.com/glossary/consistency-rule/): A rule capping the share of total profit any single trading day may contribute, commonly cited between 30% and 50%.
+- [Copy trading](https://www.fundedlot.com/glossary/copy-trading/): Automatically mirroring another account's trades; firms commonly allow copying your own accounts but prohibit third-party copying.
+- [Correlation](https://www.fundedlot.com/glossary/correlation/): The degree to which two instruments move together; correlated positions combine into one larger bet on the same idea.
+- [Daily loss limit](https://www.fundedlot.com/glossary/daily-loss-limit/): The maximum loss a prop firm account may take within one trading day, commonly 4–5% of the starting balance, measured from the day's starting balance or equity.
+- [Day trading](https://www.fundedlot.com/glossary/day-trading/): Opening and closing positions within the same trading session, so no exposure is carried overnight.
+- [Demo account](https://www.fundedlot.com/glossary/demo-account/): A practice account with virtual funds and live-like pricing, used to learn a platform and test strategies without money at risk.
+- [Drawdown](https://www.fundedlot.com/glossary/drawdown/): The decline in an account's value from a peak to a subsequent low, expressed in currency or as a percentage of the peak.
+- [End-of-day drawdown](https://www.fundedlot.com/glossary/end-of-day-drawdown/): A drawdown limit evaluated only at each day's close, so intraday dips alone cannot breach the account.
+- [Equity](https://www.fundedlot.com/glossary/equity/): The real-time value of a trading account: balance plus or minus the floating profit and loss on open positions.
+- [Evaluation phase](https://www.fundedlot.com/glossary/evaluation-phase/): The first phase of a prop firm challenge, commonly requiring an 8% gain without breaching daily or overall loss limits.
+- [Expectancy](https://www.fundedlot.com/glossary/expectancy/): The average amount a strategy makes or loses per trade over many trades, combining win rate with average win and loss size.
+- [Floating P&L](https://www.fundedlot.com/glossary/floating-pnl/): The unrealized profit or loss on open positions at current market prices; it becomes permanent only when a position closes.
+- [Funded account](https://www.fundedlot.com/glossary/funded-account/): A trading account a prop firm gives a trader who passed its evaluation, traded under the firm's loss limits, with profits split between trader and firm.
+- [Hedging](https://www.fundedlot.com/glossary/hedging/): Opening a position that offsets the risk of another — such as shorting an instrument you are long — freezing the combined P&L.
+- [High-frequency trading](https://www.fundedlot.com/glossary/high-frequency-trading/): Algorithmic trading that submits large numbers of orders in milliseconds; prop firms ban it as an exploit of simulated pricing.
+- [Leverage](https://www.fundedlot.com/glossary/leverage/): Borrowed buying power that lets you control a position larger than your deposit, magnifying both profits and losses.
+- [Limit order](https://www.fundedlot.com/glossary/limit-order/): An order to buy or sell at a specified price or better; it rests until the market reaches that price and never fills at a worse one.
+- [Lot size](https://www.fundedlot.com/glossary/lot-size/): The standardized quantity of one trade. In forex, a standard lot is 100,000 units of the base currency; pip value scales with it.
+- [Margin](https://www.fundedlot.com/glossary/margin/): The collateral locked while a leveraged position is open: the trade's notional value divided by the leverage ratio.
+- [Market order](https://www.fundedlot.com/glossary/market-order/): An order that executes immediately at the best available price; the fill is guaranteed, the exact price is not.
+- [Martingale](https://www.fundedlot.com/glossary/martingale/): A staking method that increases size after each loss so a single win recovers the run; it collides quickly with prop loss limits.
+- [Maximum drawdown](https://www.fundedlot.com/glossary/max-drawdown/): The largest total loss a prop firm account may take from its starting balance (or from its peak, if trailing), commonly 8–10%.
+- [Minimum trading days](https://www.fundedlot.com/glossary/minimum-trading-days/): The minimum number of separate days with at least one trade that a prop firm requires before a phase can pass, commonly 3 to 5.
+- [News trading](https://www.fundedlot.com/glossary/news-trading/): Trading around scheduled economic releases; many prop firms restrict it on funded accounts with time windows around high-impact news.
+- [One-percent rule](https://www.fundedlot.com/glossary/one-percent-rule/): A risk guideline: never risk more than 1% of the account on any single trade.
+- [Overtrading](https://www.fundedlot.com/glossary/overtrading/): Taking more trades, or larger trades, than your plan justifies — trading for activity or recovery rather than because a setup appeared.
+- [Paper trading](https://www.fundedlot.com/glossary/paper-trading/): Practicing with simulated orders and virtual funds against real market prices, so strategies can be tested without financial risk.
+- [Payout](https://www.fundedlot.com/glossary/payout/): The transfer of a funded trader's share of profits, typically requested on a fixed cycle such as every 14 or 30 days.
+- [Pip](https://www.fundedlot.com/glossary/pip/): The standard unit of forex price movement, usually the fourth decimal place of a quote; worth about $10 per standard lot on EURUSD.
+- [Position sizing](https://www.fundedlot.com/glossary/position-sizing/): Choosing how much to trade so that a losing trade costs a planned, fixed fraction of your account.
+- [Profit factor](https://www.fundedlot.com/glossary/profit-factor/): Gross profit divided by gross loss across a set of trades; above 1.0 the strategy made money, below 1.0 it lost.
+- [Profit split](https://www.fundedlot.com/glossary/profit-split/): The percentage of funded-account profits paid to the trader — commonly 75–90% — with the firm retaining the remainder.
+- [Profit target](https://www.fundedlot.com/glossary/profit-target/): The percentage gain — commonly 8%, then 5% — you must reach to pass each phase of a prop firm challenge.
+- [Prop firm](https://www.fundedlot.com/glossary/prop-firm/): A company that gives traders access to its trading capital — or a simulation of it — in exchange for a share of any profits.
+- [Prop firm challenge](https://www.fundedlot.com/glossary/prop-firm-challenge/): A paid evaluation in which a trader must reach a profit target on a simulated account without breaking loss limits, to earn a funded account.
+- [R-multiple](https://www.fundedlot.com/glossary/r-multiple/): A trade's outcome expressed as a multiple of the amount risked: a $250 gain on $100 of risk is +2.5R; a stopped-out trade is −1R.
+- [Realized P&L](https://www.fundedlot.com/glossary/realized-pnl/): The profit or loss locked in when a position is closed; it permanently changes the account balance.
+- [Refundable fee](https://www.fundedlot.com/glossary/refundable-fee/): A challenge fee the firm returns after you reach the funded stage or receive a first payout; a breach forfeits it.
+- [Revenge trading](https://www.fundedlot.com/glossary/revenge-trading/): The impulse to win back a loss immediately with bigger or unplanned trades, abandoning the strategy to erase a number.
+- [Risk-reward ratio](https://www.fundedlot.com/glossary/risk-reward-ratio/): The ratio of what a trade loses if the stop is hit to what it makes if the target is hit; risking $100 for $200 is 1:2.
+- [Scaling plan](https://www.fundedlot.com/glossary/scaling-plan/): A firm's schedule for increasing a funded account's size after sustained profitable trading over set review periods.
+- [Scalping](https://www.fundedlot.com/glossary/scalping/): A trading style built on many short-lived trades that each aim to capture a few pips, holding for seconds to minutes.
+- [Simulated funded account](https://www.fundedlot.com/glossary/simulated-funded-account/): A funded account run on simulated capital: trades never reach a live market, but profit splits are paid in real money.
+- [Slippage](https://www.fundedlot.com/glossary/slippage/): The difference between the price you requested and the price your order actually filled at, common in fast or thin markets.
+- [Spread](https://www.fundedlot.com/glossary/spread/): The difference between the bid and ask price of an instrument; the built-in cost of entering a trade at market.
+- [Static drawdown](https://www.fundedlot.com/glossary/static-drawdown/): A drawdown limit measured from the starting balance only; the breach floor stays fixed no matter how high equity climbs.
+- [Stop loss](https://www.fundedlot.com/glossary/stop-loss/): An order attached to a position that closes it automatically at a preset price, capping the loss on that trade.
+- [Swap fee](https://www.fundedlot.com/glossary/swap-fee/): The overnight financing charge or credit applied to a leveraged position held past the daily rollover.
+- [Swing trading](https://www.fundedlot.com/glossary/swing-trading/): A style that holds positions for days to weeks to capture larger moves, with fewer trades, wider stops, and overnight exposure.
+- [Take profit](https://www.fundedlot.com/glossary/take-profit/): An order attached to a position that closes it automatically once price reaches a preset target, locking in the gain.
+- [Tick size](https://www.fundedlot.com/glossary/tick-size/): The smallest price increment an instrument is allowed to move; each tick is worth a fixed dollar amount per contract.
+- [Trading journal](https://www.fundedlot.com/glossary/trading-journal/): A structured record of every trade — setup, size, result, and reasoning — kept to expose and fix repeating mistakes.
+- [Trading plan](https://www.fundedlot.com/glossary/trading-plan/): A written set of rules covering what you trade, when you enter and exit, how much you risk, and when you stop for the day.
+- [Trading sessions](https://www.fundedlot.com/glossary/trading-sessions/): The Sydney, Tokyo, London and New York blocks of the 24-hour market day, each with its own liquidity and spread behavior.
+- [Trailing drawdown](https://www.fundedlot.com/glossary/trailing-drawdown/): A maximum-loss floor that rises with the account's highest equity (or highest close) and never moves down.
+- [Verification phase](https://www.fundedlot.com/glossary/verification-phase/): The second phase of a two-step challenge, with a reduced profit target — commonly 5% — under unchanged loss limits.
+- [Win rate](https://www.fundedlot.com/glossary/win-rate/): The percentage of trades that close in profit: winners divided by total trades.
+
+## Guides
+
+- [Do You Need a Mentor to Pass a Prop Firm Evaluation?](https://www.fundedlot.com/blog/do-you-need-a-mentor-to-pass-a-prop-firm-evaluation/) (2026-10-21): An honest test for paid trading rooms and mentorship: who actually benefits, what a trustworthy room looks like (zones, posted outcomes, a denominator), and the red flags that cost traders their evaluations.
+- [How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip](https://www.fundedlot.com/blog/how-to-pass-a-prop-firm-evaluation/) (2026-10-21): A step-by-step plan for passing a prop firm evaluation: turn the rules into three numbers, size from the daily limit, run one session a day, and know when to get a second pair of eyes.
+- [Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different](https://www.fundedlot.com/blog/prop-firm-phase-2-guide/) (2026-10-21): Phase 2 (verification) has a smaller target, the same loss rules and often no deadline — and a failure rate that surprises traders who sailed through Phase 1. Here is what changes and how to trade it.
+- [Trailing Drawdown: Why It Ends More Accounts Than Any Other Rule](https://www.fundedlot.com/blog/trailing-drawdown-survival-guide/) (2026-08-25): Trailing drawdown explained: how the moving floor works, why early profits set a trap, worked equity paths, and the tactics that keep accounts alive.
+- [Why Prop Firm Payouts Get Denied: 9 Clauses to Read First](https://www.fundedlot.com/blog/payout-denied-reasons/) (2026-08-24): Why prop firm payouts get denied: nine contract clauses — consistency, news windows, copy trading, IP checks — explained calmly with worked numbers.
+- [How to Choose a Prop Firm: A Skeptic's Guide](https://www.fundedlot.com/blog/how-to-choose-a-prop-firm/) (2026-08-21): How to choose a prop firm without getting burned: rule transparency, drawdown types, payout terms, consistency rules, and the red flags that matter.
+- [5 Ways to Practice Trading Without Risking Money (Ranked)](https://www.fundedlot.com/blog/practice-trading-without-risking-money/) (2026-08-20): Five ways to practice trading without risking money, ranked honestly: demo accounts, backtesting, paper trading, replay, and rule-enforced simulators.
+- [News Trading Rules at Prop Firms: What Is Restricted and Why](https://www.fundedlot.com/blog/news-trading-rules-prop-firms/) (2026-08-18): How firms restrict trading around scheduled news, the common rule patterns, why they exist, and a calendar routine that keeps your account compliant.
+- [Position Sizing for a Daily Loss Limit: The Exact Math](https://www.fundedlot.com/blog/position-sizing-daily-loss-limit/) (2026-08-18): Position sizing for a daily loss limit: one formula, worked $100,000 examples, and lot-size arithmetic for EURUSD, gold, and indices.
+- [Futures vs Forex Prop Firms: Rules, Costs, and Which Fits You](https://www.fundedlot.com/blog/futures-vs-forex-prop-firms/) (2026-08-16): Futures vs forex prop firms compared: trailing vs static drawdowns, subscriptions vs one-time fees, data costs, sessions, and which model fits you.
+- [The Pre-Challenge Checklist: 21 Things to Verify Before You Pay](https://www.fundedlot.com/blog/prop-firm-challenge-checklist/) (2026-08-14): A 21-point prop firm challenge checklist: the rules to verify, the personal numbers to hit, and the logistics to sort before you pay an evaluation fee.
+- [17 Prop Firm Challenge Tips That Actually Move the Needle](https://www.fundedlot.com/blog/prop-firm-challenge-tips/) (2026-08-12): 17 prop firm challenge tips with real numbers: sizing from the daily limit, a personal loss stop, and how to protect a lead near the profit target.
+- [How to Keep a Trading Journal That Actually Changes Behaviour](https://www.fundedlot.com/blog/trading-journal-guide/) (2026-08-11): A journal format that measures habits instead of recording feelings: the fields worth logging, how to price mistakes in dollars, and a weekly review loop.
+- [Are Prop Firm Challenges Worth It in 2026? An Honest Assessment](https://www.fundedlot.com/blog/are-prop-firms-worth-it/) (2026-08-05): An honest look at whether prop firm challenges are worth it in 2026: expected cost per funded account, who actually benefits, and the red flags to check.
+- [The Real Cost of a Prop Firm Challenge (It Is Not the Fee)](https://www.fundedlot.com/blog/prop-firm-challenge-cost/) (2026-07-29): The advertised fee is $50–$600, but resets, repeat attempts, and lost time change the math. A realistic accounting of what a challenge really costs.
+- [How Long Does It Take to Pass a Prop Firm Challenge?](https://www.fundedlot.com/blog/how-long-to-pass-a-prop-firm-challenge/) (2026-07-25): Realistic timelines for a two-step evaluation, derived from your own numbers: expectancy, risk per trade, minimum trading days, and the cost of rushing.
+- [How Prop Firm Payouts Work: Splits, Schedules, and Denials](https://www.fundedlot.com/blog/how-prop-firm-payouts-work/) (2026-07-22): How prop firm payouts really work: 75–90% profit splits, payout schedules and thresholds, refundable fees, and the common reasons requests get denied.
+- [Seven Mistakes That End Evaluation Accounts, With Their Dollar Costs](https://www.fundedlot.com/blog/mistakes-that-blow-evaluation-accounts/) (2026-07-18): The seven habits that kill most evaluation accounts, each priced in dollars on a $100,000 challenge, with the specific behavioural fix for every one.
+- [Consistency Rule in Prop Firms: How It Works + Calculator](https://www.fundedlot.com/blog/consistency-rules-explained/) (2026-10-24): What is the consistency rule in a prop firm? It caps your best day as a share of total profit, often 30–50%. How it works with examples, the common variants, and a free calculator.
+- [Paper Trading vs Demo vs Challenge Conditions: What Each Actually Trains](https://www.fundedlot.com/blog/paper-trading-vs-demo-vs-live/) (2026-07-11): Paper trading, broker demos, and rule-enforced challenge conditions train different skills. What each teaches, what it cannot, and when to move on.
+- [One-Step vs Two-Step Prop Firm Challenges: Which Fits You?](https://www.fundedlot.com/blog/one-step-vs-two-step-challenges/) (2026-07-08): One-step and two-step prop firm challenges compared: targets, drawdown types, fees, pass math, and how to pick the structure that fits how you trade.
+- [Risk Management That Survives Prop Firm Rules: A Practical System](https://www.fundedlot.com/blog/risk-management-for-funded-traders/) (2026-07-04): A complete risk system built backwards from the rules: sizing maths on $100,000, a daily circuit breaker, correlation caps, and trailing drawdown traps.
+- [Prop Firm Drawdown Rules: Daily, Static, Trailing & EOD Explained](https://www.fundedlot.com/blog/drawdown-types-explained/) (2026-10-24): Prop firm drawdown rules with real numbers: what daily drawdown is, how static, trailing and end-of-day max drawdown move, when a $100,000 account breaches, plus two calculators.
+- [How to Practice a Prop Firm Challenge Before Paying for One](https://www.fundedlot.com/blog/practice-prop-firm-challenges-free/) (2026-06-27): Evaluation fees run $50 to $600 per attempt. How to rehearse the exact rules first, what a realistic run must include, and when you are ready to pay.
+- [Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets](https://www.fundedlot.com/blog/prop-firm-rules-explained/) (2026-10-24): Prop firm rules explained in dollars: daily loss limit (daily drawdown), max drawdown, profit targets, minimum days and consistency rules, with a firm-by-firm table and a calculator.
+- [Why Most Traders Fail Prop Firm Challenges (and the Fix for Each Cause)](https://www.fundedlot.com/blog/why-traders-fail-prop-firm-challenges/) (2026-06-20): Commonly cited estimates put challenge failure near 90 percent. Here are the five causes behind most failed evaluations, with a concrete fix for each.
+- [What Is a Prop Firm Challenge? How It Works, Rules & Cost (2026)](https://www.fundedlot.com/blog/what-is-a-prop-firm-challenge/) (2026-10-24): A prop firm challenge is a paid trading evaluation: hit the profit target without breaking the daily loss or max drawdown rule to get a funded account. How it works, step by step, with rules, costs and FAQ.
+
+## More
+- [The short version](https://www.fundedlot.com/llms.txt)
+- [Sitemap](https://www.fundedlot.com/sitemap.xml)

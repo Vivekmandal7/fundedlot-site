@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -113,7 +118,7 @@
     <p style="color:var(--body-c);font-size:18px;margin:0 auto 26px;max-width:32em">One account for the website and the app. Save your firm, account size, rules, platform and markets here, and every signal in the app arrives sized to them.</p>
     <button class="btn btn-volt btn-lg" type="button" data-open="in">Sign in</button>
     <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create account</button>
-    <ul class="sg-trust" style="justify-content:center"><li>Free</li><li>Same account as the app</li><li data-whop-off>No card on this site</li><li data-whop hidden>Pay on the web or in the app</li></ul>
+    <ul class="sg-trust" style="justify-content:center"><li>Free</li><li>Same account as the app</li><li data-whop-off hidden>No card on this site</li><li data-whop>Pay on the web or in the app</li></ul>
   </div>
 
   <div class="acct-grid" id="acct-in" hidden>
@@ -299,365 +304,347 @@
   <noscript><p style="text-align:center;color:var(--body-c)">Signing in needs JavaScript. You can also sign in inside the app.</p></noscript>
 </div></section>
 
-<script>
-(function () {
-  var FIRMS = [
-    ['FTMO', 5, 10, 10, 5], ['FundedNext', 5, 10, 8, 5], ['The5ers', 5, 10, 8, 5], ['FundingPips', 5, 10, 8, 5],
-    ['Alpha Capital', 5, 10, 8, 5], ['E8 Markets', 5, 8, 8, 4], ['MyFundedFX', 5, 8, 8, 5], ['FXIFY', 4, 10, 10, 5],
-    ['Maven Trading', 4, 8, 8, 5], ['Blue Guardian', 4, 8, 8, 4], ['Topstep', 2, 4, 6, null], ['Apex Trader Funding', null, 5, 6, null]
-  ];
-  var LABELS = {
-    goal: { prop: 'Prop firm challenge', personal: 'My own account', portfolio: 'Portfolio' },
-    phase: { none: 'Not started', phase1: 'Phase 1', phase2: 'Phase 2', funded: 'Funded', failed: 'Failed recently' },
-    markets: { forex: 'Forex', metals: 'Gold & metals', indices: 'Indices', crypto: 'Crypto', stocks: 'Stocks', commodities: 'Commodities' },
-    session: { asia: 'Asia', london: 'London', newyork: 'New York', any: 'Any time' },
-    struggle: { drawdown: 'Hitting the drawdown', overtrading: 'Overtrading', revenge: 'Revenge trades', consistency: 'Consistency', discipline: 'Discipline', no_plan: 'No plan', other: 'Something else' }
-  };
-  var DRAFT = 'fl-plan-draft';
-  var $ = function (id) { return document.getElementById(id); };
-  var a = { goal: null, firm: 'FTMO', phase: null, size: null, failed: 0, capital: null, platform: null, markets: ['forex', 'metals'], regions: [], session: null, struggle: null, rules: null };
-  var step = 1, rulesTouched = false, applicationId = null;
-
-  function boot() {
-    if (!window.FL || !FL.auth) return setTimeout(boot, 30);
-    document.querySelectorAll('[data-open]').forEach(function (b) {
-      b.addEventListener('click', function () { FL.openSignIn({ mode: b.getAttribute('data-open'), next: location.pathname + location.search }); });
-    });
-    $('acct-signout').addEventListener('click', function () { FL.auth.signOut(); });
-    FL.auth.onChange(show);
-    buildFirms();
-    wire();
-    show(FL.auth.user());
-  }
-
-  function show(u) {
-    $('acct-out').hidden = !!u;
-    $('acct-in').hidden = !u;
-    $('live-wrap').hidden = true;
-    if (!u) return;
-    $('acct-email').textContent = u.email || '';
-    $('done-email').textContent = u.email || '';
-    $('acct-av').textContent = (u.email || 'F').charAt(0).toUpperCase();
-    prefillFromUrlOrDraft();
-    paint();
-    loadMe();
-  }
-
-  /* ---- what the server already knows wins over the URL and the draft ---- */
-  function prefillFromUrlOrDraft() {
-    var d = null;
-    try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) { /* storage blocked */ }
-    if (d) Object.keys(a).forEach(function (k) { if (d[k] != null) a[k] = d[k]; });
-    var q = new URLSearchParams(location.search);
-    if (q.get('goal')) a.goal = q.get('goal');
-    if (q.get('firm')) a.firm = q.get('firm');
-    if (q.get('size')) a.size = parseInt(q.get('size'), 10) || a.size;
-    if (q.get('markets')) a.markets = q.get('markets').split(',');
-    if (q.get('risk')) a.rules = Object.assign({}, rulesFor(a.firm, a.phase), { riskPct: parseFloat(q.get('risk')) });
-  }
-  function fromBrief(b) {
-    if (!b) return;
-    ['goal', 'firm', 'phase', 'size', 'capital', 'platform', 'session', 'struggle'].forEach(function (k) { if (b[k] != null) a[k] = b[k]; });
-    if (Array.isArray(b.markets) && b.markets.length) a.markets = b.markets.map(function (m) { return typeof m === 'string' ? m : m.id; });
-    if (Array.isArray(b.regions) && b.regions.length) a.regions = b.regions;
-    if (b.rules) { a.rules = b.rules; rulesTouched = true; }
-    if (typeof b.failedCount === 'number') a.failed = Math.min(3, b.failedCount);
-    if (a.firm && !firmOf(a.firm)) { $('f-other').value = a.firm; }
-  }
-
-  function loadMe() {
-    var t = $('mb-title'), p = $('mb-text'), act = $('mb-actions');
-    FL.api('/api/web/mentor/me', { auth: true }).then(function (me) {
-      if (me.member) fromBrief(me.member); else if (me.application) fromBrief(me.application);
-      if (me.application) applicationId = me.application.id;
-      paint();
-      var active = me.member && me.member.status === 'active';
-      if (active) {
-        t.textContent = 'You are a member';
-        p.textContent = 'FundedLot Mentorship is active. Signals arrive in the app sized to this plan.';
-        act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Open the app</a>';
-        telegram(me);
-        liveSignals();
-      } else {
-        t.textContent = 'Not a member yet';
-        p.textContent = 'Save your plan here, then join FundedLot Mentorship in the app: monthly or yearly through the App Store or Google Play, with a money-back guarantee.';
-        act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Join in the app</a>';
-      }
-      if (FL.storeUrl) act.querySelectorAll('[data-get-app]').forEach(function (x) { x.href = FL.storeUrl; });
-      // A saved plan opens on its summary; Edit goes back to the form.
-      var saved = (me.member && me.member.goal) || (me.application && me.application.outcome !== 'abandoned');
-      if (saved && step === 1) showDone();
-    }, function (err) {
-      // The server did not accept the sign-in (a revoked or deleted account): sign in again.
-      // A bare 'Unauthorized' is a server without the website routes, not a bad sign-in.
-      if (err.status === 401 && err.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname + location.search }); return; }
-      t.textContent = 'Membership';
-      p.textContent = err.code === 'MENTOR_OFF'
-        ? 'Mentorship is paused for a moment. Your plan still saves when it reopens.'
-        : 'We could not reach FundedLot just now. Your plan form works; saving tries again.';
-      act.innerHTML = '';
-    });
-  }
-
-  function telegram(me) {
-    var box = $('tg-box'), txt = $('tg-text'), go = $('tg-go');
-    box.hidden = false;
-    if (!me.telegramAvailable) {
-      txt.textContent = 'The Telegram room is not open yet. Every signal reaches you in the app meanwhile.';
-      go.hidden = true;
-      return;
-    }
-    if (me.member && me.member.telegram && me.member.telegram.linked) {
-      txt.textContent = 'Your Telegram is linked. Signals post in the room as they go out.';
-      go.hidden = true;
-      return;
-    }
-    txt.textContent = 'Join the members’ room: signals as they post, with updates under each one.';
-    go.hidden = false;
-    go.onclick = function () {
-      go.disabled = true;
-      FL.api('/api/web/mentor/link/start', { method: 'POST', auth: true, body: {} }).then(function (l) {
-        go.disabled = false;
-        var url = l.httpsLink || l.deepLink;
-        if (url) location.href = url;
-      }, function (err) { go.disabled = false; txt.textContent = err.message; });
-    };
-  }
-
-  function liveSignals() {
-    FL.api('/api/web/mentor/live', { auth: true }).then(function (r) {
-      var list = (r.signals || []).filter(function (s) { return s.outcome === 'active'; });
-      if (!list.length) return;
-      $('live-cards').innerHTML = FL.rec.cards({ feed: list }, '', 6, true);
-      $('live-wrap').hidden = false;
-    }, function () { /* the plan matters more than this list */ });
-  }
-
-  /* ---- the form ---- */
-  function firmOf(name) { for (var i = 0; i < FIRMS.length; i++) if (FIRMS[i][0].toLowerCase() === String(name || '').toLowerCase()) return FIRMS[i]; return null; }
-  function rulesFor(name, phase) {
-    var f = firmOf(name);
-    var risk = a.rules && a.rules.riskPct != null ? a.rules.riskPct : 0.5;
-    if (!f) return { dailyLossPct: 5, maxLossPct: 10, targetPct: phase === 'funded' ? null : 10, riskPct: risk };
-    var target = phase === 'funded' ? null : phase === 'phase2' ? (f[4] != null ? f[4] : f[3]) : f[3];
-    return { dailyLossPct: f[1], maxLossPct: f[2], targetPct: target, riskPct: risk };
-  }
-  function buildFirms() {
-    var sel = $('f-firm');
-    FIRMS.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[0]; sel.appendChild(o); });
-    var o = document.createElement('option'); o.value = '__other'; o.textContent = 'Other firm'; sel.appendChild(o);
-  }
-  function setOpts(k) {
-    var box = document.querySelector('[data-k="' + k + '"]');
-    if (!box) return;
-    var val = k === 'failed' ? String(a.failed) : a[k];
-    box.querySelectorAll('.opt').forEach(function (b) {
-      var v = b.getAttribute('data-v');
-      var on = Array.isArray(val) ? val.indexOf(v) >= 0 : String(val) === v;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function paint() {
-    ['goal', 'phase', 'size', 'failed', 'platform', 'markets', 'regions', 'session', 'struggle'].forEach(setOpts);
-    var prop = a.goal === 'prop' || a.goal == null;
-    $('prop-fields').hidden = !prop;
-    $('own-fields').hidden = prop;
-    $('q2').textContent = prop ? 'The firm and size you trade now.' : 'The capital this plan covers.';
-    var known = firmOf(a.firm);
-    $('f-firm').value = known ? known[0] : '__other';
-    $('f-other-wrap').hidden = !!known;
-    if (!known && a.firm && a.firm !== '__other') $('f-other').value = a.firm;
-    $('f-size').value = a.size || '';
-    $('f-capital').value = a.capital || '';
-    if (!rulesTouched || !a.rules) a.rules = prop ? rulesFor(a.firm, a.phase) : Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null }, { riskPct: a.rules && a.rules.riskPct != null ? a.rules.riskPct : 1 });
-    var r = a.rules;
-    paintRules();
-    $('q4').textContent = prop ? 'Already picked from your firm. Tap to change; your dashboard has the final word. Nothing to type.' : 'Your own limits. Tap None for any rule you do not use.';
-    hint();
-    for (var i = 1; i <= 5; i++) document.querySelector('[data-step="' + i + '"]').hidden = i !== step;
-    $('wiz-step').textContent = 'Step ' + step + ' of 5';
-    $('wiz-bar').style.width = (step * 20) + '%';
-    $('wiz-back').style.visibility = step === 1 ? 'hidden' : 'visible';
-    $('wiz-next').textContent = step === 5 ? 'Save my plan' : 'Next';
-  }
-  function hint() {
-    var acct = (a.goal === 'prop' || a.goal == null) ? a.size : a.capital;
-    var r = a.rules || {};
-    if (!acct) { $('r-hint').textContent = ''; return; }
-    // "Mentor decides" uses the app's default risk, 0.5% a trade
-    var risk = r.riskPct != null ? r.riskPct : 0.5, capped = r.riskPct == null ? ' At the mentor\u2019s default of 0.5% a trade.' : '';
-    if (r.dailyLossPct != null && risk > r.dailyLossPct * 0.25) { risk = r.dailyLossPct * 0.25; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a quarter of the day.'; }
-    if (r.maxLossPct != null && risk > r.maxLossPct * 0.10) { risk = r.maxLossPct * 0.10; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a tenth of the max loss.'; }
-    var perStop = acct * risk / 100;
-    var line = 'One full stop: <strong>$' + Math.round(perStop).toLocaleString('en-US') + '</strong>';
-    if (r.dailyLossPct != null) line += ', <strong>' + Math.floor(acct * r.dailyLossPct / 100 / perStop + 1e-9) + ' stops</strong> before your daily limit.';
-    else line += '.';
-    $('r-hint').innerHTML = line + capped;
-  }
-  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
-  /* The rules as tap targets: the firm's numbers are pre-picked; Other opens a small box only when a firm uses an odd value. */
-  var RULE_LABEL = { none: 'None', auto: 'Mentor decides' };
-  function chipLabel(rule, v) {
-    if (v === 'none' && rule === 'targetPct') return 'None (funded)';
-    return RULE_LABEL[v] || v + '%';
-  }
-  function buildRules() {
-    document.querySelectorAll('[data-rule]').forEach(function (box) {
-      var rule = box.getAttribute('data-rule');
-      box.innerHTML = box.getAttribute('data-vals').split(',').map(function (v) {
-        return '<button class="opt" type="button" data-v="' + v + '">' + chipLabel(rule, v) + '</button>';
-      }).join('') + '<button class="opt" type="button" data-v="other">Other</button>' +
-        '<input class="rule-other" type="number" inputmode="decimal" step="0.05" aria-label="Other value in percent" hidden>';
-      box.addEventListener('click', function (e) {
-        var b = e.target.closest('.opt');
-        if (!b) return;
-        var v = b.getAttribute('data-v');
-        a.rules = Object.assign({}, a.rules);
-        rulesTouched = true;
-        if (v === 'other') {
-          var inp = box.querySelector('.rule-other');
-          inp.hidden = false;
-          inp.focus();
-          box.setAttribute('data-other', '1');
-        } else {
-          box.removeAttribute('data-other');
-          a.rules[rule] = v === 'none' || v === 'auto' ? null : parseFloat(v);
-        }
-        paintRules(); hint(); saveDraft();
-      });
-      box.querySelector('.rule-other').addEventListener('input', function (e) {
-        a.rules = Object.assign({}, a.rules);
-        a.rules[rule] = num(e.target.value);
-        rulesTouched = true;
-        hint(); saveDraft();
-      });
-    });
-  }
-  function paintRules() {
-    var r = a.rules || {};
-    document.querySelectorAll('[data-rule]').forEach(function (box) {
-      var rule = box.getAttribute('data-rule'), val = r[rule];
-      var vals = box.getAttribute('data-vals').split(',');
-      var match = val == null ? (vals.indexOf('none') >= 0 ? 'none' : 'auto') : (vals.indexOf(String(val)) >= 0 ? String(val) : 'other');
-      if (box.hasAttribute('data-other')) match = 'other';
-      box.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === match ? 'true' : 'false'); });
-      var inp = box.querySelector('.rule-other');
-      inp.hidden = match !== 'other';
-      if (match === 'other' && val != null && document.activeElement !== inp) inp.value = val;
-    });
-  }
-  function readRules() { a.rules = Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null, riskPct: null }, a.rules); }
-  function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(a)); } catch (e) { /* storage blocked */ } }
-
-  function wire() {
-    document.querySelectorAll('#wiz .opts, #wiz .big-opt').forEach(function (box) {
-      var k = box.getAttribute('data-k'), one = box.hasAttribute('data-one');
-      box.addEventListener('click', function (e) {
-        var b = e.target.closest('.opt');
-        if (!b) return;
-        var v = b.getAttribute('data-v');
-        if (one) {
-          a[k] = k === 'size' ? parseInt(v, 10) : k === 'failed' ? parseInt(v, 10) : v;
-        } else {
-          var list = (a[k] || []).slice(), i = list.indexOf(v);
-          if (i >= 0) list.splice(i, 1); else list.push(v);
-          a[k] = list;
-        }
-        if (k === 'phase' || k === 'goal') rulesTouched = false;
-        if (k === 'goal' && b.closest('[data-step="1"]')) { paint(); saveDraft(); return next(); }
-        paint();
-        saveDraft();
-      });
-    });
-    $('f-firm').addEventListener('change', function () {
-      var v = $('f-firm').value;
-      a.firm = v === '__other' ? ($('f-other').value.trim() || '__other') : v;
-      rulesTouched = false;
-      paint(); saveDraft();
-    });
-    $('f-other').addEventListener('input', function () { a.firm = $('f-other').value.trim() || '__other'; saveDraft(); });
-    $('f-size').addEventListener('input', function () { a.size = parseInt($('f-size').value, 10) || null; setOpts('size'); hint(); saveDraft(); });
-    $('f-capital').addEventListener('input', function () { a.capital = parseFloat($('f-capital').value) || null; hint(); saveDraft(); });
-    buildRules();
-    $('wiz-back').addEventListener('click', function () { if (step > 1) { step -= 1; err(''); paint(); } });
-    $('wiz').addEventListener('submit', function (e) { e.preventDefault(); next(); });
-    $('done-edit').addEventListener('click', function () { step = 1; $('done').hidden = true; $('wiz').hidden = false; paint(); });
-  }
-  function err(t) { $('wiz-err').textContent = t; $('wiz-err').hidden = !t; }
-  function check() {
-    var prop = a.goal === 'prop';
-    if (step === 1 && !a.goal) return 'Pick what you are trading for.';
-    if (step === 2 && prop) {
-      if (!a.firm || a.firm === '__other') return 'Choose your firm, or type its name.';
-      if (!a.phase) return 'Pick your phase.';
-      if (!a.size || a.size < 1000 || a.size > 10000000) return 'Enter the account size, from $1,000 to $10,000,000.';
-    }
-    if (step === 2 && !prop && (!a.capital || a.capital < 10)) return 'Enter the capital in US dollars.';
-    if (step === 3 && !a.markets.length) return 'Pick at least one market.';
-    if (step === 4) {
-      readRules();
-      var r = a.rules;
-      if (r.dailyLossPct != null && (r.dailyLossPct < 0.5 || r.dailyLossPct > 50)) return 'The daily loss limit is 0.5% to 50%.';
-      if (r.maxLossPct != null && (r.maxLossPct < 1 || r.maxLossPct > 100)) return 'The max loss limit is 1% to 100%.';
-      if (r.dailyLossPct != null && r.maxLossPct != null && r.dailyLossPct > r.maxLossPct) return 'The daily loss limit cannot be larger than the max loss.';
-      if (r.targetPct != null && (r.targetPct < 0 || r.targetPct > 200)) return 'The profit target is 0% to 200%.';
-      if (r.riskPct != null && (r.riskPct < 0.05 || r.riskPct > 5)) return 'Risk per trade is 0.05% to 5%.';
-    }
-    return '';
-  }
-  function next() {
-    var e = check();
-    err(e);
-    if (e) return;
-    if (step < 5) { step += 1; paint(); window.scrollTo({ top: $('acct-in').offsetTop - 80, behavior: 'smooth' }); return; }
-    save();
-  }
-  function save() {
-    var prop = a.goal === 'prop';
-    var body = {
-      step: 5, goal: a.goal,
-      firm: prop ? a.firm : null, phase: prop ? a.phase : null, size: prop ? a.size : null,
-      capital: prop ? null : a.capital, failedCount: prop ? a.failed : 0,
-      platform: a.platform, markets: a.markets, regions: a.regions, session: a.session, struggle: a.struggle,
-      rules: a.rules
-    };
-    if (applicationId) body.id = applicationId;
-    var btn = $('wiz-next');
-    btn.disabled = true;
-    btn.textContent = 'Saving…';
-    FL.api('/api/web/mentor/apply', { method: 'POST', auth: true, body: body }).then(function (out) {
-      btn.disabled = false;
-      if (out.application) applicationId = out.application.id;
-      try { localStorage.removeItem(DRAFT); } catch (e2) { /* storage blocked */ }
-      showDone();
-    }, function (x) {
-      btn.disabled = false;
-      paint();
-      if (x.status === 401 && x.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname }); return; }
-      err(x.code === 'MENTOR_OFF'
-        ? 'Saving is paused for a moment. Your answers stay in this browser; try again soon.'
-        : (x.message || 'We could not save just now.') + ' Your answers stay in this browser; try again in a minute.');
-    });
-  }
-  function showDone() {
-    var prop = a.goal === 'prop';
-    var r = a.rules || {};
-    var rows = [['Goal', LABELS.goal[a.goal] || '—']];
-    if (prop) {
-      rows.push(['Firm', a.firm], ['Phase', LABELS.phase[a.phase] || '—'], ['Account', a.size ? '$' + Number(a.size).toLocaleString('en-US') : '—']);
-    } else {
-      rows.push(['Capital', a.capital ? '$' + Number(a.capital).toLocaleString('en-US') : '—']);
-    }
-    rows.push(['Platform', a.platform || 'Any'], ['Markets', a.markets.map(function (m) { return LABELS.markets[m] || m; }).join(', ') || '—'],
-      ['Rules', [r.dailyLossPct != null ? r.dailyLossPct + '% daily' : null, r.maxLossPct != null ? r.maxLossPct + '% max' : null, r.riskPct != null ? r.riskPct + '% a trade' : null].filter(Boolean).join(' · ') || '—']);
-    $('plan-sum').innerHTML = rows.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + String(x[1]).replace(/</g, '&lt;') + '</b></div>'; }).join('');
-    $('wiz').hidden = true;
-    $('done').hidden = false;
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-</script>
+<script>(function () {
+var FIRMS = [
+['FTMO', 5, 10, 10, 5], ['FundedNext', 5, 10, 8, 5], ['The5ers', 5, 10, 8, 5], ['FundingPips', 5, 10, 8, 5],
+['Alpha Capital', 5, 10, 8, 5], ['E8 Markets', 5, 8, 8, 4], ['MyFundedFX', 5, 8, 8, 5], ['FXIFY', 4, 10, 10, 5],
+['Maven Trading', 4, 8, 8, 5], ['Blue Guardian', 4, 8, 8, 4], ['Topstep', 2, 4, 6, null], ['Apex Trader Funding', null, 5, 6, null]
+];
+var LABELS = {
+goal: { prop: 'Prop firm challenge', personal: 'My own account', portfolio: 'Portfolio' },
+phase: { none: 'Not started', phase1: 'Phase 1', phase2: 'Phase 2', funded: 'Funded', failed: 'Failed recently' },
+markets: { forex: 'Forex', metals: 'Gold & metals', indices: 'Indices', crypto: 'Crypto', stocks: 'Stocks', commodities: 'Commodities' },
+session: { asia: 'Asia', london: 'London', newyork: 'New York', any: 'Any time' },
+struggle: { drawdown: 'Hitting the drawdown', overtrading: 'Overtrading', revenge: 'Revenge trades', consistency: 'Consistency', discipline: 'Discipline', no_plan: 'No plan', other: 'Something else' }
+};
+var DRAFT = 'fl-plan-draft';
+var $ = function (id) { return document.getElementById(id); };
+var a = { goal: null, firm: 'FTMO', phase: null, size: null, failed: 0, capital: null, platform: null, markets: ['forex', 'metals'], regions: [], session: null, struggle: null, rules: null };
+var step = 1, rulesTouched = false, applicationId = null;
+function boot() {
+if (!window.FL || !FL.auth) return setTimeout(boot, 30);
+document.querySelectorAll('[data-open]').forEach(function (b) {
+b.addEventListener('click', function () { FL.openSignIn({ mode: b.getAttribute('data-open'), next: location.pathname + location.search }); });
+});
+$('acct-signout').addEventListener('click', function () { FL.auth.signOut(); });
+FL.auth.onChange(show);
+buildFirms();
+wire();
+show(FL.auth.user());
+}
+function show(u) {
+$('acct-out').hidden = !!u;
+$('acct-in').hidden = !u;
+$('live-wrap').hidden = true;
+if (!u) return;
+$('acct-email').textContent = u.email || '';
+$('done-email').textContent = u.email || '';
+$('acct-av').textContent = (u.email || 'F').charAt(0).toUpperCase();
+prefillFromUrlOrDraft();
+paint();
+loadMe();
+}
+function prefillFromUrlOrDraft() {
+var d = null;
+try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) { }
+if (d) Object.keys(a).forEach(function (k) { if (d[k] != null) a[k] = d[k]; });
+var q = new URLSearchParams(location.search);
+if (q.get('goal')) a.goal = q.get('goal');
+if (q.get('firm')) a.firm = q.get('firm');
+if (q.get('size')) a.size = parseInt(q.get('size'), 10) || a.size;
+if (q.get('markets')) a.markets = q.get('markets').split(',');
+if (q.get('risk')) a.rules = Object.assign({}, rulesFor(a.firm, a.phase), { riskPct: parseFloat(q.get('risk')) });
+}
+function fromBrief(b) {
+if (!b) return;
+['goal', 'firm', 'phase', 'size', 'capital', 'platform', 'session', 'struggle'].forEach(function (k) { if (b[k] != null) a[k] = b[k]; });
+if (Array.isArray(b.markets) && b.markets.length) a.markets = b.markets.map(function (m) { return typeof m === 'string' ? m : m.id; });
+if (Array.isArray(b.regions) && b.regions.length) a.regions = b.regions;
+if (b.rules) { a.rules = b.rules; rulesTouched = true; }
+if (typeof b.failedCount === 'number') a.failed = Math.min(3, b.failedCount);
+if (a.firm && !firmOf(a.firm)) { $('f-other').value = a.firm; }
+}
+function loadMe() {
+var t = $('mb-title'), p = $('mb-text'), act = $('mb-actions');
+FL.api('/api/web/mentor/me', { auth: true }).then(function (me) {
+if (me.member) fromBrief(me.member); else if (me.application) fromBrief(me.application);
+if (me.application) applicationId = me.application.id;
+paint();
+var active = me.member && me.member.status === 'active';
+if (active) {
+t.textContent = 'You are a member';
+p.textContent = 'FundedLot Mentorship is active. Signals arrive in the app sized to this plan.';
+act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Open the app</a>';
+telegram(me);
+liveSignals();
+} else {
+t.textContent = 'Not a member yet';
+p.textContent = 'Save your plan here, then join FundedLot Mentorship in the app: monthly or yearly through the App Store or Google Play, with a money-back guarantee.';
+act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Join in the app</a>';
+}
+if (FL.storeUrl) act.querySelectorAll('[data-get-app]').forEach(function (x) { x.href = FL.storeUrl; });
+var saved = (me.member && me.member.goal) || (me.application && me.application.outcome !== 'abandoned');
+if (saved && step === 1) showDone();
+}, function (err) {
+if (err.status === 401 && err.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname + location.search }); return; }
+t.textContent = 'Membership';
+p.textContent = err.code === 'MENTOR_OFF'
+? 'Mentorship is paused for a moment. Your plan still saves when it reopens.'
+: 'We could not reach FundedLot just now. Your plan form works; saving tries again.';
+act.innerHTML = '';
+});
+}
+function telegram(me) {
+var box = $('tg-box'), txt = $('tg-text'), go = $('tg-go');
+box.hidden = false;
+if (!me.telegramAvailable) {
+txt.textContent = 'The Telegram room is not open yet. Every signal reaches you in the app meanwhile.';
+go.hidden = true;
+return;
+}
+if (me.member && me.member.telegram && me.member.telegram.linked) {
+txt.textContent = 'Your Telegram is linked. Signals post in the room as they go out.';
+go.hidden = true;
+return;
+}
+txt.textContent = 'Join the members’ room: signals as they post, with updates under each one.';
+go.hidden = false;
+go.onclick = function () {
+go.disabled = true;
+FL.api('/api/web/mentor/link/start', { method: 'POST', auth: true, body: {} }).then(function (l) {
+go.disabled = false;
+var url = l.httpsLink || l.deepLink;
+if (url) location.href = url;
+}, function (err) { go.disabled = false; txt.textContent = err.message; });
+};
+}
+function liveSignals() {
+FL.api('/api/web/mentor/live', { auth: true }).then(function (r) {
+var list = (r.signals || []).filter(function (s) { return s.outcome === 'active'; });
+if (!list.length) return;
+$('live-cards').innerHTML = FL.rec.cards({ feed: list }, '', 6, true);
+$('live-wrap').hidden = false;
+}, function () { });
+}
+function firmOf(name) { for (var i = 0; i < FIRMS.length; i++) if (FIRMS[i][0].toLowerCase() === String(name || '').toLowerCase()) return FIRMS[i]; return null; }
+function rulesFor(name, phase) {
+var f = firmOf(name);
+var risk = a.rules && a.rules.riskPct != null ? a.rules.riskPct : 0.5;
+if (!f) return { dailyLossPct: 5, maxLossPct: 10, targetPct: phase === 'funded' ? null : 10, riskPct: risk };
+var target = phase === 'funded' ? null : phase === 'phase2' ? (f[4] != null ? f[4] : f[3]) : f[3];
+return { dailyLossPct: f[1], maxLossPct: f[2], targetPct: target, riskPct: risk };
+}
+function buildFirms() {
+var sel = $('f-firm');
+FIRMS.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[0]; sel.appendChild(o); });
+var o = document.createElement('option'); o.value = '__other'; o.textContent = 'Other firm'; sel.appendChild(o);
+}
+function setOpts(k) {
+var box = document.querySelector('[data-k="' + k + '"]');
+if (!box) return;
+var val = k === 'failed' ? String(a.failed) : a[k];
+box.querySelectorAll('.opt').forEach(function (b) {
+var v = b.getAttribute('data-v');
+var on = Array.isArray(val) ? val.indexOf(v) >= 0 : String(val) === v;
+b.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+}
+function paint() {
+['goal', 'phase', 'size', 'failed', 'platform', 'markets', 'regions', 'session', 'struggle'].forEach(setOpts);
+var prop = a.goal === 'prop' || a.goal == null;
+$('prop-fields').hidden = !prop;
+$('own-fields').hidden = prop;
+$('q2').textContent = prop ? 'The firm and size you trade now.' : 'The capital this plan covers.';
+var known = firmOf(a.firm);
+$('f-firm').value = known ? known[0] : '__other';
+$('f-other-wrap').hidden = !!known;
+if (!known && a.firm && a.firm !== '__other') $('f-other').value = a.firm;
+$('f-size').value = a.size || '';
+$('f-capital').value = a.capital || '';
+if (!rulesTouched || !a.rules) a.rules = prop ? rulesFor(a.firm, a.phase) : Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null }, { riskPct: a.rules && a.rules.riskPct != null ? a.rules.riskPct : 1 });
+var r = a.rules;
+paintRules();
+$('q4').textContent = prop ? 'Already picked from your firm. Tap to change; your dashboard has the final word. Nothing to type.' : 'Your own limits. Tap None for any rule you do not use.';
+hint();
+for (var i = 1; i <= 5; i++) document.querySelector('[data-step="' + i + '"]').hidden = i !== step;
+$('wiz-step').textContent = 'Step ' + step + ' of 5';
+$('wiz-bar').style.width = (step * 20) + '%';
+$('wiz-back').style.visibility = step === 1 ? 'hidden' : 'visible';
+$('wiz-next').textContent = step === 5 ? 'Save my plan' : 'Next';
+}
+function hint() {
+var acct = (a.goal === 'prop' || a.goal == null) ? a.size : a.capital;
+var r = a.rules || {};
+if (!acct) { $('r-hint').textContent = ''; return; }
+var risk = r.riskPct != null ? r.riskPct : 0.5, capped = r.riskPct == null ? ' At the mentor\u2019s default of 0.5% a trade.' : '';
+if (r.dailyLossPct != null && risk > r.dailyLossPct * 0.25) { risk = r.dailyLossPct * 0.25; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a quarter of the day.'; }
+if (r.maxLossPct != null && risk > r.maxLossPct * 0.10) { risk = r.maxLossPct * 0.10; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a tenth of the max loss.'; }
+var perStop = acct * risk / 100;
+var line = 'One full stop: <strong>$' + Math.round(perStop).toLocaleString('en-US') + '</strong>';
+if (r.dailyLossPct != null) line += ', <strong>' + Math.floor(acct * r.dailyLossPct / 100 / perStop + 1e-9) + ' stops</strong> before your daily limit.';
+else line += '.';
+$('r-hint').innerHTML = line + capped;
+}
+function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+var RULE_LABEL = { none: 'None', auto: 'Mentor decides' };
+function chipLabel(rule, v) {
+if (v === 'none' && rule === 'targetPct') return 'None (funded)';
+return RULE_LABEL[v] || v + '%';
+}
+function buildRules() {
+document.querySelectorAll('[data-rule]').forEach(function (box) {
+var rule = box.getAttribute('data-rule');
+box.innerHTML = box.getAttribute('data-vals').split(',').map(function (v) {
+return '<button class="opt" type="button" data-v="' + v + '">' + chipLabel(rule, v) + '</button>';
+}).join('') + '<button class="opt" type="button" data-v="other">Other</button>' +
+'<input class="rule-other" type="number" inputmode="decimal" step="0.05" aria-label="Other value in percent" hidden>';
+box.addEventListener('click', function (e) {
+var b = e.target.closest('.opt');
+if (!b) return;
+var v = b.getAttribute('data-v');
+a.rules = Object.assign({}, a.rules);
+rulesTouched = true;
+if (v === 'other') {
+var inp = box.querySelector('.rule-other');
+inp.hidden = false;
+inp.focus();
+box.setAttribute('data-other', '1');
+} else {
+box.removeAttribute('data-other');
+a.rules[rule] = v === 'none' || v === 'auto' ? null : parseFloat(v);
+}
+paintRules(); hint(); saveDraft();
+});
+box.querySelector('.rule-other').addEventListener('input', function (e) {
+a.rules = Object.assign({}, a.rules);
+a.rules[rule] = num(e.target.value);
+rulesTouched = true;
+hint(); saveDraft();
+});
+});
+}
+function paintRules() {
+var r = a.rules || {};
+document.querySelectorAll('[data-rule]').forEach(function (box) {
+var rule = box.getAttribute('data-rule'), val = r[rule];
+var vals = box.getAttribute('data-vals').split(',');
+var match = val == null ? (vals.indexOf('none') >= 0 ? 'none' : 'auto') : (vals.indexOf(String(val)) >= 0 ? String(val) : 'other');
+if (box.hasAttribute('data-other')) match = 'other';
+box.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === match ? 'true' : 'false'); });
+var inp = box.querySelector('.rule-other');
+inp.hidden = match !== 'other';
+if (match === 'other' && val != null && document.activeElement !== inp) inp.value = val;
+});
+}
+function readRules() { a.rules = Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null, riskPct: null }, a.rules); }
+function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(a)); } catch (e) { } }
+function wire() {
+document.querySelectorAll('#wiz .opts, #wiz .big-opt').forEach(function (box) {
+var k = box.getAttribute('data-k'), one = box.hasAttribute('data-one');
+box.addEventListener('click', function (e) {
+var b = e.target.closest('.opt');
+if (!b) return;
+var v = b.getAttribute('data-v');
+if (one) {
+a[k] = k === 'size' ? parseInt(v, 10) : k === 'failed' ? parseInt(v, 10) : v;
+} else {
+var list = (a[k] || []).slice(), i = list.indexOf(v);
+if (i >= 0) list.splice(i, 1); else list.push(v);
+a[k] = list;
+}
+if (k === 'phase' || k === 'goal') rulesTouched = false;
+if (k === 'goal' && b.closest('[data-step="1"]')) { paint(); saveDraft(); return next(); }
+paint();
+saveDraft();
+});
+});
+$('f-firm').addEventListener('change', function () {
+var v = $('f-firm').value;
+a.firm = v === '__other' ? ($('f-other').value.trim() || '__other') : v;
+rulesTouched = false;
+paint(); saveDraft();
+});
+$('f-other').addEventListener('input', function () { a.firm = $('f-other').value.trim() || '__other'; saveDraft(); });
+$('f-size').addEventListener('input', function () { a.size = parseInt($('f-size').value, 10) || null; setOpts('size'); hint(); saveDraft(); });
+$('f-capital').addEventListener('input', function () { a.capital = parseFloat($('f-capital').value) || null; hint(); saveDraft(); });
+buildRules();
+$('wiz-back').addEventListener('click', function () { if (step > 1) { step -= 1; err(''); paint(); } });
+$('wiz').addEventListener('submit', function (e) { e.preventDefault(); next(); });
+$('done-edit').addEventListener('click', function () { step = 1; $('done').hidden = true; $('wiz').hidden = false; paint(); });
+}
+function err(t) { $('wiz-err').textContent = t; $('wiz-err').hidden = !t; }
+function check() {
+var prop = a.goal === 'prop';
+if (step === 1 && !a.goal) return 'Pick what you are trading for.';
+if (step === 2 && prop) {
+if (!a.firm || a.firm === '__other') return 'Choose your firm, or type its name.';
+if (!a.phase) return 'Pick your phase.';
+if (!a.size || a.size < 1000 || a.size > 10000000) return 'Enter the account size, from $1,000 to $10,000,000.';
+}
+if (step === 2 && !prop && (!a.capital || a.capital < 10)) return 'Enter the capital in US dollars.';
+if (step === 3 && !a.markets.length) return 'Pick at least one market.';
+if (step === 4) {
+readRules();
+var r = a.rules;
+if (r.dailyLossPct != null && (r.dailyLossPct < 0.5 || r.dailyLossPct > 50)) return 'The daily loss limit is 0.5% to 50%.';
+if (r.maxLossPct != null && (r.maxLossPct < 1 || r.maxLossPct > 100)) return 'The max loss limit is 1% to 100%.';
+if (r.dailyLossPct != null && r.maxLossPct != null && r.dailyLossPct > r.maxLossPct) return 'The daily loss limit cannot be larger than the max loss.';
+if (r.targetPct != null && (r.targetPct < 0 || r.targetPct > 200)) return 'The profit target is 0% to 200%.';
+if (r.riskPct != null && (r.riskPct < 0.05 || r.riskPct > 5)) return 'Risk per trade is 0.05% to 5%.';
+}
+return '';
+}
+function next() {
+var e = check();
+err(e);
+if (e) return;
+if (step < 5) { step += 1; paint(); window.scrollTo({ top: $('acct-in').offsetTop - 80, behavior: 'smooth' }); return; }
+save();
+}
+function save() {
+var prop = a.goal === 'prop';
+var body = {
+step: 5, goal: a.goal,
+firm: prop ? a.firm : null, phase: prop ? a.phase : null, size: prop ? a.size : null,
+capital: prop ? null : a.capital, failedCount: prop ? a.failed : 0,
+platform: a.platform, markets: a.markets, regions: a.regions, session: a.session, struggle: a.struggle,
+rules: a.rules
+};
+if (applicationId) body.id = applicationId;
+var btn = $('wiz-next');
+btn.disabled = true;
+btn.textContent = 'Saving…';
+FL.api('/api/web/mentor/apply', { method: 'POST', auth: true, body: body }).then(function (out) {
+btn.disabled = false;
+if (out.application) applicationId = out.application.id;
+try { localStorage.removeItem(DRAFT); } catch (e2) { }
+showDone();
+}, function (x) {
+btn.disabled = false;
+paint();
+if (x.status === 401 && x.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname }); return; }
+err(x.code === 'MENTOR_OFF'
+? 'Saving is paused for a moment. Your answers stay in this browser; try again soon.'
+: (x.message || 'We could not save just now.') + ' Your answers stay in this browser; try again in a minute.');
+});
+}
+function showDone() {
+var prop = a.goal === 'prop';
+var r = a.rules || {};
+var rows = [['Goal', LABELS.goal[a.goal] || '—']];
+if (prop) {
+rows.push(['Firm', a.firm], ['Phase', LABELS.phase[a.phase] || '—'], ['Account', a.size ? '$' + Number(a.size).toLocaleString('en-US') : '—']);
+} else {
+rows.push(['Capital', a.capital ? '$' + Number(a.capital).toLocaleString('en-US') : '—']);
+}
+rows.push(['Platform', a.platform || 'Any'], ['Markets', a.markets.map(function (m) { return LABELS.markets[m] || m; }).join(', ') || '—'],
+['Rules', [r.dailyLossPct != null ? r.dailyLossPct + '% daily' : null, r.maxLossPct != null ? r.maxLossPct + '% max' : null, r.riskPct != null ? r.riskPct + '% a trade' : null].filter(Boolean).join(' · ') || '—']);
+$('plan-sum').innerHTML = rows.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + String(x[1]).replace(/</g, '&lt;') + '</b></div>'; }).join('');
+$('wiz').hidden = true;
+$('done').hidden = false;
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();</script>
 </main>
 
 <footer class="site-footer">
@@ -761,69 +748,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

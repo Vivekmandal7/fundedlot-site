@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -172,7 +177,7 @@
     </div>
   </div>
 </section>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -276,69 +281,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

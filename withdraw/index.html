@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -108,7 +113,6 @@
           <p class="wd-sub" id="wd-sub">One moment.</p>
         </div>
 
-        <!-- amount: shown once the link is confirmed -->
         <div class="wd-amount" id="wd-amount" hidden>
           <span class="wd-amount-label">You are withdrawing</span>
           <span class="wd-amount-num" id="wd-amount-num">—</span>
@@ -164,141 +168,129 @@
   </div>
 </section>
 
-<script>
-(function () {
-  var API = 'https://fundedlot-server.0tstyd219apn2.us-east-1.cs.amazonlightsail.com/api/prop/withdrawal-form';
-  // A simulated funded account's payout is practice: no money is sent and no
-  // real payout details are asked for (the server keeps none either).
-  var practice = false;
-  function submitLabel() { return practice ? 'Complete practice payout' : 'Send my payout details'; }
-  var card = document.getElementById('wd-card');
-  var $ = function (id) { return document.getElementById(id); };
-  var token = new URLSearchParams(location.search).get('t') || '';
-
-  var METHODS = {
-    bank: { label: 'Bank details', placeholder: 'Account holder\nAccount number\nIFSC / SWIFT / routing code', hint: 'Your account holder name, account number and bank code. Add the bank name and country if it is not obvious.', rows: 4 },
-    upi: { label: 'UPI id', placeholder: 'name@bank', hint: 'The UPI id linked to your bank account, like name@okbank.', rows: 1 },
-    paypal: { label: 'PayPal email', placeholder: 'you@example.com', hint: 'The email address of your PayPal account.', rows: 1 },
-    usdc: { label: 'USDC wallet address', placeholder: 'Wallet address', hint: 'Include the network in the name field if you need to (for example “Ada Lovelace — Solana”). Double-check the address: crypto payments cannot be reversed.', rows: 1 }
-  };
-
-  function money(amount, currency) {
-    try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(amount); }
-    catch (e) { return amount.toFixed(2) + ' ' + (currency || ''); }
-  }
-  function state(name, title, sub) {
-    card.setAttribute('data-state', name);
-    $('wd-title').textContent = title;
-    $('wd-sub').textContent = sub || '';
-  }
-  function actions(html) {
-    var box = $('wd-actions');
-    box.innerHTML = html || '';
-    box.hidden = !html;
-  }
-  function stop(name, title, sub) {
-    state(name, title, sub);
-    $('wd-form').hidden = true;
-    $('wd-amount').hidden = true;
-  }
-  var HOWTO = '<p class="wd-howto">In the app, open <strong>Prop → your funded account → Request withdrawal</strong> and we will email a fresh link.</p>';
-
-  function showAmount(s) {
-    $('wd-amount').hidden = false;
-    $('wd-amount-num').textContent = money(s.amount, s.currency);
-    $('wd-amount-meta').textContent = s.accountId ? 'Account ' + s.accountId : '';
-  }
-
-  function fail(code, status, message) {
-    if (code === 'EXPIRED' || status === 410) {
-      stop('expired', 'This link has expired', 'Withdrawal links last 7 days.'); actions(HOWTO);
-    } else if (code === 'USED' || status === 409) {
-      stop('used', 'This link was already used', 'We already have your payout details for this withdrawal. Nothing more to do.');
-      actions('');
-    } else if (code === 'INVALID' || status === 404) {
-      stop('invalid', 'This link is not valid', 'Open the link from your latest withdrawal email, or request a new one.'); actions(HOWTO);
-    } else {
-      var e = $('wd-error'); e.textContent = message || 'Something went wrong. Please try again in a moment.'; e.hidden = false;
-    }
-  }
-
-  if (!token) { stop('invalid', 'This link is not valid', 'Open the link from your withdrawal email.'); actions(HOWTO); return; }
-
-  fetch(API + '?t=' + encodeURIComponent(token), { headers: { 'Accept': 'application/json' } })
-    .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
-    .then(function (res) {
-      var s = res.body || {};
-      if (s.state === 'ready') {
-        practice = s.simulated === true;
-        if (practice) {
-          state('ready', 'Practice payout', 'This funded account is simulated, so no real money is sent. Pick a method to see how a real payout works. No real details are needed.');
-          $('wd-details').closest('.wd-field').hidden = true;
-          $('wd-confirm').parentNode.querySelector('span').textContent =
-            'I understand this is a practice payout on a simulated account and that no money will be sent.';
-          $('wd-submit').textContent = submitLabel();
-          document.querySelector('.wd-amount-label').textContent = 'Practice payout';
-        } else {
-          state('ready', 'Where should we send it?', 'Tell us how you want to be paid. It takes a minute.');
-        }
-        showAmount(s);
-        $('wd-form').hidden = false;
-      } else if (s.state === 'expired') { fail('EXPIRED', 410); }
-      else if (s.state === 'used') { fail('USED', 409); }
-      else if (res.status === 429) { stop('error', 'Too many tries', 'Wait a minute and reload this page.'); }
-      else { fail('INVALID', 404); }
-    })
-    .catch(function () { stop('error', 'We could not reach FundedLot', 'Check your connection and reload this page.'); });
-
-  var radios = document.querySelectorAll('input[name="method"]');
-  Array.prototype.forEach.call(radios, function (r) {
-    r.addEventListener('change', function () {
-      var m = METHODS[r.value];
-      $('wd-details-label').textContent = m.label;
-      var d = $('wd-details');
-      d.placeholder = m.placeholder; d.rows = m.rows;
-      $('wd-details-hint').textContent = m.hint;
-    });
-  });
-
-  $('wd-form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var err = $('wd-error'); err.hidden = true;
-    var picked = document.querySelector('input[name="method"]:checked');
-    var body = {
-      t: token,
-      method: picked ? picked.value : '',
-      details: practice ? '' : $('wd-details').value.trim(),
-      fullName: $('wd-name').value.trim(),
-      confirm: $('wd-confirm').checked
-    };
-    if (!body.method) { err.textContent = 'Choose a payout method.'; err.hidden = false; return; }
-    var btn = $('wd-submit'); btn.disabled = true; btn.textContent = 'Sending…';
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
-      .then(function (res) {
-        btn.disabled = false; btn.textContent = submitLabel();
-        if (res.body && res.body.ok) {
-          if (practice) {
-            state('done', 'Practice payout complete', 'That is the whole payout flow. A simulated account sends no money; a receipt is on its way to your email.');
-            $('wd-done').querySelector('.wd-steps').hidden = true;
-          } else {
-            state('done', 'Details received', 'Thank you. A receipt is on its way to your email.');
-          }
-          $('wd-form').hidden = true; $('wd-done').hidden = false;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (res.status === 422 || res.status === 429) {
-          err.textContent = (res.body && res.body.error) || 'Please check the form.'; err.hidden = false;
-        } else {
-          fail(res.body && res.body.code, res.status, res.body && res.body.error);
-        }
-      })
-      .catch(function () {
-        btn.disabled = false; btn.textContent = submitLabel();
-        err.textContent = 'We could not reach FundedLot. Check your connection and try again.'; err.hidden = false;
-      });
-  });
-})();
-</script>
+<script>(function () {
+var API = 'https://fundedlot-server.0tstyd219apn2.us-east-1.cs.amazonlightsail.com/api/prop/withdrawal-form';
+var practice = false;
+function submitLabel() { return practice ? 'Complete practice payout' : 'Send my payout details'; }
+var card = document.getElementById('wd-card');
+var $ = function (id) { return document.getElementById(id); };
+var token = new URLSearchParams(location.search).get('t') || '';
+var METHODS = {
+bank: { label: 'Bank details', placeholder: 'Account holder\nAccount number\nIFSC / SWIFT / routing code', hint: 'Your account holder name, account number and bank code. Add the bank name and country if it is not obvious.', rows: 4 },
+upi: { label: 'UPI id', placeholder: 'name@bank', hint: 'The UPI id linked to your bank account, like name@okbank.', rows: 1 },
+paypal: { label: 'PayPal email', placeholder: 'you@example.com', hint: 'The email address of your PayPal account.', rows: 1 },
+usdc: { label: 'USDC wallet address', placeholder: 'Wallet address', hint: 'Include the network in the name field if you need to (for example “Ada Lovelace — Solana”). Double-check the address: crypto payments cannot be reversed.', rows: 1 }
+};
+function money(amount, currency) {
+try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(amount); }
+catch (e) { return amount.toFixed(2) + ' ' + (currency || ''); }
+}
+function state(name, title, sub) {
+card.setAttribute('data-state', name);
+$('wd-title').textContent = title;
+$('wd-sub').textContent = sub || '';
+}
+function actions(html) {
+var box = $('wd-actions');
+box.innerHTML = html || '';
+box.hidden = !html;
+}
+function stop(name, title, sub) {
+state(name, title, sub);
+$('wd-form').hidden = true;
+$('wd-amount').hidden = true;
+}
+var HOWTO = '<p class="wd-howto">In the app, open <strong>Prop → your funded account → Request withdrawal</strong> and we will email a fresh link.</p>';
+function showAmount(s) {
+$('wd-amount').hidden = false;
+$('wd-amount-num').textContent = money(s.amount, s.currency);
+$('wd-amount-meta').textContent = s.accountId ? 'Account ' + s.accountId : '';
+}
+function fail(code, status, message) {
+if (code === 'EXPIRED' || status === 410) {
+stop('expired', 'This link has expired', 'Withdrawal links last 7 days.'); actions(HOWTO);
+} else if (code === 'USED' || status === 409) {
+stop('used', 'This link was already used', 'We already have your payout details for this withdrawal. Nothing more to do.');
+actions('');
+} else if (code === 'INVALID' || status === 404) {
+stop('invalid', 'This link is not valid', 'Open the link from your latest withdrawal email, or request a new one.'); actions(HOWTO);
+} else {
+var e = $('wd-error'); e.textContent = message || 'Something went wrong. Please try again in a moment.'; e.hidden = false;
+}
+}
+if (!token) { stop('invalid', 'This link is not valid', 'Open the link from your withdrawal email.'); actions(HOWTO); return; }
+fetch(API + '?t=' + encodeURIComponent(token), { headers: { 'Accept': 'application/json' } })
+.then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+.then(function (res) {
+var s = res.body || {};
+if (s.state === 'ready') {
+practice = s.simulated === true;
+if (practice) {
+state('ready', 'Practice payout', 'This funded account is simulated, so no real money is sent. Pick a method to see how a real payout works. No real details are needed.');
+$('wd-details').closest('.wd-field').hidden = true;
+$('wd-confirm').parentNode.querySelector('span').textContent =
+'I understand this is a practice payout on a simulated account and that no money will be sent.';
+$('wd-submit').textContent = submitLabel();
+document.querySelector('.wd-amount-label').textContent = 'Practice payout';
+} else {
+state('ready', 'Where should we send it?', 'Tell us how you want to be paid. It takes a minute.');
+}
+showAmount(s);
+$('wd-form').hidden = false;
+} else if (s.state === 'expired') { fail('EXPIRED', 410); }
+else if (s.state === 'used') { fail('USED', 409); }
+else if (res.status === 429) { stop('error', 'Too many tries', 'Wait a minute and reload this page.'); }
+else { fail('INVALID', 404); }
+})
+.catch(function () { stop('error', 'We could not reach FundedLot', 'Check your connection and reload this page.'); });
+var radios = document.querySelectorAll('input[name="method"]');
+Array.prototype.forEach.call(radios, function (r) {
+r.addEventListener('change', function () {
+var m = METHODS[r.value];
+$('wd-details-label').textContent = m.label;
+var d = $('wd-details');
+d.placeholder = m.placeholder; d.rows = m.rows;
+$('wd-details-hint').textContent = m.hint;
+});
+});
+$('wd-form').addEventListener('submit', function (ev) {
+ev.preventDefault();
+var err = $('wd-error'); err.hidden = true;
+var picked = document.querySelector('input[name="method"]:checked');
+var body = {
+t: token,
+method: picked ? picked.value : '',
+details: practice ? '' : $('wd-details').value.trim(),
+fullName: $('wd-name').value.trim(),
+confirm: $('wd-confirm').checked
+};
+if (!body.method) { err.textContent = 'Choose a payout method.'; err.hidden = false; return; }
+var btn = $('wd-submit'); btn.disabled = true; btn.textContent = 'Sending…';
+fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+.then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+.then(function (res) {
+btn.disabled = false; btn.textContent = submitLabel();
+if (res.body && res.body.ok) {
+if (practice) {
+state('done', 'Practice payout complete', 'That is the whole payout flow. A simulated account sends no money; a receipt is on its way to your email.');
+$('wd-done').querySelector('.wd-steps').hidden = true;
+} else {
+state('done', 'Details received', 'Thank you. A receipt is on its way to your email.');
+}
+$('wd-form').hidden = true; $('wd-done').hidden = false;
+window.scrollTo({ top: 0, behavior: 'smooth' });
+} else if (res.status === 422 || res.status === 429) {
+err.textContent = (res.body && res.body.error) || 'Please check the form.'; err.hidden = false;
+} else {
+fail(res.body && res.body.code, res.status, res.body && res.body.error);
+}
+})
+.catch(function () {
+btn.disabled = false; btn.textContent = submitLabel();
+err.textContent = 'We could not reach FundedLot. Check your connection and try again.'; err.hidden = false;
+});
+});
+})();</script>
 </main>
 
 <footer class="site-footer">
@@ -402,69 +394,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

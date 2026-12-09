@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -55,7 +60,7 @@
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=7e6d3e9f">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FundedLot, in one paragraph?","acceptedAnswer":{"@type":"Answer","text":"A prop-firm challenge practice app. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt."}},{"@type":"Question","name":"Is FundedLot a prop firm or broker?","acceptedAnswer":{"@type":"Answer","text":"Neither. We don't take deposits, route orders, offer real-money trading, sell funded accounts, or pay out profits. FundedLot is an educational simulator — the training ground, not the exam."}},{"@type":"Question","name":"Will passing a FundedLot evaluation get me funded somewhere?","acceptedAnswer":{"@type":"Answer","text":"No. Passing earns a simulated funded stage inside the app and a shareable graduate certificate — recognition of practice, clearly labelled as simulation. No firm is obligated to honour it, and we promise no financial outcome. The real payoff is walking into a paid evaluation with the rules already boring to you."}},{"@type":"Question","name":"How realistic is the simulation?","acceptedAnswer":{"@type":"Answer","text":"Prices are real market quotes across forex, metals, indices and crypto. Market hours are respected, spreads are realistic, and fills model slippage. Daily and total drawdown are enforced live against equity including open positions — the same basis real firms use. Trailing drawdown, balance- or equity-based daily loss, consistency and the timezone of the daily reset are enforced live too, from the rule profile you pick when you start an evaluation. What no simulator can replicate is the feeling of real money; we're honest about that in our risk disclosure ."}},{"@type":"Question","name":"Which rules can I practice?","acceptedAnswer":{"@type":"Answer","text":"Live, on every evaluation: profit targets, daily loss limits, total drawdown, minimum trading days, trailing drawdown, balance- or equity-based daily loss, consistency rules and the reset timezone, enforced tick by tick from the rule profile the evaluation carries. That profile is editable when you start, so you can mirror the fine print of the firm you're targeting; the simulated payout check replays the same rules over your trade history. See the rules guide ."}},{"@type":"Question","name":"Does the coach tell me what to trade?","acceptedAnswer":{"@type":"Answer","text":"Never. It analyzes how you trade — sizing, stops, timing, streaks — and reports what each habit cost you. It will say \"your average risk is 2.4% and it cost you $1,180 this month\". It will not say \"buy EURUSD\". Nothing in the app is financial advice."}},{"@type":"Question","name":"What's actually free?","acceptedAnswer":{"@type":"Answer","text":"The full simulator, all instruments, real prices, the journal, coach headlines with mistake counts and fixes, the challenge autopsy, the courses with the graduate certificate, and one complete evaluation. Free means free — no card, no expiring trial."}},{"@type":"Question","name":"What does the paid membership add?","acceptedAnswer":{"@type":"Answer","text":"One membership, FundedLot Mentorship, monthly or yearly in the app: live signals with an entry, a stop and three targets sized to your account and your firm's rules, a 1:1 mentor with a monthly review, unlimited evaluations at every size, every mistake priced in dollars, the Risk Guard on every order, the readiness score with pass odds, the AI coach, and no ads. The App Store or Google Play shows the price in your currency. See pricing ."}},{"@type":"Question","name":"How do I cancel? Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time in your App Store or Google Play subscription settings; Pro stays active until the period ends. Refund requests go through the store you bought from, under their policies — we can't process card refunds directly because the stores handle all billing."}},{"@type":"Question","name":"Why would I pay when broker demos are free?","acceptedAnswer":{"@type":"Answer","text":"A demo teaches you a platform. It cannot teach you rules it doesn't have: no demo breaches you for a 5% down day or tracks a trailing drawdown. The thing that fails ~90% of paid attempts is exactly the thing demos never simulate — that's the gap FundedLot exists for. More in this comparison ."}},{"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"iPhone and Android phones (Android tablets work too). FundedLot is on the App Store and Google Play — both are linked from the download page ."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"You can practice locally without one. Creating an account enables sync and backup features as they roll out. Deleting it is self-serve — see account deletion ."}},{"@type":"Question","name":"What data do you collect?","acceptedAnswer":{"@type":"Answer","text":"The short version: your email if you create an account, your practice activity inside the app, purchase records from the stores, and — on the free plan — the advertising identifier Google AdMob uses for the sponsored cards. If the app crashes, an anonymous crash report (the error, the app version, your device model and OS version — no advertising identifier, no trades) goes to Firebase Crashlytics so we can fix it. While Usage sharing is on in Settings, the app also tells our server which screens and actions you use, and our server passes a copy to our analytics provider, Mixpanel, under a random identifier — never your name or e-mail; switch it off and nothing is recorded or sent. No broker credentials, no financial documents, nothing sold to anyone. The long version is the privacy policy ."}},{"@type":"Question","name":"Is FundedLot affiliated with any prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. We are independent. When our guides describe \"typical\" rules or fees, they describe common industry patterns, not any specific company's offer. Always read the actual rules of any firm you pay."}},{"@type":"Question","name":"Is it \"FundedLot\", \"Funded Lot\", or \"Fundedlot\"?","acceptedAnswer":{"@type":"Answer","text":"One word, two capitals: FundedLot . People also find us by typing \"funded lot\", \"fundedlot app\", or \"funded lot simulator\" — all of those are this product. Details and logo files live on the brand page ."}},{"@type":"Question","name":"I found a bug / I have a feature idea.","acceptedAnswer":{"@type":"Answer","text":"We want it: support@fundedlot.com . Include your device model and what you expected to happen; screenshots make fixes faster."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.fundedlot.com/faq/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FundedLot, in one paragraph?","acceptedAnswer":{"@type":"Answer","text":"A prop firm challenge practice platform, in your browser and on iPhone and Android. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds at live prices, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt."}},{"@type":"Question","name":"Is FundedLot a prop firm or broker?","acceptedAnswer":{"@type":"Answer","text":"Neither. We don't take deposits, route orders, offer real-money trading, sell funded accounts, or pay out profits. FundedLot is an educational simulator — the training ground, not the exam."}},{"@type":"Question","name":"Will passing a FundedLot evaluation get me funded somewhere?","acceptedAnswer":{"@type":"Answer","text":"No. Passing earns a simulated funded stage inside the app and a shareable graduate certificate — recognition of practice, clearly labelled as simulation. No firm is obligated to honour it, and we promise no financial outcome. The real payoff is walking into a paid evaluation with the rules already boring to you."}},{"@type":"Question","name":"How realistic is the simulation?","acceptedAnswer":{"@type":"Answer","text":"Prices are real market quotes across forex, metals, indices and crypto. Market hours are respected, spreads are realistic, and fills model slippage. Daily and total drawdown are enforced live against equity including open positions — the same basis real firms use. Trailing drawdown, balance- or equity-based daily loss, consistency and the timezone of the daily reset are enforced live too, from the rule profile you pick when you start an evaluation. What no simulator can replicate is the feeling of real money; we're honest about that in our risk disclosure."}},{"@type":"Question","name":"Which rules can I practice?","acceptedAnswer":{"@type":"Answer","text":"Live, on every evaluation: profit targets, daily loss limits, total drawdown, minimum trading days, trailing drawdown, balance- or equity-based daily loss, consistency rules and the reset timezone, enforced tick by tick from the rule profile the evaluation carries. That profile is editable when you start, so you can mirror the fine print of the firm you're targeting; the simulated payout check replays the same rules over your trade history. See the rules guide."}},{"@type":"Question","name":"Does the coach tell me what to trade?","acceptedAnswer":{"@type":"Answer","text":"Never. It analyzes how you trade — sizing, stops, timing, streaks — and reports what each habit cost you. It will say \"your average risk is 2.4% and it cost you $1,180 this month\". It will not say \"buy EURUSD\". Nothing in the app is financial advice."}},{"@type":"Question","name":"What's actually free?","acceptedAnswer":{"@type":"Answer","text":"The full simulator, all instruments, real prices, the journal, coach headlines with mistake counts and fixes, the challenge autopsy, the courses with the graduate certificate, and one complete evaluation. Free means free — no card, no expiring trial."}},{"@type":"Question","name":"What does the paid membership add?","acceptedAnswer":{"@type":"Answer","text":"One membership, FundedLot Mentorship, monthly or yearly, for the app and the web terminal alike: live signals with an entry, a stop and three targets sized to your account and your firm's rules, a 1:1 mentor with a monthly review, unlimited evaluations at every size, every mistake priced in dollars, the Risk Guard on every order, the readiness score with pass odds, the AI coach, and no ads. In the app, the App Store or Google Play shows the price in your currency. See pricing for the ways to join."}},{"@type":"Question","name":"How do I cancel? Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service."}},{"@type":"Question","name":"Why would I pay when broker demos are free?","acceptedAnswer":{"@type":"Answer","text":"A demo teaches you a platform. It cannot teach you rules it doesn't have: no demo breaches you for a 5% down day or tracks a trailing drawdown. The thing that fails ~90% of paid attempts is exactly the thing demos never simulate — that's the gap FundedLot exists for. More in this comparison."}},{"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"iPhone and Android phones (Android tablets work too), and any current browser at fundedlot.com/app, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play — both are linked from the download page."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"In the app you can practice as a guest. The web terminal needs a free account, and signing in keeps the same practice balance, plan and membership on every device. Deleting it is self-serve — see account deletion."}},{"@type":"Question","name":"What data do you collect?","acceptedAnswer":{"@type":"Answer","text":"The short version: your email if you create an account, your practice activity inside the app, purchase records from the stores, and — on the free plan — the advertising identifier Google AdMob uses for the sponsored cards. If the app crashes, an anonymous crash report (the error, the app version, your device model and OS version — no advertising identifier, no trades) goes to Firebase Crashlytics so we can fix it. While Usage sharing is on in Settings, the app also tells our server which screens and actions you use, and our server passes a copy to our analytics provider, Mixpanel, under a random identifier — never your name or e-mail; switch it off and nothing is recorded or sent. No broker credentials, no financial documents, nothing sold to anyone. The long version is the privacy policy."}},{"@type":"Question","name":"Is FundedLot affiliated with any prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. We are independent. When our guides describe \"typical\" rules or fees, they describe common industry patterns, not any specific company's offer. Always read the actual rules of any firm you pay."}},{"@type":"Question","name":"Is it \"FundedLot\", \"Funded Lot\", or \"Fundedlot\"?","acceptedAnswer":{"@type":"Answer","text":"One word, two capitals: FundedLot. People also find us by typing \"funded lot\", \"fundedlot app\", or \"funded lot simulator\" — all of those are this product. Details and logo files live on the brand page."}},{"@type":"Question","name":"I found a bug / I have a feature idea.","acceptedAnswer":{"@type":"Answer","text":"We want it: support@fundedlot.com. Include your device model and what you expected to happen; screenshots make fixes faster."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.fundedlot.com/faq/"}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -112,7 +117,7 @@
     <div class="faq-list" style="margin:0 0 48px">
       <details class="faq">
         <summary>What is FundedLot, in one paragraph?</summary>
-        <div class="a"><p>A prop-firm challenge practice app. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt.</p></div>
+        <div class="a"><p>A prop firm challenge practice platform, in your browser and on iPhone and Android. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds at live prices, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt.</p></div>
       </details>
       <details class="faq">
         <summary>Is FundedLot a prop firm or broker?</summary>
@@ -144,11 +149,11 @@
       </details>
       <details class="faq">
         <summary>What does the paid membership add?</summary>
-        <div class="a"><p>One membership, FundedLot Mentorship, monthly or yearly in the app: live signals with an entry, a stop and three targets sized to your account and your firm's rules, a 1:1 mentor with a monthly review, unlimited evaluations at every size, every mistake priced in dollars, the Risk Guard on every order, the readiness score with pass odds, the AI coach, and no ads. The App Store or Google Play shows the price in your currency. See <a href="/pricing/">pricing</a>.</p></div>
+        <div class="a"><p>One membership, FundedLot Mentorship, monthly or yearly, for the app and the web terminal alike: live signals with an entry, a stop and three targets sized to your account and your firm's rules, a 1:1 mentor with a monthly review, unlimited evaluations at every size, every mistake priced in dollars, the Risk Guard on every order, the readiness score with pass odds, the AI coach, and no ads. In the app, the App Store or Google Play shows the price in your currency. See <a href="/pricing/">pricing</a> for the ways to join.</p></div>
       </details>
       <details class="faq">
         <summary>How do I cancel? Can I get a refund?</summary>
-        <div class="a"><p>Cancel any time in your App Store or Google Play subscription settings; Pro stays active until the period ends. Refund requests go through the store you bought from, under their policies — we can't process card refunds directly because the stores handle all billing.</p></div>
+        <div class="a"><p>Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our <a href="/terms/">terms of service</a>.</p></div>
       </details>
       <details class="faq">
         <summary>Why would I pay when broker demos are free?</summary>
@@ -160,11 +165,11 @@
     <div class="faq-list">
       <details class="faq">
         <summary>Which devices are supported?</summary>
-        <div class="a"><p>iPhone and Android phones (Android tablets work too). FundedLot is on the App Store and Google Play — both are linked from the <a href="/download/">download page</a>.</p></div>
+        <div class="a"><p>iPhone and Android phones (Android tablets work too), and any current browser at <a href="/app/">fundedlot.com/app</a>, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play — both are linked from the <a href="/download/">download page</a>.</p></div>
       </details>
       <details class="faq">
         <summary>Do I need an account?</summary>
-        <div class="a"><p>You can practice locally without one. Creating an account enables sync and backup features as they roll out. Deleting it is self-serve — see <a href="/account-deletion/">account deletion</a>.</p></div>
+        <div class="a"><p>In the app you can practice as a guest. The web terminal needs a free account, and signing in keeps the same practice balance, plan and membership on every device. Deleting it is self-serve — see <a href="/account-deletion/">account deletion</a>.</p></div>
       </details>
       <details class="faq">
         <summary>What data do you collect?</summary>
@@ -199,7 +204,7 @@
     </div>
   </div>
 </section>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -303,69 +308,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>

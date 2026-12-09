@@ -11,27 +11,32 @@
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
 <meta name="theme-color" content="#F6F1E7">
-<script>
-(function () {
-  var d = document.documentElement; d.classList.add('js');
-  /* Paper (light) is the default; a stored choice wins on every page but the
-     homepage, which sets its own papers under a night header; ?theme= is a
-     preview override for QA and screenshots. */
-  var home = /^\/(index\.html)?$/.test(location.pathname);
-  var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
-  var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-  var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
-    : (stored === 'light' || stored === 'dark') ? stored : 'light';
-  d.setAttribute('data-theme', theme);
-  if (home) {
-    d.setAttribute('data-page', 'home');
-    /* arm the scroll reveal before first paint, so nothing flashes in and out */
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
-  }
-  var mc = document.querySelector('meta[name="theme-color"]');
-  if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
-})();
-</script>
+<script>(function () {
+var d = document.documentElement;
+if (window.top !== window.self) {
+var own = false;
+try { own = window.top.location.host === window.location.host; } catch (e) { own = false; }
+if (!own) {
+d.setAttribute('data-framed', '');
+d.style.display = 'none';
+try { window.top.location = window.location.href; } catch (e) { }
+return;
+}
+}
+d.classList.add('js');
+var home = /^\/(index\.html)?$/.test(location.pathname);
+var stored = null; try { stored = localStorage.getItem('fl-theme'); } catch (e) {}
+var qs = null; try { qs = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+var theme = home ? 'dark' : (qs === 'light' || qs === 'dark') ? qs
+: (stored === 'light' || stored === 'dark') ? stored : 'light';
+d.setAttribute('data-theme', theme);
+if (home) {
+d.setAttribute('data-page', 'home');
+if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('nx-anim');
+}
+var mc = document.querySelector('meta[name="theme-color"]');
+if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
+})();</script>
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
@@ -158,56 +163,54 @@
 <h2>FAQ</h2>
 <details class="faq"><summary>What is the consistency rule in a prop firm?</summary><div class="a"><p>A rule that no single day may make more than a set share of total profit, commonly 30% to 50%.</p></div></details>
 <details class="faq"><summary>How do you calculate the consistency rule?</summary><div class="a"><p>Best day profit ÷ total profit. If it is above the cap, total profit must reach best day ÷ cap. Example: $3,000 ÷ 0.40 = $7,500.</p></div></details>
-<details class="faq"><summary>Does breaking the consistency rule fail the account?</summary><div class="a"><p>Rarely. Most firms delay the pass or payout until total profit grows; some remove the profit made against the rule.</p></div></details><script>
-(function () {
-  var usd = function (n) { return (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); };
-  document.querySelectorAll('[data-tool]').forEach(function (box) {
-    var kind = box.getAttribute('data-tool'), st = {};
-    box.querySelectorAll('.opts').forEach(function (g) {
-      var on = g.querySelector('[aria-pressed="true"]'); st[g.getAttribute('data-k')] = on ? parseFloat(on.getAttribute('data-v')) : null;
-      g.addEventListener('click', function (e) {
-        var b = e.target.closest('.opt'); if (!b) return;
-        g.querySelectorAll('.opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        st[g.getAttribute('data-k')] = parseFloat(b.getAttribute('data-v')); render();
-      });
-    });
-    box.querySelectorAll('input[type=range]').forEach(function (r) {
-      st[r.getAttribute('data-k')] = parseFloat(r.value);
-      r.addEventListener('input', function () { st[r.getAttribute('data-k')] = parseFloat(r.value); render(); });
-    });
-    function out(k, v, tone) { var el = box.querySelector('[data-o="' + k + '"]'); if (!el) return; el.textContent = v; if (tone !== undefined) el.className = tone; }
-    function render() {
-      if (kind === 'daily') {
-        var limit = st.size * st.daily / 100, today = st.size * st.today / 100;
-        var room = limit + today, stop = st.size * st.risk / 100;
-        out('today', (st.today > 0 ? '+' : '') + st.today + '% (' + usd(today) + ')');
-        out('floor', usd(st.size + today - room));
-        out('room', usd(Math.max(0, room)), room <= 0 ? 'neg' : room < limit * 0.3 ? 'warn' : 'pos');
-        var n = room > 0 ? Math.floor(room / stop + 1e-9) : 0;
-        out('stops', n + (n === 1 ? ' stop' : ' stops'), n <= 1 ? 'neg' : n <= 3 ? 'warn' : 'pos');
-        out('note', room <= 0 ? 'The daily limit is reached: the account is breached.' : n === 0 ? 'Not even one full stop fits before the limit. Stop for the day.' : n === 1 ? 'One more full stop uses the rest of the day. Stop after it.' : 'Firms measure from the day\u2019s starting balance or equity, and count open losses. Check which your firm uses.');
-      } else if (kind === 'maxdd') {
-        var max = st.size * st.max / 100, peak = st.size * (1 + st.peak / 100);
-        var trail = Math.min(st.size, peak - max);
-        out('peak', '+' + st.peak + '% (' + usd(peak) + ')');
-        out('static', usd(st.size - max));
-        out('trail', usd(trail), trail > st.size - max ? 'warn' : '');
-        out('room', usd(peak - trail), 'pos');
-        out('note', trail >= st.size ? 'This trailing floor has locked at your starting balance, as most firms do once you are up by the max loss.' : 'A trailing floor rises with your highest equity; a static one never moves. Some firms trail on closed balance only (end of day).');
-      } else {
-        if (st.best > st.total) { st.best = st.total; var br = box.querySelector('input[data-k=best]'); br.value = st.best; }
-        var share = st.best / st.total * 100, need = st.best / (st.cap / 100);
-        out('total', usd(st.total)); out('best', usd(st.best));
-        out('share', share.toFixed(0) + '%', share <= st.cap ? 'pos' : 'neg');
-        out('verdict', share <= st.cap ? 'Passes' : 'Not yet', share <= st.cap ? 'pos' : 'neg');
-        out('need', usd(Math.max(st.total, need)));
-        out('note', share <= st.cap ? 'Your best day is within the cap. Keep each new day below ' + st.cap + '% of the running total.' : 'Trade on until total profit reaches ' + usd(need) + ' (' + usd(need - st.total) + ' more) at the same size. At most firms this delays a pass or payout; it is not a breach.');
-      }
-    }
-    render();
-  });
-})();
-</script>
+<details class="faq"><summary>Does breaking the consistency rule fail the account?</summary><div class="a"><p>Rarely. Most firms delay the pass or payout until total profit grows; some remove the profit made against the rule.</p></div></details><script>(function () {
+var usd = function (n) { return (n < 0 ? '\u2212' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); };
+document.querySelectorAll('[data-tool]').forEach(function (box) {
+var kind = box.getAttribute('data-tool'), st = {};
+box.querySelectorAll('.opts').forEach(function (g) {
+var on = g.querySelector('[aria-pressed="true"]'); st[g.getAttribute('data-k')] = on ? parseFloat(on.getAttribute('data-v')) : null;
+g.addEventListener('click', function (e) {
+var b = e.target.closest('.opt'); if (!b) return;
+g.querySelectorAll('.opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+st[g.getAttribute('data-k')] = parseFloat(b.getAttribute('data-v')); render();
+});
+});
+box.querySelectorAll('input[type=range]').forEach(function (r) {
+st[r.getAttribute('data-k')] = parseFloat(r.value);
+r.addEventListener('input', function () { st[r.getAttribute('data-k')] = parseFloat(r.value); render(); });
+});
+function out(k, v, tone) { var el = box.querySelector('[data-o="' + k + '"]'); if (!el) return; el.textContent = v; if (tone !== undefined) el.className = tone; }
+function render() {
+if (kind === 'daily') {
+var limit = st.size * st.daily / 100, today = st.size * st.today / 100;
+var room = limit + today, stop = st.size * st.risk / 100;
+out('today', (st.today > 0 ? '+' : '') + st.today + '% (' + usd(today) + ')');
+out('floor', usd(st.size + today - room));
+out('room', usd(Math.max(0, room)), room <= 0 ? 'neg' : room < limit * 0.3 ? 'warn' : 'pos');
+var n = room > 0 ? Math.floor(room / stop + 1e-9) : 0;
+out('stops', n + (n === 1 ? ' stop' : ' stops'), n <= 1 ? 'neg' : n <= 3 ? 'warn' : 'pos');
+out('note', room <= 0 ? 'The daily limit is reached: the account is breached.' : n === 0 ? 'Not even one full stop fits before the limit. Stop for the day.' : n === 1 ? 'One more full stop uses the rest of the day. Stop after it.' : 'Firms measure from the day\u2019s starting balance or equity, and count open losses. Check which your firm uses.');
+} else if (kind === 'maxdd') {
+var max = st.size * st.max / 100, peak = st.size * (1 + st.peak / 100);
+var trail = Math.min(st.size, peak - max);
+out('peak', '+' + st.peak + '% (' + usd(peak) + ')');
+out('static', usd(st.size - max));
+out('trail', usd(trail), trail > st.size - max ? 'warn' : '');
+out('room', usd(peak - trail), 'pos');
+out('note', trail >= st.size ? 'This trailing floor has locked at your starting balance, as most firms do once you are up by the max loss.' : 'A trailing floor rises with your highest equity; a static one never moves. Some firms trail on closed balance only (end of day).');
+} else {
+if (st.best > st.total) { st.best = st.total; var br = box.querySelector('input[data-k=best]'); br.value = st.best; }
+var share = st.best / st.total * 100, need = st.best / (st.cap / 100);
+out('total', usd(st.total)); out('best', usd(st.best));
+out('share', share.toFixed(0) + '%', share <= st.cap ? 'pos' : 'neg');
+out('verdict', share <= st.cap ? 'Passes' : 'Not yet', share <= st.cap ? 'pos' : 'neg');
+out('need', usd(Math.max(st.total, need)));
+out('note', share <= st.cap ? 'Your best day is within the cap. Keep each new day below ' + st.cap + '% of the running total.' : 'Trade on until total profit reaches ' + usd(need) + ' (' + usd(need - st.total) + ' more) at the same size. At most firms this delays a pass or payout; it is not a breach.');
+}
+}
+render();
+});
+})();</script>
 <h2>Related terms</h2><div class="term-chips"><a class="term-chip" href="/glossary/minimum-trading-days/">Minimum trading days</a><a class="term-chip" href="/glossary/profit-target/">Profit target</a><a class="term-chip" href="/glossary/payout/">Payout</a><a class="term-chip" href="/glossary/prop-firm-challenge/">Prop firm challenge</a><a class="term-chip" href="/glossary/overtrading/">Overtrading</a></div>
 
 <div class="cta-inline">
@@ -229,7 +232,7 @@
   </div>
 </aside></div>
 </div>
-<script src="/assets/halftone.js?v=01996fac" defer></script>
+<script src="/assets/halftone.js?v=387ee0f1" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -333,69 +336,63 @@
   </div>
 </footer>
 
-<script>
+<script>(function () {
+var t = document.querySelector('.nav-toggle');
+var l = document.getElementById('nav-links');
+if (t && l) t.addEventListener('click', function () {
+var open = l.classList.toggle('open');
+t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+var tt = document.querySelector('.theme-toggle');
+if (tt) tt.addEventListener('click', function () {
+var d = document.documentElement;
+var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+d.setAttribute('data-theme', next);
+try { localStorage.setItem('fl-theme', next); } catch (e) {}
+var mc = document.querySelector('meta[name="theme-color"]:not([media])');
+if (!mc) {
+mc = document.createElement('meta'); mc.name = 'theme-color';
+document.head.appendChild(mc);
+}
+mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
+});
 (function () {
-  var t = document.querySelector('.nav-toggle');
-  var l = document.getElementById('nav-links');
-  if (t && l) t.addEventListener('click', function () {
-    var open = l.classList.toggle('open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var tt = document.querySelector('.theme-toggle');
-  if (tt) tt.addEventListener('click', function () {
-    var d = document.documentElement;
-    var next = d.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    d.setAttribute('data-theme', next);
-    try { localStorage.setItem('fl-theme', next); } catch (e) {}
-    var mc = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!mc) {
-      mc = document.createElement('meta'); mc.name = 'theme-color';
-      document.head.appendChild(mc);
-    }
-    mc.content = next === 'light' ? '#F6F1E7' : '#0B090C';
-  });
-
-  /* mono numeral count-up: [data-count] rolls from 0 on first view */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = parseFloat(el.getAttribute('data-count'));
-        if (isNaN(target)) return;
-        var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        var t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 1100);
-          el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-    setTimeout(showAll, 2500); /* failsafe: never leave content hidden */
-  } else {
-    showAll();
-  }
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+if (!els.length || !('IntersectionObserver' in window)) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (!e.isIntersecting) return;
+io.unobserve(e.target);
+var el = e.target, target = parseFloat(el.getAttribute('data-count'));
+if (isNaN(target)) return;
+var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
+var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+var t0 = null;
+function step(ts) {
+if (!t0) t0 = ts;
+var p = Math.min(1, (ts - t0) / 1100);
+el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3)), dec) + suf;
+if (p < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+}, { threshold: .6 });
+els.forEach(function (el) { io.observe(el); });
 })();
-</script>
-<script src="/assets/fl.js?v=a8a00282" defer></script>
+var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+var showAll = function () { els.forEach(function (el) { el.classList.add('in'); }); };
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+var io = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+els.forEach(function (el) { io.observe(el); });
+setTimeout(showAll, 2500);
+} else {
+showAll();
+}
+})();</script>
+<script src="/assets/fl.js?v=178af1eb" defer></script>
 </body>
 </html>
