@@ -291,21 +291,21 @@ session = s;
 try { if (s) localStorage.setItem(STORE_KEY, JSON.stringify(s)); else localStorage.removeItem(STORE_KEY); } catch (e) { }
 emit();
 }
-function idp(method, body) {
+function idp(method, body, msg) {
 return fetch(IDP + method + '?key=' + encodeURIComponent(FKEY), {
 method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 }).then(function (r) {
 return r.json().catch(function () { return {}; }).then(function (j) {
 if (r.ok) return j;
 var code = String((j && j.error && j.error.message) || '').split(' ')[0];
-var e = new Error(MSG[code] || 'Something went wrong. Try again.');
+var e = new Error((msg && msg[code]) || MSG[code] || 'Something went wrong. Try again.');
 e.code = code;
 throw e;
 });
 }, function () { throw new Error('No connection. Check your internet and try again.'); });
 }
 function fromIdp(j) {
-return { uid: j.localId, email: j.email, idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (parseInt(j.expiresIn, 10) || 3600) * 1000 };
+return { uid: j.localId, email: j.email || '', idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (parseInt(j.expiresIn, 10) || 3600) * 1000 };
 }
 FL.auth = {
 user: function () { return session ? { uid: session.uid, email: session.email } : null; },
@@ -335,6 +335,119 @@ return session.idToken;
 onChange: function (fn) { listeners.push(fn); },
 };
 window.addEventListener('storage', function (e) { if (e.key === STORE_KEY) { session = readSession(); emit(); } });
+var GID = meta('fl-gid');
+var AID = meta('fl-apple');
+var IDP_KEY = 'fl-idp-site';
+var IDP_TTL = 600000;
+var IDP_BACK = '/account/';
+var APPLE_JS = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
+function hexOf(a) { var t = ''; for (var i = 0; i < a.length; i++) t += ('0' + a[i].toString(16)).slice(-2); return t; }
+function rnd() { var a = new Uint8Array(16); crypto.getRandomValues(a); return hexOf(a); }
+function sha256(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return hexOf(new Uint8Array(b)); }); }
+function claimsOf(jwt) {
+try {
+var p = String(jwt).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+while (p.length % 4) p += '=';
+var bin = atob(p), bytes = new Uint8Array(bin.length);
+for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+var c = JSON.parse(new TextDecoder().decode(bytes));
+return c && typeof c === 'object' ? c : null;
+} catch (e) { return null; }
+}
+function siteNext(n) {
+return typeof n === 'string' && n.length < 300 && /^\/[A-Za-z0-9._~\-\/]*(\?[A-Za-z0-9._~\-=&%]*)?$/.test(n) && n.indexOf('//') < 0 && n.indexOf('/..') < 0 ? n : null;
+}
+function idpMsg(name) {
+var again = name + ' sign-in did not finish. Try again.';
+return {
+OPERATION_NOT_ALLOWED: name + ' sign-in is switched off right now. Use your email and password.',
+INVALID_IDP_RESPONSE: again, MISSING_OR_INVALID_NONCE: again, INVALID_CREDENTIAL_OR_PROVIDER_ID: again,
+FEDERATED_USER_ID_ALREADY_LINKED: 'That account is already tied to another FundedLot account. Write to support@fundedlot.com.',
+EMAIL_EXISTS: 'An account with this email exists. Sign in with your email and password.',
+};
+}
+function withIdp(providerId, name, idToken, rawNonce) {
+var post = 'id_token=' + encodeURIComponent(idToken) + '&providerId=' + providerId + (rawNonce ? '&nonce=' + encodeURIComponent(rawNonce) : '');
+return idp('signInWithIdp', { postBody: post, requestUri: location.origin, returnSecureToken: true, returnIdpCredential: true }, idpMsg(name)).then(function (j) {
+if (!j.idToken || !j.refreshToken || !j.localId) {
+var e = new Error('An account with this email exists. Sign in the way you first did, with your email and password or the other button.');
+e.code = 'NEED_CONFIRMATION';
+throw e;
+}
+keep(fromIdp(j));
+return FL.auth.user();
+});
+}
+FL.auth.providers = function () { return [GID && 'google', AID && 'apple'].filter(Boolean); };
+FL.auth.google = function (next) {
+var p = { provider: 'google', state: rnd(), nonce: rnd(), next: siteNext(next), at: Date.now() };
+try { sessionStorage.setItem(IDP_KEY, JSON.stringify(p)); } catch (e) {
+return Promise.reject(new Error('This browser is blocking the storage Google sign-in needs. Use your email and password, or allow site data for this page.'));
+}
+var q = [['client_id', GID], ['redirect_uri', location.origin + IDP_BACK], ['response_type', 'id_token'], ['scope', 'openid email profile'],
+['state', p.state], ['nonce', p.nonce], ['prompt', 'select_account']];
+location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q.map(function (kv) { return kv[0] + '=' + encodeURIComponent(kv[1]); }).join('&'));
+return new Promise(function () { });
+};
+function googleReturn() {
+if (location.pathname !== IDP_BACK || !GID) return;
+var q = new URLSearchParams(location.hash.replace(/^#/, ''));
+var tok = q.get('id_token'), err = q.get('error');
+if (!tok && !err) return;
+var p = null;
+try { p = JSON.parse(sessionStorage.getItem(IDP_KEY) || 'null'); sessionStorage.removeItem(IDP_KEY); } catch (e) { p = null; }
+history.replaceState(null, '', location.pathname + location.search);
+var next = p ? siteNext(p.next) : null;
+var fail = function (m) { FL.openSignIn({ next: next, error: m }); };
+var bad = 'That Google sign-in did not finish. Try again.';
+if (!p || p.provider !== 'google' || !p.state || q.get('state') !== p.state || !(Date.now() - p.at < IDP_TTL)) return fail(bad);
+if (err) { if (err !== 'access_denied') fail(bad); return; }
+var c = claimsOf(tok);
+if (!c || c.nonce !== p.nonce || c.aud !== GID) return fail(bad);
+withIdp('google.com', 'Google', tok).then(function () {
+if (next && next !== IDP_BACK) location.replace(next);
+}, function (e) { fail(e.message); });
+}
+var appleP = null, appleN = null;
+function appleNonce(api) { var raw = rnd(); return sha256(raw).then(function (h) { appleN = { api: api, raw: raw, hashed: h }; return appleN; }); }
+function appleLoad() {
+if (!appleP) {
+appleP = new Promise(function (ok, no) {
+if (window.AppleID) return ok(window.AppleID);
+var el = document.createElement('script');
+el.src = APPLE_JS; el.async = true;
+el.onload = function () { if (window.AppleID) ok(window.AppleID); else no(new Error('Apple script did not start')); };
+el.onerror = function () { no(new Error('Apple script did not load')); };
+document.head.appendChild(el);
+}).then(appleNonce);
+appleP.catch(function () { appleP = null; });
+}
+return appleP;
+}
+var APPLE_CANCEL = { popup_closed_by_user: 1, user_cancelled_authorize: 1, user_trigger_new_signin_flow: 1 };
+FL.auth.apple = function () {
+if (!AID) return Promise.reject(new Error('Apple sign-in is not available on the web yet. Use Google or your email and password.'));
+if (!appleN) {
+return appleLoad().then(function () { return FL.auth.apple(); }, function () { throw new Error('Apple sign-in could not load. Check your connection, then try again.'); });
+}
+var n = appleN, state = rnd(), asked;
+try {
+n.api.auth.init({ clientId: AID, scope: 'name email', redirectURI: location.origin + IDP_BACK, state: state, nonce: n.hashed, usePopup: true });
+asked = n.api.auth.signIn();
+} catch (e) { asked = Promise.reject(e); }
+appleNonce(n.api);
+return asked.then(function (r) {
+var a = (r && r.authorization) || {};
+var c = claimsOf(a.id_token);
+if (!a.id_token || a.state !== state || !c || c.nonce !== n.hashed) throw new Error('Apple sign-in did not finish. Try again.');
+return withIdp('apple.com', 'Apple', a.id_token, n.raw);
+}, function (e) {
+var code = String((e && e.error) || '');
+if (APPLE_CANCEL[code]) return null;
+if (code === 'popup_blocked_by_browser') throw new Error('Your browser blocked Apple\u2019s window. Allow pop-ups for this page, then press Continue with Apple again.');
+throw new Error(e && e.message && !e.error ? e.message : 'Apple sign-in did not finish. Try again.');
+});
+};
 FL.api = function (path, opts) {
 opts = opts || {};
 function go(token) {
@@ -381,6 +494,7 @@ if (!dlg) return;
 dlg.querySelector('#auth-title').textContent = m === 'up' ? 'Create your FundedLot account' : m === 'reset' ? 'Reset your password' : 'Sign in to FundedLot';
 dlg.querySelectorAll('.auth-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); b.setAttribute('aria-selected', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
 dlg.querySelector('.auth-tabs').hidden = m === 'reset';
+dlg.querySelectorAll('.auth-idp, .auth-or').forEach(function (el) { el.hidden = m === 'reset'; });
 dlg.querySelector('.pw').hidden = m === 'reset';
 var pw = dlg.querySelector('input[name="password"]');
 pw.required = m !== 'reset';
@@ -396,6 +510,22 @@ p.textContent = text;
 p.hidden = !text;
 p.classList.toggle('is-good', !!good);
 }
+var G_MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+var A_MARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg>';
+function idpButtons() {
+var list = FL.auth.providers();
+if (!list.length) return '';
+return '<div class="auth-idp">' + list.map(function (p) {
+return '<button type="button" class="auth-idp-btn is-' + p + '" data-idp="' + p + '">' + (p === 'google' ? G_MARK : A_MARK) +
+'<span>Continue with ' + (p === 'google' ? 'Google' : 'Apple') + '</span></button>';
+}).join('') + '</div><div class="auth-or" role="separator">or</div>';
+}
+function signedIn() {
+var next = dlg._next;
+dlg.close();
+if (next) location.href = next;
+else if (!/^\/account\/?$/.test(location.pathname)) location.href = '/account/';
+}
 function buildDialog() {
 dlg = document.createElement('dialog');
 dlg.className = 'auth-dialog';
@@ -405,6 +535,7 @@ dlg.innerHTML =
 '<div class="auth-mark">' + LOGO + '</div>' +
 '<h2 id="auth-title">Sign in to FundedLot</h2>' +
 '<p class="auth-sub">One account for the website and the app. Your plan, your signals and your membership follow you.</p>' +
+idpButtons() +
 '<div class="auth-tabs" role="tablist"><button type="button" role="tab" data-mode="in" class="on">Sign in</button><button type="button" role="tab" data-mode="up">Create account</button></div>' +
 '<form class="auth-form" novalidate>' +
 '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>' +
@@ -422,6 +553,19 @@ dlg.querySelectorAll('.auth-tabs button').forEach(function (b) {
 b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
 });
 dlg.querySelector('.auth-forgot').addEventListener('click', function () { setMode(mode === 'reset' ? 'in' : 'reset'); });
+dlg.querySelectorAll('[data-idp]').forEach(function (b) {
+b.addEventListener('click', function () {
+var which = b.getAttribute('data-idp');
+var all = dlg.querySelectorAll('[data-idp], .auth-go');
+var label = b.querySelector('span'), was = label.textContent;
+var done = function () { all.forEach(function (x) { x.disabled = false; }); label.textContent = was; };
+all.forEach(function (x) { x.disabled = true; });
+label.textContent = 'One moment\u2026';
+say('', false);
+var job = which === 'google' ? FL.auth.google(dlg._next || (/^\/account\/?$/.test(location.pathname) ? null : location.pathname + location.search)) : FL.auth.apple();
+job.then(function (u) { done(); if (u) signedIn(); }, function (err) { done(); say(err.message); });
+});
+});
 var form = dlg.querySelector('form');
 form.addEventListener('submit', function (e) {
 e.preventDefault();
@@ -438,10 +582,7 @@ if (mode === 'reset') {
 say('Check ' + email + ' for a link to set a new password.', true);
 return;
 }
-var next = dlg._next;
-dlg.close();
-if (next) location.href = next;
-else if (!/^\/account\/?$/.test(location.pathname)) location.href = '/account/';
+signedIn();
 }, function (err) {
 go.disabled = false;
 say(err.message);
@@ -455,6 +596,8 @@ if (typeof probe.showModal !== 'function') { location.href = '/account/'; return
 if (!dlg) buildDialog();
 dlg._next = opts.next || null;
 setMode(opts.mode || 'in');
+if (opts.error) say(opts.error);
+if (AID) appleLoad();
 dlg.showModal();
 var input = dlg.querySelector('input[name="email"]');
 setTimeout(function () { input.focus(); }, 30);
@@ -818,6 +961,7 @@ if (b && !b.hidden) whopStart(buy, b);
 }, function () { whopShow(false, []); });
 }
 function start() {
+googleReturn();
 routeStores();
 getBar();
 accountButtons(FL.auth.user());

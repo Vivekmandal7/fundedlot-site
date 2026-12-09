@@ -68,7 +68,7 @@ Cancel any time: an app membership in your App Store or Google Play subscription
 A demo teaches you a platform. It cannot teach you rules it doesn't have: no demo breaches you for a 5% down day or tracks a trailing drawdown. The thing that fails ~90% of paid attempts is exactly the thing demos never simulate — that's the gap FundedLot exists for. More in this comparison.
 
 **Which devices are supported?**
-iPhone and Android phones (Android tablets work too), and any current browser at fundedlot.com/app, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play — both are linked from the download page.
+iPhone and Android phones (Android tablets work too), and any current browser at fundedlot.com/app, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play, and the download page has both.
 
 **Do I need an account?**
 In the app you can practice as a guest. The web terminal needs a free account, and signing in keeps the same practice balance, plan and membership on every device. Deleting it is self-serve — see account deletion.
@@ -117,7 +117,7 @@ Prices are live market quotes across forex, metals, indices and crypto. When a f
 No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns.
 
 **Where does it run?**
-On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app from the download page.
+On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app on the App Store or Google Play.
 
 **Is this financial advice?**
 No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure.
