@@ -492,7 +492,7 @@ function setMode(m) {
 mode = m;
 if (!dlg) return;
 dlg.querySelector('#auth-title').textContent = m === 'up' ? 'Create your FundedLot account' : m === 'reset' ? 'Reset your password' : 'Sign in to FundedLot';
-dlg.querySelectorAll('.auth-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); b.setAttribute('aria-selected', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+dlg.querySelectorAll('.auth-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
 dlg.querySelector('.auth-tabs').hidden = m === 'reset';
 dlg.querySelectorAll('.auth-idp, .auth-or').forEach(function (el) { el.hidden = m === 'reset'; });
 dlg.querySelector('.pw').hidden = m === 'reset';
@@ -509,6 +509,7 @@ var p = dlg.querySelector('.auth-err');
 p.textContent = text;
 p.hidden = !text;
 p.classList.toggle('is-good', !!good);
+if (text && dlg.open && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' });
 }
 var G_MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 var A_MARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg>';
@@ -526,17 +527,44 @@ dlg.close();
 if (next) location.href = next;
 else if (!/^\/account\/?$/.test(location.pathname)) location.href = '/account/';
 }
+var SHOT = '/assets/desk/terminal-';
+function shotSet(ext) { return [768, 1280, 1920].map(function (w) { return SHOT + w + '.' + ext + ' ' + w + 'w'; }).join(', '); }
+function stageHtml() {
+var sizes = '(min-width: 900px) 620px, 92vw';
+return '<div class="auth-stage" aria-hidden="true">' +
+'<p class="auth-head"><span class="auth-l1">Trade the challenge</span> <span class="auth-hl"><span class="nx-ink"><canvas data-ht="press" data-ht-cell="0.06em" data-ht-zoom=".3" data-ht-ink=".25,.78"></canvas><span class="nx-ink-t">before you pay for it.</span></span></span></p>' +
+'<p class="auth-lead">Real firm rules, live market prices and virtual funds, on the same account in your browser and the app.</p>' +
+'<p class="auth-cap">Pictured: the web terminal on a test account, with example prices.</p>' +
+'<div class="auth-scene"><canvas class="auth-plate" data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom=".8" data-ht-ink=".2,.8" data-ht-fade="0,1.5"></canvas>' +
+'<div class="auth-shot"><div class="auth-chrome"><i></i><i></i><i></i><span>fundedlot.com/app/trade</span></div>' +
+'<picture><source type="image/avif" srcset="' + shotSet('avif') + '" sizes="' + sizes + '"><source type="image/webp" srcset="' + shotSet('webp') + '" sizes="' + sizes + '">' +
+'<img src="' + SHOT + '1280.webp" width="3840" height="2400" alt="" decoding="async"></picture></div></div>' +
+'</div>';
+}
+var htAsked = false;
+function plates(on) {
+var cs = dlg.querySelectorAll('canvas[data-ht]');
+if (window.FLHalftone) { [].forEach.call(cs, function (c) { if (on) window.FLHalftone.add(c); else window.FLHalftone.drop(c); }); return; }
+var src = meta('fl-ht');
+if (!on || htAsked || !src) return;
+htAsked = true;
+var s = document.createElement('script');
+s.src = src;
+s.async = true;
+document.head.appendChild(s);
+}
 function buildDialog() {
 dlg = document.createElement('dialog');
 dlg.className = 'auth-dialog';
 dlg.setAttribute('aria-labelledby', 'auth-title');
 dlg.innerHTML =
 '<button class="auth-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+'<div class="auth-pane">' +
 '<div class="auth-mark">' + LOGO + '</div>' +
 '<h2 id="auth-title">Sign in to FundedLot</h2>' +
 '<p class="auth-sub">One account for the website and the app. Your plan, your signals and your membership follow you.</p>' +
 idpButtons() +
-'<div class="auth-tabs" role="tablist"><button type="button" role="tab" data-mode="in" class="on">Sign in</button><button type="button" role="tab" data-mode="up">Create account</button></div>' +
+'<div class="auth-tabs" role="group" aria-label="Sign in or create an account"><button type="button" data-mode="in" class="on" aria-pressed="true">Sign in</button><button type="button" data-mode="up" aria-pressed="false">Create account</button></div>' +
 '<form class="auth-form" novalidate>' +
 '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>' +
 '<label class="pw">Password<input type="password" name="password" autocomplete="current-password" minlength="6" required></label>' +
@@ -545,10 +573,17 @@ idpButtons() +
 '<button class="btn btn-volt auth-go" type="submit">Sign in</button>' +
 '<button class="auth-forgot" type="button">Forgot password?</button>' +
 '</form>' +
-'<p class="auth-fine">By continuing you agree to the <a href="/terms/">terms</a> and the <a href="/privacy/">privacy policy</a>.</p>';
+'<p class="auth-fine">By continuing you agree to the <a href="/terms/">terms</a> and the <a href="/privacy/">privacy policy</a>.</p>' +
+'</div>' +
+stageHtml();
 document.body.appendChild(dlg);
 dlg.querySelector('.auth-x').addEventListener('click', function () { dlg.close(); });
-dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', function () { plates(false); });
+dlg.addEventListener('click', function (e) {
+if (e.target !== dlg) return;
+var r = dlg.getBoundingClientRect();
+if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+});
 dlg.querySelectorAll('.auth-tabs button').forEach(function (b) {
 b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
 });
@@ -596,11 +631,16 @@ if (typeof probe.showModal !== 'function') { location.href = '/account/'; return
 if (!dlg) buildDialog();
 dlg._next = opts.next || null;
 setMode(opts.mode || 'in');
-if (opts.error) say(opts.error);
 if (AID) appleLoad();
+dlg.scrollTop = 0;
 dlg.showModal();
+plates(true);
 var input = dlg.querySelector('input[name="email"]');
-setTimeout(function () { input.focus(); }, 30);
+var side = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
+setTimeout(function () {
+if (side) input.focus();
+if (opts.error) say(opts.error);
+}, 30);
 };
 function accountButtons(u) {
 document.querySelectorAll('[data-signin] .lbl').forEach(function (label) {

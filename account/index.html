@@ -12,6 +12,7 @@
 <meta name="fl-apple" content="com.myindianow.fundedlot.signin">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
+<meta name="fl-ht" content="/assets/halftone.js?v=387ee0f1">
 <meta name="theme-color" content="#F6F1E7">
 <script>(function () {
 var d = document.documentElement;
@@ -61,7 +62,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=49d341b7">
+<link rel="stylesheet" href="/assets/styles.css?v=bab88845">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"My plan","item":"https://www.fundedlot.com/account/"}]}</script>
 </head>
 <body>
@@ -107,21 +108,40 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <section class="acct"><div class="container">
   <div class="whop-paid" data-whop-paid hidden role="status"><b>Payment received.</b> Your membership opens on the account you paid with within a minute. Open the app and sign in with the same email to get your signals sized for you.</div>
 
-  <div class="acct-gate" id="acct-out">
-    <div class="auth-mark" style="display:flex;justify-content:center"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <div class="acct-gate acct-door" id="acct-out">
+    <div class="acct-door-copy">
+      <div class="auth-mark"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
 <rect class="mark-bg" width="32" height="32" rx="9.6"/>
 <path class="mark-fg" d="M9.55 14.6v11.4M16 10.4v14.9M22.45 6.2v18.1" stroke-width="1.5" stroke-linecap="round"/>
 <rect class="mark-fg" x="7.6" y="17.3" width="3.9" height="7.6" rx="1.95"/>
 <rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
 <rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg></div>
-    <span class="eyebrow volt">My plan</span>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.04em;line-height:1.05;margin:0 0 14px">Sign in to build your plan</h1>
-    <p style="color:var(--body-c);font-size:18px;margin:0 auto 26px;max-width:32em">One account for the website and the app. Save your firm, account size, rules, platform and markets here, and every signal in the app arrives sized to them.</p>
-    <button class="btn btn-volt btn-lg" type="button" data-open="in">Sign in</button>
-    <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create account</button>
-    <ul class="sg-trust" style="justify-content:center"><li>Free</li><li>Same account as the app</li><li data-whop-off hidden>No card on this site</li><li data-whop>Pay on the web or in the app</li></ul>
+      <span class="eyebrow volt">My plan</span>
+      <h1>Sign in to build your plan</h1>
+      <p class="acct-door-lead">One account for the website and the app. Save your firm, account size, rules, platform and markets here, and every signal in the app arrives sized to them.</p>
+      <div class="acct-door-go">
+        <button class="btn btn-volt btn-lg" type="button" data-open="in">Sign in</button>
+        <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create account</button>
+      </div>
+      <ul class="sg-trust"><li>Free</li><li>Same account as the app</li><li data-whop-off hidden>No card on this site</li><li data-whop>Pay on the web or in the app</li></ul>
+    </div>
+    <figure class="acct-door-stage">
+      <div class="auth-scene">
+        <canvas class="auth-plate" data-ht="dusk" data-ht-paper="none" data-ht-cell="7" data-ht-zoom=".8" data-ht-ink=".2,.8" data-ht-fade="0,1.5" aria-hidden="true"></canvas>
+        <div class="auth-shot">
+          <div class="auth-chrome" aria-hidden="true"><i></i><i></i><i></i><span>fundedlot.com/app/trade</span></div>
+          <picture>
+            <source type="image/avif" srcset="/assets/desk/terminal-768.avif 768w, /assets/desk/terminal-1280.avif 1280w, /assets/desk/terminal-1920.avif 1920w" sizes="(min-width: 960px) 560px, 92vw">
+            <source type="image/webp" srcset="/assets/desk/terminal-768.webp 768w, /assets/desk/terminal-1280.webp 1280w, /assets/desk/terminal-1920.webp 1920w" sizes="(min-width: 960px) 560px, 92vw">
+            <img src="/assets/desk/terminal-1280.webp" width="3840" height="2400" decoding="async" alt="The FundedLot web terminal on a test account: the market list on the left, a EUR/USD chart with a practice position, its stop loss and a pending buy limit drawn on it, the order ticket on the right and six open positions below.">
+          </picture>
+        </div>
+      </div>
+      <figcaption class="auth-cap">Pictured: the web terminal on a test account, with example prices.</figcaption>
+    </figure>
   </div>
+  <script src="/assets/halftone.js?v=387ee0f1" defer></script>
 
   <div class="acct-grid" id="acct-in" hidden>
     <div class="acct-card">
@@ -811,6 +831,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=efc51cd9" defer></script>
+<script src="/assets/fl.js?v=a2e60a13" defer></script>
 </body>
 </html>
