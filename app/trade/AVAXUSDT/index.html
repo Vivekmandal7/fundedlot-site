@@ -12,6 +12,23 @@
     <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <script>
+      // Never inside another site's frame (test/frameGuard.test.ts). The site's own pages may frame it.
+      (function () {
+        if (window.top === window.self) return;
+        var own = false;
+        try {
+          own = window.top.location.host === window.location.host;
+        } catch (e) {}
+        if (own) return;
+        var d = document.documentElement;
+        d.setAttribute('data-framed', '');
+        d.style.display = 'none';
+        try {
+          window.top.location = window.location.href;
+        } catch (e) {}
+      })();
+    </script>
+    <script>
       // Theme before first paint (the same preference the workspace saves; device-only, not account data).
       try {
         var p = JSON.parse(localStorage.getItem('fl-workspace-prefs') || '{}');
@@ -19,8 +36,8 @@
         document.documentElement.dataset.theme = d ? 'dark' : 'light';
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/app/assets/index-DwE0hgki.js"></script>
-    <link rel="stylesheet" crossorigin href="/app/assets/index-DXe-2HS-.css">
+    <script type="module" crossorigin src="/app/assets/index-DdFvbKuL.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-ClvI-2rf.css">
   </head>
   <body>
     <div id="root"></div>
