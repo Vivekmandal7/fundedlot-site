@@ -208,7 +208,7 @@ On the web, the pricing page shows the monthly and yearly price and takes the pa
 Follow the plan for the guarantee period: take the signals at the size the app gives you, stay inside your firm's rules on the account you told us about, and do your monthly review with your mentor. If you have not passed by then, ask for your money back in the app. We check the conditions and answer within 7 days.
 
 **Do I need Telegram?**
-No. Every signal and update reaches the app with a notification. The Telegram room adds the signals as they post and the members' group; the app gives members a one-time invite.
+No. Every signal and update reaches the app with a notification, and your browser too once you turn on alerts in the web workspace. The Telegram room adds the signals as they post and the members' group; the app gives members a one-time invite.
 
 **Can I fill my plan on the website?**
 Yes. Sign in on fundedlot.com with the email you use in the app, fill your plan, and the app reads it. You can change it any time, here or in the app.

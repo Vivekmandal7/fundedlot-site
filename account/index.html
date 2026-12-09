@@ -61,7 +61,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=f85c4494">
+<link rel="stylesheet" href="/assets/styles.css?v=49d341b7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"My plan","item":"https://www.fundedlot.com/account/"}]}</script>
 </head>
 <body>
@@ -289,7 +289,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       </div>
       <div class="acct-card" style="padding:24px">
         <h3 style="font-size:18px;margin:0 0 8px">Get the app</h3>
-        <p style="font-size:14.5px;color:var(--body-c);margin:0 0 14px">The subscription and the live signals live in the app. On a phone this opens your store.</p>
+        <p style="font-size:14.5px;color:var(--body-c);margin:0 0 14px">The same account, membership and signals, with notifications on your phone. On a phone this opens your store.</p>
         <div class="store-badges">
 <a class="badge-store" href="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg><span class="txt"><small>Download on the</small><span>App Store</span></span></a>
 <a class="badge-store" href="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.02c-.34.18-.56.54-.56.98v18c0 .44.22.8.56.98l9.9-9.98-9.9-9.98zM15.3 10.7 6.06 1.4l11.6 6.66-2.36 2.64zm0 2.6 2.36 2.64L6.06 22.6l9.24-9.3zm4.9-2.02-2.77-1.59-2.6 2.31 2.6 2.31 2.77-1.59c.83-.48.83-1.96 0-2.44z" transform="translate(1.5 0)"/></svg><span class="txt"><small>Get it on</small><span>Google Play</span></span></a>
@@ -299,7 +299,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
   </div>
 
   <div id="live-wrap" hidden style="margin-top:40px">
-    <div class="section-head"><span class="eyebrow">Members</span><h2>Live signals now</h2><p>From the FundedLot desk, sized for your account in the app. Here with their levels, as they stand.</p></div>
+    <div class="section-head"><span class="eyebrow">Members</span><h2>Live signals now</h2><p>From the FundedLot desk, here with their levels as they stand. The app and the <a href="/app/signals/">web workspace</a> size each one for your account.</p></div>
     <div class="sig-grid" id="live-cards"></div>
   </div>
 
@@ -375,8 +375,8 @@ paint();
 var active = me.member && me.member.status === 'active';
 if (active) {
 t.textContent = 'You are a member';
-p.textContent = 'FundedLot Mentorship is active. Signals arrive in the app sized to this plan.';
-act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Open the app</a>';
+p.textContent = 'FundedLot Mentorship is active. Signals arrive in the app and in the web workspace, sized to this plan.';
+act.innerHTML = '<a class="btn btn-volt" href="/app/signals/">Open the signals</a> <a class="btn btn-ghost" href="/download/" data-get-app>Get the app</a>';
 telegram(me);
 liveSignals();
 } else {
@@ -400,7 +400,7 @@ function telegram(me) {
 var box = $('tg-box'), txt = $('tg-text'), go = $('tg-go');
 box.hidden = false;
 if (!me.telegramAvailable) {
-txt.textContent = 'The Telegram room is not open yet. Every signal reaches you in the app meanwhile.';
+txt.textContent = 'The Telegram room is not open yet. Every signal reaches you in the app and in the web workspace meanwhile.';
 go.hidden = true;
 return;
 }
