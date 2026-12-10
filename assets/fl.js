@@ -1008,7 +1008,7 @@ function partnersInit() {
 var box = document.querySelector('[data-partners]');
 var list = box && box.querySelector('[data-partner-list]');
 if (!list) return;
-FL.api('/api/partners').then(function (p) {
+FL.api('/api/web/partners').then(function (p) {
 var firms = (p && p.enabled && p.firms || []).filter(function (f) { return f && f.name && /^https:\/\//.test(f.url || ''); });
 if (!firms.length) return;
 list.innerHTML = firms.map(function (f) {
