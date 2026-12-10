@@ -6,8 +6,11 @@
 > prices, under the rules prop firms publish (profit target, daily loss limit, trailing drawdown),
 > before they pay a firm for a real attempt. Practice is free. One paid membership, FundedLot
 > Mentorship, adds trading signals sized to the member's own prop firm rules, a 1:1 human mentor
-> and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
-> funded accounts or payouts. Signals are educational analysis, not financial advice.
+> and an AI coach. Separately, the website sells the FundedLot Challenge: a paid Two-Step or
+> One-Step evaluation with every rule published before purchase. A trader who passes it and the
+> identity check gets a funded MetaTrader 5 or 4 account and keeps 90% of the profit. Practice
+> never leads to a funded account. FundedLot is not a broker and holds no client money. Signals
+> are educational analysis, not financial advice.
 
 Key facts (checked 2026-12-10):
 
@@ -18,8 +21,9 @@ Key facts (checked 2026-12-10):
 - Free: the practice account on virtual funds, live prices and charts in the app and the web terminal, lessons, the public signal record, and the first full evaluation in the app. No card and no trial that expires.
 - Membership (FundedLot Mentorship): live signals with an entry, a stop loss and three targets; the lot size worked out for the member's account and rules; 1:1 mentor chat and a monthly review; the AI coach and the full Mistake Lab; no ads.
 - Price: $8.99 a month or $49.99 a year on the website (card, Apple Pay or Google Pay through Whop); in the app the App Store or Google Play sets the price in the buyer's currency. Monthly or yearly, cancel any time.
+- FundedLot Challenge: a paid evaluation sold on the website only (never in the app), Two-Step or One-Step, from $35; Sales open soon. The 14-day free trial is open now. Prices, rules and payouts are below and at https://www.fundedlot.com/challenge/.
 - Signals: the FundedLot desk posts each one by hand at the live price, live prices decide the result, and every closed signal stays on a public record, losses included.
-- What it is not: not a broker, not a prop firm, no deposits, no real-money trading, no funded accounts, no payouts, no investment advice. Not affiliated with any prop firm.
+- What it is not: not a broker, no deposits, no investment advice. Practice in the app and the web terminal is on virtual funds and never leads to a funded account or a payout; only a passed FundedLot Challenge does. Not affiliated with any other prop firm.
 - Languages: the app is available in 16 languages, including Arabic, Hindi, Spanish, Portuguese, Indonesian, Japanese and Chinese.
 - Apps: [App Store](https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387), [Google Play](https://play.google.com/store/apps/details?id=com.myindianow.fundedlot). Contact: support@fundedlot.com
 
@@ -30,8 +34,9 @@ Key facts (checked 2026-12-10):
 - Finding out which trading habit keeps failing an evaluation: every mistake is detected and priced.
 
 ## When it does not
-- Someone wants a funded account, trading capital or payouts: FundedLot sells none of these.
-- Someone wants a broker, real-money trading, copy trading or automated execution.
+- Someone wants trading capital without passing an evaluation: the only route to a funded account here is the FundedLot Challenge.
+- Someone in a country where the challenge is not sold (India among them) wants to buy one.
+- Someone wants a broker, copy trading or automated execution.
 
 ## Start here
 - [Home](https://www.fundedlot.com/): what FundedLot is, the web terminal, the practice rules and the membership
@@ -44,6 +49,29 @@ Key facts (checked 2026-12-10):
 - [FundedLot on the App Store](https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387): the iPhone app
 - [FundedLot on Google Play](https://play.google.com/store/apps/details?id=com.myindianow.fundedlot): the Android app
 - [Everything in one file](https://www.fundedlot.com/llms-full.txt): these facts with the site's questions and answers, glossary and guides
+
+## FundedLot Challenge (a paid evaluation, sold on the website only)
+- [FundedLot Challenge](https://www.fundedlot.com/challenge/): Two-Step or One-Step, $5,000 to $100,000, one fee from $35. Sales are not open yet; a free 14-day trial ($10,000, Two-Step Phase 1 rules, no funded account at the end) and a waitlist are open.
+- [Two-Step](https://www.fundedlot.com/challenge/two-step/): 8% then 5% targets, 5% daily loss limit, 10% maximum loss (static)
+- [One-Step](https://www.fundedlot.com/challenge/one-step/): 10% target, 3% daily loss limit, 6% maximum loss, best day at most 40% of the profit
+- [$5K challenge](https://www.fundedlot.com/challenge/5k/): Two-Step $35, One-Step $45
+- [$10K challenge](https://www.fundedlot.com/challenge/10k/): Two-Step $59, One-Step $75
+- [$20K challenge](https://www.fundedlot.com/challenge/20k/): Two-Step $109, One-Step $139
+- [$50K challenge](https://www.fundedlot.com/challenge/50k/): Two-Step $229, One-Step $289
+- [$100K challenge](https://www.fundedlot.com/challenge/100k/): Two-Step $449, One-Step $529
+- [Rules, word for word](https://www.fundedlot.com/challenge/rules/): all 18 published rules
+- [Payouts](https://www.fundedlot.com/challenge/payouts/): 90% of the profit, first 14 days after the funded account is sent, then every 14 days, minimum $50; bank transfer, crypto or PayPal
+- [Terms](https://www.fundedlot.com/challenge/terms/): refund in full before the first trade, none after; 18+; identity check; not sold in India, Cuba, Iran, North Korea and Syria
+
+Prices in USD, one fee per challenge:
+
+| Account | Two-Step | One-Step |
+|---|---|---|
+| $5,000 | $35 | $45 |
+| $10,000 | $59 | $75 |
+| $20,000 | $109 | $139 |
+| $50,000 | $229 | $289 |
+| $100,000 | $449 | $529 |
 
 ## Practice
 - [Prop firm challenge simulator](https://www.fundedlot.com/prop-firm-challenge-simulator/)
@@ -77,7 +105,7 @@ Key facts (checked 2026-12-10):
 
 ## Learn
 - [Blog](https://www.fundedlot.com/blog/): guides to prop-firm challenges, rules, risk and psychology
-- [Glossary](https://www.fundedlot.com/glossary/): 61 plain-English trading definitions
+- [Glossary](https://www.fundedlot.com/glossary/): 66 plain-English trading definitions
 - [What is a prop firm challenge?](https://www.fundedlot.com/blog/what-is-a-prop-firm-challenge/)
 - [Why traders fail prop firm challenges](https://www.fundedlot.com/blog/why-traders-fail-prop-firm-challenges/)
 - [How to pass a prop firm evaluation](https://www.fundedlot.com/blog/how-to-pass-a-prop-firm-evaluation/)

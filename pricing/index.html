@@ -12,7 +12,7 @@
 <meta name="fl-apple" content="com.myindianow.fundedlot.signin">
 <meta name="fl-ios" content="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387">
 <meta name="fl-android" content="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot">
-<meta name="fl-ht" content="/assets/halftone.js?v=387ee0f1">
+<meta name="fl-ht" content="/assets/halftone.js?v=55d14d6b">
 <meta name="theme-color" content="#F6F1E7">
 <script>(function () {
 var d = document.documentElement;
@@ -62,8 +62,8 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=6d9c7a20">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Who is Whop?","acceptedAnswer":{"@type":"Answer","text":"Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account."}},{"@type":"Question","name":"How do I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership."}},{"@type":"Question","name":"Am I buying a funded account?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.fundedlot.com/pricing/"}]}]</script>
+<link rel="stylesheet" href="/assets/styles.css?v=8668fab7">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in, choose monthly or yearly and pay through Whop with a card, Apple Pay or Google Pay. The membership lands on the account you signed in with, so open the app with the same email and everything is there. You can also join in the app through the App Store or Google Play."}},{"@type":"Question","name":"Who is Whop?","acceptedAnswer":{"@type":"Answer","text":"Whop is the checkout we use on the web. It takes the payment and keeps your receipt; FundedLot never sees your card. Your membership, cancellation and receipts live in your Whop account."}},{"@type":"Question","name":"How do I cancel or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Cancel any time: an app membership in your App Store or Google Play subscriptions, a web membership in your Whop account. Access runs to the end of the paid period. Store refunds follow the store's policy, and the money-back guarantee has its own published conditions, asked for in the app. See our terms of service."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership."}},{"@type":"Question","name":"Am I buying a funded account?","acceptedAnswer":{"@type":"Answer","text":"Not with the membership. FundedLot Mentorship sells educational signals, mentorship and tools: it is never a deposit or trading capital, and practice challenges use virtual funds. A funded account comes only from passing the FundedLot Challenge, a separate evaluation sold on this website with its own price, rules and terms. FundedLot is not a broker and holds no money for you."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.fundedlot.com/pricing/"}]}]</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -82,6 +82,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="/signals/">Signals</a></li>
+        <li><a href="/challenge/">Challenge</a></li>
         <li><a href="/prop-firm-signals/">Prop firms</a></li>
         <li><a href="/mentor/">Mentorship</a></li>
         <li><a href="/pricing/" aria-current="page">Pricing</a></li>
@@ -131,7 +132,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         </ul>
         <a class="btn btn-ghost" href="/download/" data-get-app>Start free</a>
       </div>
-      <div class="price-card featured reveal">
+      <div class="price-card featured reveal" id="join">
         <span class="flag">Money-back guarantee</span>
         <h3>FundedLot Mentorship</h3>
         <div class="amount" style="font-size:clamp(28px,2.6vw,36px)">Monthly or yearly</div>
@@ -147,7 +148,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited practice evaluations, every size</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No ads</li>
         </ul>
-        <div class="whop-buy" data-whop id="join">
+        <div class="whop-buy" data-whop>
           <button class="btn btn-volt" type="button" data-whop-plan="monthly">Pay monthly on the web</button>
           <button class="btn btn-ghost" type="button" data-whop-plan="annual">Pay yearly on the web</button>
           <p class="whop-err" role="alert" hidden></p>
@@ -215,6 +216,23 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 
 <section class="section">
   <div class="container">
+    <div class="ch-home">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">FundedLot Challenge</span>
+        <h2>Want a funded account? That is a separate evaluation.</h2>
+        <p>The membership never becomes trading capital. A funded MetaTrader 5 or 4 account comes only from passing the FundedLot Challenge: a Two-Step or One-Step evaluation from $35, paid once, with every rule published before you pay. You keep 90% of the profit, with payouts every 14 days.</p>
+        <p><a class="link-arrow" href="/challenge/">Prices and rules</a></p>
+      </div>
+      <div>
+        <ul class="ch-home-sizes"><li><a href="/challenge/5k/"><b>$5K</b><span>from $35</span></a></li><li><a href="/challenge/10k/"><b>$10K</b><span>from $59</span></a></li><li><a href="/challenge/20k/"><b>$20K</b><span>from $109</span></a></li><li><a href="/challenge/50k/"><b>$50K</b><span>from $229</span></a></li><li><a href="/challenge/100k/"><b>$100K</b><span>from $449</span></a></li></ul>
+        <p class="fine">Sales open soon. The 14-day free trial is open now. Members may trade the desk's signals in a challenge; the rules are the same for everyone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
     <div class="section-head center">
       <span class="eyebrow">Fine print, in plain English</span>
       <h2>Pricing questions</h2>
@@ -246,7 +264,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       </details>
       <details class="faq">
         <summary>Am I buying a funded account?</summary>
-        <div class="a"><p>No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds.</p></div>
+        <div class="a"><p>Not with the membership. FundedLot Mentorship sells educational signals, mentorship and tools: it is never a deposit or trading capital, and practice challenges use virtual funds. A funded account comes only from passing the <a href="/challenge/">FundedLot Challenge</a>, a separate evaluation sold on this website with its own price, rules and terms. FundedLot is not a broker and holds no money for you.</p></div>
       </details>
     </div>
   </div>
@@ -265,7 +283,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
     </div>
   </div>
 </section>
-<script src="/assets/halftone.js?v=387ee0f1" defer></script>
+<script src="/assets/halftone.js?v=55d14d6b" defer></script>
 </main>
 
 <footer class="site-footer">
@@ -298,6 +316,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
+          <li><a href="/challenge/">FundedLot Challenge</a></li>
           <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
@@ -354,6 +373,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <ul>
           <li><a href="/privacy/">Privacy policy</a></li>
           <li><a href="/terms/">Terms of service</a></li>
+          <li><a href="/challenge/terms/">Challenge terms</a></li>
           <li><a href="/risk-disclosure/">Risk disclosure</a></li>
           <li><a href="/account-deletion/">Account deletion</a></li>
         </ul>
@@ -364,7 +384,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       <a href="/signals/india/">India</a><a href="/signals/pakistan/">Pakistan</a><a href="/signals/nigeria/">Nigeria</a><a href="/signals/south-africa/">South Africa</a><a href="/signals/uae/">UAE</a><a href="/signals/uk/">UK</a><a href="/signals/usa/">US</a>
     </nav>
     <div class="footer-legal">
-      <p>FundedLot signals are educational market analysis, not investment advice: you decide whether to trade, on your own account. Past results, including the public signal record, do not predict future results. Practice inside the app uses virtual funds only. FundedLot is not a broker, does not execute trades, holds no client money, and does not offer funded accounts or payouts. Trading involves substantial risk of loss. FundedLot is not affiliated with, endorsed by, or connected to any proprietary trading firm, broker or trading platform; their names identify what our members trade on.</p>
+      <p>FundedLot signals are educational market analysis, not investment advice: you decide whether to trade, on your own account. Past results, including the public signal record, do not predict future results. Practice in the app and the web terminal uses virtual funds only and never leads to a funded account. The FundedLot Challenge is a paid evaluation sold on this website under its own published rules and terms: a funded account and payouts come only from passing it, and its fee is not a deposit or an investment. FundedLot is not a broker and holds no client money. Trading involves substantial risk of loss. FundedLot is not affiliated with, endorsed by, or connected to any other proprietary trading firm, broker or trading platform; their names identify what our members trade on.</p>
       <div class="footer-meta">
         <span>© 2026 FundedLot. All rights reserved.</span>
         <a href="mailto:support@fundedlot.com">support@fundedlot.com</a>

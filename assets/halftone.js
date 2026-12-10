@@ -13,7 +13,8 @@ sage: ['#EEF0E6', '#E3E7D6', '#A8C78A', '#5C8A68', '#2F4A3A'],
 forest: ['#EEF3E4', '#DFE9D0', '#B8E04B', '#2F7A44', '#16341F'],
 dusk: ['#0B090C', '#1F3FFF', '#FF4F7B', '#FFB800', '#FFE9C4'],
 dawn: ['#0B090C', '#1F3FFF', '#FF4F7B', '#FFB800', '#F6F1E7'],
-press: ['#FFD23F', '#FFB80C', '#FF7A1F', '#FF4F7B', '#FF4F7B']
+press: ['#FFD23F', '#FFB80C', '#FF7A1F', '#FF4F7B', '#FF4F7B'],
+gold: ['#0B090C', '#3A2408', '#FFB800', '#EF6F26', '#FFE9C4']
 };
 var rgb = function (h) { var n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
 var nums = function (s, def) { if (!s) return def; var a = s.split(',').map(Number); return a.some(isNaN) || a.length !== def.length ? def : a; };

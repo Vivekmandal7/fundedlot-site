@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="FundedLot workspace: practise with virtual funds at live prices, on the same account as the app." />
+    <title>FundedLot workspace</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Never inside another site's frame (test/frameGuard.test.ts). The site's own pages may frame it.
+      (function () {
+        if (window.top === window.self) return;
+        var own = false;
+        try {
+          own = window.top.location.host === window.location.host;
+        } catch (e) {}
+        if (own) return;
+        var d = document.documentElement;
+        d.setAttribute('data-framed', '');
+        d.style.display = 'none';
+        try {
+          window.top.location = window.location.href;
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      // Theme before first paint (the same preference the workspace saves; device-only, not account data).
+      try {
+        var p = JSON.parse(localStorage.getItem('fl-workspace-prefs') || '{}');
+        var d = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/app/assets/index-wRs4keUh.js"></script>
+    <link rel="stylesheet" crossorigin href="/app/assets/index-Dn4Q9owg.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>The FundedLot workspace needs JavaScript. The app works without it: fundedlot.com/download/</noscript>
+  </body>
+</html>
