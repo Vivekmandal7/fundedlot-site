@@ -1004,6 +1004,27 @@ if (b && !b.hidden) whopStart(buy, b);
 }
 }, function () { whopShow(false, []); });
 }
+function partnersInit() {
+var box = document.querySelector('[data-partners]');
+var list = box && box.querySelector('[data-partner-list]');
+if (!list) return;
+FL.api('/api/partners').then(function (p) {
+var firms = (p && p.enabled && p.firms || []).filter(function (f) { return f && f.name && /^https:\/\//.test(f.url || ''); });
+if (!firms.length) return;
+list.innerHTML = firms.map(function (f) {
+return '<li class="partner"><div class="p-top"><b>' + esc(f.name) + '</b><span class="ptag">Partner</span></div>' +
+(f.blurb ? '<p class="p-blurb">' + esc(f.blurb) + '</p>' : '') +
+(f.offer ? '<p class="p-offer">' + esc(f.offer) + '</p>' : '') +
+(f.code ? '<p class="p-code">Code <code>' + esc(f.code) + '</code></p>' : '') +
+'<a class="btn btn-volt p-go" href="' + esc(f.url) + '" rel="sponsored noopener" target="_blank">Open ' + esc(f.name) + '</a></li>';
+}).join('');
+firms.forEach(function (f) {
+var b = document.querySelector('[data-firm="' + String(f.name).toLowerCase().replace(/["\\]/g, '') + '"] b');
+if (b && !b.querySelector('.ptag')) b.insertAdjacentHTML('beforeend', ' <span class="ptag">Partner</span>');
+});
+box.hidden = false;
+}, function () { });
+}
 function start() {
 googleReturn();
 routeStores();
@@ -1026,6 +1047,7 @@ document.querySelectorAll('[data-replay]').forEach(replay);
 motion();
 lazyPosters();
 whopInit();
+partnersInit();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
