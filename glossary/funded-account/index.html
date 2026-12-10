@@ -62,7 +62,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=2d527d15">
+<link rel="stylesheet" href="/assets/styles.css?v=24139691">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"DefinedTerm","name":"Funded account","description":"A trading account a prop firm gives a trader who passed its evaluation, traded under the firm's loss limits, with profits split between trader and firm.","url":"https://www.fundedlot.com/glossary/funded-account/","inDefinedTermSet":{"@type":"DefinedTermSet","name":"FundedLot Trading Glossary","url":"https://www.fundedlot.com/glossary/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a funded account in trading?","acceptedAnswer":{"@type":"Answer","text":"A trading account provided by a prop firm after you pass its evaluation. You trade under its loss limits and keep a share of the profits, commonly 75% to 90%."}},{"@type":"Question","name":"How do I get a funded account?","acceptedAnswer":{"@type":"Answer","text":"Pass a prop firm challenge: reach the profit target in each phase without breaking the daily loss limit or the max drawdown, over at least the minimum number of trading days. Our guide on how to crack a funded account walks through it."}},{"@type":"Question","name":"Can you lose a funded account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Breaking the daily loss limit or the max drawdown closes it at once, even with profit in the account, and some fine-print breaches can void payouts."}},{"@type":"Question","name":"How much does a funded account pay?","acceptedAnswer":{"@type":"Answer","text":"You keep the trader share of profits, commonly 75% to 90%, paid on the firm's schedule. There is no salary; months without profit pay nothing."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://www.fundedlot.com/glossary/"},{"@type":"ListItem","position":3,"name":"Funded account","item":"https://www.fundedlot.com/glossary/funded-account/"}]}]</script>
 </head>
 <body>
@@ -87,10 +87,11 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/pricing/#join">Get Premium</a></li>
-        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Dashboard</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span class="av" aria-hidden="true"></span>
         <span class="lbl">Sign in</span>
       </a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -173,7 +174,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
     <b>Practise the rule before it costs you</b>
     <p>Practice challenges on virtual funds, with a profit target, a daily loss limit and a maximum loss checked on every price.</p>
     <a class="btn btn-volt" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open workspace</a>
+    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open dashboard</a>
     <a class="rail-link" href="/signals/">See the signals →</a>
   </div>
 </aside></div>
@@ -211,7 +212,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
-          <li><a href="/account/">My plan</a></li>
+          <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/pricing/">Pricing</a></li>
@@ -343,6 +344,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=a2e60a13" defer></script>
+<script src="/assets/fl.js?v=84e4be1d" defer></script>
 </body>
 </html>

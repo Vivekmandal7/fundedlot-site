@@ -62,7 +62,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=2d527d15">
+<link rel="stylesheet" href="/assets/styles.css?v=24139691">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets","description":"Prop firm rules explained in dollars: daily loss limit (daily drawdown), max drawdown, profit targets, minimum days and consistency rules, with a firm-by-firm table and a calculator.","datePublished":"2026-06-24","dateModified":"2026-10-24","articleSection":"Guides","wordCount":1432,"timeRequired":"PT9M","author":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"publisher":{"@type":"Organization","name":"FundedLot","logo":{"@type":"ImageObject","url":"https://www.fundedlot.com/assets/og.png"}},"image":"https://www.fundedlot.com/assets/og/blog-prop-firm-rules-explained.png","mainEntityOfPage":"https://www.fundedlot.com/blog/prop-firm-rules-explained/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the most common prop firm rules?","acceptedAnswer":{"@type":"Answer","text":"A profit target per phase, a daily loss limit, a maximum loss (drawdown) limit and a minimum number of trading days. Many firms add consistency rules, news-trading restrictions, weekend holding rules and bans on copy trading or account sharing."}},{"@type":"Question","name":"What is the daily drawdown rule in a prop firm?","acceptedAnswer":{"@type":"Answer","text":"The daily drawdown, or daily loss limit, is the most your account may lose in one trading day, commonly 4% to 5% of the starting balance. It is measured from the day's starting balance or equity and usually counts open losses, so a losing open trade can breach it before you close anything."}},{"@type":"Question","name":"Does the daily loss limit count open trades?","acceptedAnswer":{"@type":"Answer","text":"At most firms, yes. The limit is checked against equity, which includes floating profit and loss on open positions. A trade that is $5,000 under water on a $100,000 account with a 5% limit breaches the account even if you never close it."}},{"@type":"Question","name":"What happens if I break a prop firm rule?","acceptedAnswer":{"@type":"Answer","text":"Breaking a loss rule (daily loss or max loss) ends the challenge or funded account immediately; you lose the fee or the account. Breaking a fine-print rule, such as a consistency or news rule, more often delays a pass or a payout, or voids profits made against the rule."}},{"@type":"Question","name":"Can I hold trades over the weekend or through news?","acceptedAnswer":{"@type":"Answer","text":"It depends on the firm and the program. Some allow both, some ban holding over the weekend on funded accounts, and many restrict opening or closing trades in the minutes around major scheduled news. Check the firm's rules for your exact program."}},{"@type":"Question","name":"Which prop firm has the easiest rules?","acceptedAnswer":{"@type":"Answer","text":"There is no single answer, but rules are easier to follow when the max loss is static rather than trailing, the daily limit is anchored to balance rather than equity, there is no consistency rule and no time limit. Compare those four points, then practice the exact numbers before you pay."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.fundedlot.com/blog/"},{"@type":"ListItem","position":3,"name":"Prop Firm Rules Explained (2026): Daily Drawdown, Max Loss & Targets","item":"https://www.fundedlot.com/blog/prop-firm-rules-explained/"}]}]</script>
 </head>
 <body>
@@ -87,10 +87,11 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/" aria-current="page">Blog</a></li>
         <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/pricing/#join">Get Premium</a></li>
-        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Dashboard</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span class="av" aria-hidden="true"></span>
         <span class="lbl">Sign in</span>
       </a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -281,7 +282,7 @@ render();
     <b>Practise the rule before it costs you</b>
     <p>Practice challenges on virtual funds, with a profit target, a daily loss limit and a maximum loss checked on every price.</p>
     <a class="btn btn-volt" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open workspace</a>
+    <a class="btn btn-volt" href="/app/" data-auth-in hidden>Open dashboard</a>
     <a class="rail-link" href="/signals/">See the signals →</a>
   </div>
 </aside></div>
@@ -323,7 +324,7 @@ render();
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
-          <li><a href="/account/">My plan</a></li>
+          <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/pricing/">Pricing</a></li>
@@ -455,6 +456,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=a2e60a13" defer></script>
+<script src="/assets/fl.js?v=84e4be1d" defer></script>
 </body>
 </html>

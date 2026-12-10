@@ -9,7 +9,7 @@
 > and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
 > funded accounts or payouts. Signals are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-09):
+Key facts (checked 2026-12-10):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
@@ -211,7 +211,7 @@ Follow the plan for the guarantee period: take the signals at the size the app g
 No. Every signal and update reaches the app with a notification, and your browser too once you turn on alerts in the web workspace. The Telegram room adds the signals as they post and the members' group; the app gives members a one-time invite.
 
 **Can I fill my plan on the website?**
-Yes. Sign in on fundedlot.com with the email you use in the app, fill your plan, and the app reads it. You can change it any time, here or in the app.
+Yes. Sign in on fundedlot.com with the email you use in the app and open My plan in your dashboard. The web and the app read the same plan: change it in either, any time.
 
 ### From https://www.fundedlot.com/brand/
 

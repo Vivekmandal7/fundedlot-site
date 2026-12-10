@@ -405,7 +405,7 @@ if (err) { if (err !== 'access_denied') fail(bad); return; }
 var c = claimsOf(tok);
 if (!c || c.nonce !== p.nonce || c.aud !== GID) return fail(bad);
 withIdp('google.com', 'Google', tok).then(function () {
-if (next && next !== IDP_BACK) location.replace(next);
+location.replace(next && next !== IDP_BACK ? next : '/app/');
 }, function (e) { fail(e.message); });
 }
 var appleP = null, appleN = null;
@@ -524,8 +524,7 @@ return '<button type="button" class="auth-idp-btn is-' + p + '" data-idp="' + p 
 function signedIn() {
 var next = dlg._next;
 dlg.close();
-if (next) location.href = next;
-else if (!/^\/account\/?$/.test(location.pathname)) location.href = '/account/';
+location.href = next || '/app/';
 }
 var SHOT = '/assets/desk/terminal-';
 function shotSet(ext) { return [768, 1280, 1920].map(function (w) { return SHOT + w + '.' + ext + ' ' + w + 'w'; }).join(', '); }
@@ -644,8 +643,13 @@ if (opts.error) say(opts.error);
 };
 function accountButtons(u) {
 document.querySelectorAll('[data-signin] .lbl').forEach(function (label) {
-label.textContent = u ? 'My plan' : 'Sign in';
-label.parentElement.setAttribute('aria-label', u ? 'My plan' : 'Sign in');
+label.textContent = u ? 'Dashboard' : 'Sign in';
+label.parentElement.setAttribute('aria-label', u ? 'Dashboard' + (u.email ? ', signed in as ' + u.email : '') : 'Sign in');
+});
+document.querySelectorAll('.nav-user').forEach(function (a) {
+a.setAttribute('href', u ? '/app/' : '/account/');
+var av = a.querySelector('.av');
+if (av) av.textContent = u ? ((u.email || '').trim().charAt(0).toUpperCase() || '•') : '';
 });
 document.querySelectorAll('[data-auth-in]').forEach(function (el) { el.hidden = !u; });
 document.querySelectorAll('[data-auth-out]').forEach(function (el) { el.hidden = !!u; });

@@ -62,7 +62,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=2d527d15">
+<link rel="stylesheet" href="/assets/styles.css?v=24139691">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"FundedLot prop firm signals","serviceType":"Trading signals and mentorship","description":"Prop firm signals with entry, stop loss and three targets, sized so one stop stays inside your firm's daily loss and max drawdown. For FTMO-style challenges, any platform.","url":"https://www.fundedlot.com/prop-firm-signals/","areaServed":"Worldwide","availableLanguage":["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","zh-Hans","zh-Hant"],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"},"availableChannel":[{"@type":"ServiceChannel","serviceUrl":"https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"},{"@type":"ServiceChannel","serviceUrl":"https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use signals on a prop firm challenge?","acceptedAnswer":{"@type":"Answer","text":"Most firms let you trade your own decisions from any analysis, and many forbid copy trading, account sharing or tools that trade for you. With FundedLot you read the signal and place the trade yourself, at your size, on your platform. Check your firm's rules on third-party signals before you start."}},{"@type":"Question","name":"How do you stop a signal from breaking my daily loss limit?","acceptedAnswer":{"@type":"Answer","text":"The size, not the signal, decides that. The app caps your risk so one full stop uses at most a quarter of the daily loss limit and a tenth of the max loss, then rounds the lot size down. On a 5% daily limit that leaves room for four stops in a row before the limit."}},{"@type":"Question","name":"My firm is not on the list. Does it work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"Other\" in your plan and type the firm's daily loss, max loss and target. Personal and portfolio accounts work too, with your own risk per trade."}},{"@type":"Question","name":"Do you promise I will pass?","acceptedAnswer":{"@type":"Answer","text":"No one honest can. What we offer is a money-back guarantee with published conditions: follow the plan for the guarantee period, take the signals at the size the app gives you, stay inside your firm's rules and do your monthly review. If you have not passed by then, ask for your money back in the app."}},{"@type":"Question","name":"Where do I pay?","acceptedAnswer":{"@type":"Answer","text":"On the pricing page, through Whop with a card, Apple Pay or Google Pay, or in the app through the App Store or Google Play. Monthly or yearly, one membership on one account."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Prop firm signals","item":"https://www.fundedlot.com/prop-firm-signals/"}]}]</script>
 </head>
 <body>
@@ -87,10 +87,11 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/pricing/#join">Get Premium</a></li>
-        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Dashboard</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span class="av" aria-hidden="true"></span>
         <span class="lbl">Sign in</span>
       </a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -113,7 +114,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       <h1>Signals that <span class="accent">respect your firm's rules.</span></h1>
       <p class="sub">Most challenges end on one rule: the daily loss limit or the max drawdown. FundedLot sizes every signal from your firm, your account size and your phase, so a full stop uses a small, known slice of the day, and a bad streak still ends inside the rules.</p>
       <div class="sg-ctas">
-        <a class="btn btn-volt btn-lg" href="/account/?goal=prop" data-signin data-next="/account/?goal=prop">Add my firm</a>
+        <a class="btn btn-volt btn-lg" href="/app/plan/?goal=prop" data-signin data-next="/app/plan/?goal=prop">Add my firm</a>
         <a class="btn btn-ghost btn-lg" href="/download/" data-get-app>Get the app</a>
       </div>
       <ul class="sg-trust"><li>Phase 1 · Phase 2 · Funded</li><li>Any platform</li><li>Money-back guarantee</li></ul>
@@ -196,9 +197,10 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       <h2>Your firm in your plan, then signals sized to it</h2>
     </div>
     <ol class="join">
-      <li><h3>Sign in</h3><p>Free, with your email. The same account works in the app.</p><a class="btn btn-ghost btn-sm" href="/account/?goal=prop" data-signin data-next="/account/?goal=prop">Sign in</a></li>
-      <li><h3>Add your firm</h3><p>Firm, phase, account size and platform. The limits fill in.</p></li>
-      <li><h3>Join in the app</h3><p>FundedLot Mentorship, monthly or yearly, money-back guarantee.</p><a class="btn btn-ghost btn-sm" href="/download/" data-get-app>Get the app</a></li>
+      <li><h3>Sign in</h3><p>Free, with your email. The same account works in the app.</p><a class="btn btn-ghost btn-sm" href="/app/" data-signin data-next="/app/">Sign in</a></li>
+      <li><h3>Add your firm</h3><p>Firm, phase, account size and platform, in My plan. The limits fill in.</p><a class="btn btn-ghost btn-sm" href="/app/plan/?goal=prop" data-signin data-next="/app/plan/?goal=prop">Add my firm</a></li>
+      <li data-whop-off hidden><h3>Join in the app</h3><p>FundedLot Mentorship, monthly or yearly, money-back guarantee.</p><a class="btn btn-ghost btn-sm" href="/download/" data-get-app>Get the app</a></li>
+      <li data-whop><h3>Get Premium</h3><p>Monthly or yearly, on the web or in the app, with a money-back guarantee.</p><a class="btn btn-ghost btn-sm" href="/pricing/#join">Get Premium</a></li>
       <li><h3>Trade inside the rules</h3><p>Signals in the app, in your browser and on Telegram, each with your size.</p></li>
     </ol>
   </div>
@@ -260,7 +262,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
     <div class="cta-panel reveal" data-glow>
       <h2>Add your firm. Trade inside its rules.</h2>
       <p>Two minutes on the website, then every signal in the app arrives sized for your account.</p>
-      <div class="sg-ctas" style="justify-content:center;margin-bottom:26px"><a class="btn btn-volt btn-lg" href="/account/?goal=prop" data-signin data-next="/account/?goal=prop">Add my firm</a></div>
+      <div class="sg-ctas" style="justify-content:center;margin-bottom:26px"><a class="btn btn-volt btn-lg" href="/app/plan/?goal=prop" data-signin data-next="/app/plan/?goal=prop">Add my firm</a></div>
       <div class="store-badges">
 <a class="badge-store" href="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg><span class="txt"><small>Download on the</small><span>App Store</span></span></a>
 <a class="badge-store" href="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.02c-.34.18-.56.54-.56.98v18c0 .44.22.8.56.98l9.9-9.98-9.9-9.98zM15.3 10.7 6.06 1.4l11.6 6.66-2.36 2.64zm0 2.6 2.36 2.64L6.06 22.6l9.24-9.3zm4.9-2.02-2.77-1.59-2.6 2.31 2.6 2.31 2.77-1.59c.83-.48.83-1.96 0-2.44z" transform="translate(1.5 0)"/></svg><span class="txt"><small>Get it on</small><span>Google Play</span></span></a>
@@ -302,7 +304,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
-          <li><a href="/account/">My plan</a></li>
+          <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/pricing/">Pricing</a></li>
@@ -434,6 +436,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=a2e60a13" defer></script>
+<script src="/assets/fl.js?v=84e4be1d" defer></script>
 </body>
 </html>

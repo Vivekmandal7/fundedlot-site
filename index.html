@@ -62,7 +62,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=2d527d15">
+<link rel="stylesheet" href="/assets/styles.css?v=24139691">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/","logo":"https://www.fundedlot.com/assets/apple-touch-icon.png","image":"https://www.fundedlot.com/assets/og.png","email":"support@fundedlot.com","sameAs":["https://www.instagram.com/fundedlot","https://x.com/fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387","https://play.google.com/store/apps/details?id=com.myindianow.fundedlot"],"slogan":"Signals sized to your rules","contactPoint":{"@type":"ContactPoint","email":"support@fundedlot.com","contactType":"customer support","availableLanguage":"en"}},{"@context":"https://schema.org","@type":"WebSite","name":"FundedLot","alternateName":["Funded Lot","Fundedlot","funded lot app","FundedLot simulator","FundedLot prop firm practice"],"url":"https://www.fundedlot.com/"},{"@context":"https://schema.org","@type":"WebApplication","name":"FundedLot web terminal","alternateName":["FundedLot","FundedLot web workspace"],"url":"https://www.fundedlot.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"A current browser with JavaScript. Nothing to install.","description":"A browser trading terminal for prop firm practice: live market prices, virtual funds, charts, market and pending orders with stop loss and take profit, and prop firm rules checked on every price. The same account, plan and membership work in the iOS and Android app.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free practice account","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"FundedLot Mentorship, monthly","price":"8.99","priceCurrency":"USD","category":"subscription","url":"https://www.fundedlot.com/pricing/"},{"@type":"Offer","name":"FundedLot Mentorship, yearly","price":"49.99","priceCurrency":"USD","category":"subscription","url":"https://www.fundedlot.com/pricing/"}],"provider":{"@type":"Organization","name":"FundedLot","url":"https://www.fundedlot.com/"}},{"@context":"https://schema.org","@type":"MobileApplication","name":"FundedLot: Prop Firm Signals","alternateName":["FundedLot","Funded Lot"],"operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","description":"Prop firm signals sized to your firm's rules: entry, stop loss and three targets on forex, gold, indices and crypto, a 1:1 mentor, an AI coach with a public signal record, and free prop firm challenge practice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.fundedlot.com/download/","installUrl":["https://play.google.com/store/apps/details?id=com.myindianow.fundedlot","https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is FundedLot a prop firm?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt."}},{"@type":"Question","name":"Is the membership a deposit?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded."}},{"@type":"Question","name":"Are the prices and rules realistic?","acceptedAnswer":{"@type":"Answer","text":"Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves."}},{"@type":"Question","name":"Will passing a FundedLot challenge get me a funded account?","acceptedAnswer":{"@type":"Answer","text":"No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns."}},{"@type":"Question","name":"Where does it run?","acceptedAnswer":{"@type":"Answer","text":"On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app on the App Store or Google Play."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. FundedLot is for education and practice. Nothing in the app or on this site is investment advice, and practice results never guarantee real ones. Read the risk disclosure."}}]}]</script>
 </head>
 <body>
@@ -87,10 +87,11 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/pricing/#join">Get Premium</a></li>
-        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Dashboard</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span class="av" aria-hidden="true"></span>
         <span class="lbl">Sign in</span>
       </a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -114,7 +115,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
     <p class="nx-lead">Real firm rules, live market prices and up to <span data-top-size>$200K</span> in virtual funds. Practice in your browser or the app, with signals, an AI coach and a human mentor on the same account.</p>
     <div class="nx-ctas">
       <a class="btn btn-volt btn-lg nx-go" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open workspace</a>
+      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open dashboard</a>
       <a class="btn btn-ghost btn-lg" href="#premium">See Premium</a>
     </div>
     <ul class="nx-trust">
@@ -439,7 +440,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <span class="nx-num">01</span>
         <h3>Plan</h3>
         <p>Write down your firm's rules once: account size, daily loss limit, maximum drawdown and target. Lot sizes and warnings work from them.</p>
-        <a class="link-arrow" href="/account/" data-signin data-next="/account/">Build my plan</a>
+        <a class="link-arrow" href="/app/plan/" data-signin data-next="/app/plan/">Set up my plan</a>
       </li>
       <li class="rv">
         <span class="nx-num">02</span>
@@ -549,7 +550,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lessons, and your plan on the website</li>
         </ul>
         <a class="btn btn-ghost" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start free</a>
-        <a class="btn btn-ghost" href="/app/" data-auth-in hidden>Open workspace</a>
+        <a class="btn btn-ghost" href="/app/" data-auth-in hidden>Open dashboard</a>
       </div>
       <div class="price-card featured nx-night">
         <div class="nx-plate" aria-hidden="true"><canvas data-ht="dusk" data-ht-paper="none" data-ht-cell="6" data-ht-fade="1.3,0" data-ht-side=".2,1.3" data-ht-seed="21"></canvas></div>
@@ -622,7 +623,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
     <p>Free to start, on virtual funds, in your browser or the app.</p>
     <div class="nx-ctas">
       <a class="btn btn-volt btn-lg nx-go" href="/app/sign-in/?mode=up&amp;next=%2Fapp%2F" data-auth-out>Start practicing free</a>
-      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open workspace</a>
+      <a class="btn btn-volt btn-lg nx-go" href="/app/" data-auth-in hidden>Open dashboard</a>
       <a class="btn btn-ghost btn-lg" href="#membership">Get Premium</a>
     </div>
     <div class="store-badges">
@@ -790,7 +791,7 @@ once.observe(tape);
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
-          <li><a href="/account/">My plan</a></li>
+          <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/pricing/">Pricing</a></li>
@@ -922,6 +923,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=a2e60a13" defer></script>
+<script src="/assets/fl.js?v=84e4be1d" defer></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Plan — FundedLot</title>
-<meta name="description" content="Sign in to FundedLot and save your trading plan: firm, account size, rules, platform and markets. The app sizes every signal to it.">
+<title>Sign in to your dashboard — FundedLot</title>
+<meta name="description" content="Sign in to FundedLot: your practice account and terminal, your plan, the live signals and your membership, in one dashboard on the web and in the app.">
 <link rel="canonical" href="https://www.fundedlot.com/account/">
 <meta name="fl-api" content="https://fundedlot-server.0tstyd219apn2.us-east-1.cs.amazonlightsail.com">
 <meta name="fl-key" content="AIzaSyDC8ElwIHAfeUY4uvuupcLtXAga8hKlx3g">
@@ -43,8 +43,8 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <meta name="apple-itunes-app" content="app-id=6806785387">
 <meta property="og:site_name" content="FundedLot">
 <meta property="og:type" content="website">
-<meta property="og:title" content="My Plan — FundedLot">
-<meta property="og:description" content="Sign in to FundedLot and save your trading plan: firm, account size, rules, platform and markets. The app sizes every signal to it.">
+<meta property="og:title" content="Sign in to your dashboard — FundedLot">
+<meta property="og:description" content="Sign in to FundedLot: your practice account and terminal, your plan, the live signals and your membership, in one dashboard on the web and in the app.">
 <meta property="og:url" content="https://www.fundedlot.com/account/">
 <meta property="og:image" content="https://www.fundedlot.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,8 +53,8 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@fundedlot">
-<meta name="twitter:title" content="My Plan — FundedLot">
-<meta name="twitter:description" content="Sign in to FundedLot and save your trading plan: firm, account size, rules, platform and markets. The app sizes every signal to it.">
+<meta name="twitter:title" content="Sign in to your dashboard — FundedLot">
+<meta name="twitter:description" content="Sign in to FundedLot: your practice account and terminal, your plan, the live signals and your membership, in one dashboard on the web and in the app.">
 <meta name="twitter:image" content="https://www.fundedlot.com/assets/og.png">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -62,8 +62,8 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="FundedLot Blog" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=2d527d15">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"My plan","item":"https://www.fundedlot.com/account/"}]}</script>
+<link rel="stylesheet" href="/assets/styles.css?v=24139691">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.fundedlot.com/"},{"@type":"ListItem","position":2,"name":"Dashboard","item":"https://www.fundedlot.com/account/"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,10 +87,11 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li class="nav-cta" data-auth-out><a class="btn btn-volt btn-sm" href="/pricing/#join">Get Premium</a></li>
-        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Open workspace</a></li>
+        <li class="nav-cta" data-auth-in hidden><a class="btn btn-volt btn-sm" href="/app/">Dashboard</a></li>
       </ul>
       <a class="nav-user" href="/account/" data-signin aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c1.3-3.6 4.2-5.4 7.4-5.4s6.1 1.8 7.4 5.4"/></svg>
+        <span class="av" aria-hidden="true"></span>
         <span class="lbl">Sign in</span>
       </a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
@@ -106,7 +107,7 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 
 <main id="main">
 <section class="acct"><div class="container">
-  <div class="whop-paid" data-whop-paid hidden role="status"><b>Payment received.</b> Your membership opens on the account you paid with within a minute. Open the app and sign in with the same email to get your signals sized for you.</div>
+  <div class="whop-paid" data-whop-paid hidden role="status"><b>Payment received.</b> Your membership opens on the account you paid with within a minute. Sign in with the same email and your dashboard shows it.</div>
 
   <div class="acct-gate acct-door" id="acct-out">
     <div class="acct-door-copy">
@@ -117,14 +118,14 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
 <rect class="mark-fg" x="14.05" y="13.4" width="3.9" height="10.9" rx="1.95"/>
 <rect class="mark-fg" x="20.5" y="9" width="3.9" height="13" rx="1.95"/>
 </svg></div>
-      <span class="eyebrow volt">My plan</span>
-      <h1>Sign in to build your plan</h1>
-      <p class="acct-door-lead">One account for the website and the app. Save your firm, account size, rules, platform and markets here, and every signal in the app arrives sized to them.</p>
+      <span class="eyebrow volt">Your dashboard</span>
+      <h1>Sign in to your dashboard</h1>
+      <p class="acct-door-lead">One account for the website and the app: your practice account and the terminal, your plan, the live signals and your membership, in one place.</p>
       <div class="acct-door-go">
         <button class="btn btn-volt btn-lg" type="button" data-open="in">Sign in</button>
-        <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create account</button>
+        <button class="btn btn-ghost btn-lg" type="button" data-open="up">Create free account</button>
       </div>
-      <ul class="sg-trust"><li>Free</li><li>Same account as the app</li><li data-whop-off hidden>No card on this site</li><li data-whop>Pay on the web or in the app</li></ul>
+      <ul class="sg-trust"><li>Free</li><li>Same account as the app</li><li>Virtual funds, no deposit</li></ul>
     </div>
     <figure class="acct-door-stage">
       <div class="auth-scene">
@@ -141,529 +142,28 @@ if (mc && theme === 'dark') mc.setAttribute('content', '#0B090C');
       <figcaption class="auth-cap">Pictured: the web terminal on a test account, with example prices.</figcaption>
     </figure>
   </div>
+  <p class="acct-going" id="acct-in" hidden role="status">Opening your dashboard… <a href="/app/">Open it</a></p>
   <script src="/assets/halftone.js?v=387ee0f1" defer></script>
-
-  <div class="acct-grid" id="acct-in" hidden>
-    <div class="acct-card">
-      <div class="acct-who">
-        <span class="av" id="acct-av">F</span>
-        <span><b id="acct-email">—</b><small id="acct-state">Signed in</small></span>
-        <button class="link-btn" type="button" id="acct-signout">Sign out</button>
-      </div>
-      <hr style="border:0;border-top:1px solid var(--hair);margin:22px 0">
-
-      <form class="wiz" id="wiz" novalidate>
-        <span class="wiz-step" id="wiz-step">Step 1 of 5</span>
-        <div class="wiz-bar"><i id="wiz-bar"></i></div>
-
-        <div data-step="1">
-          <h3>What are you trading for?</h3>
-          <p class="q">Signals are sized differently for a firm's limits and for your own money.</p>
-          <div class="big-opt" data-k="goal" data-one>
-            <button class="opt" type="button" data-v="prop">Pass a prop firm challenge<small>Sized to your firm's daily loss and max loss</small></button>
-            <button class="opt" type="button" data-v="personal">Grow my own account<small>Your capital, your risk per trade</small></button>
-            <button class="opt" type="button" data-v="portfolio">Manage a portfolio<small>Several accounts or a larger book</small></button>
-          </div>
-        </div>
-
-        <div data-step="2" hidden>
-          <h3>Your account</h3>
-          <p class="q" id="q2">The firm and size you trade now.</p>
-          <div id="prop-fields">
-            <div class="grid2">
-              <label class="fld">Prop firm<select name="firm" id="f-firm"></select></label>
-              <label class="fld" id="f-other-wrap" hidden>Firm name<input name="firmOther" id="f-other" maxlength="60" autocomplete="off"></label>
-            </div>
-            <fieldset><legend>Phase</legend><div class="opts" data-k="phase" data-one>
-              <button class="opt" type="button" data-v="none">Not started</button>
-              <button class="opt" type="button" data-v="phase1">Phase 1</button>
-              <button class="opt" type="button" data-v="phase2">Phase 2</button>
-              <button class="opt" type="button" data-v="funded">Funded</button>
-              <button class="opt" type="button" data-v="failed">Failed recently</button>
-            </div></fieldset>
-            <fieldset><legend>Account size</legend><div class="opts" data-k="size" data-one>
-              <button class="opt" type="button" data-v="5000">$5K</button>
-              <button class="opt" type="button" data-v="10000">$10K</button>
-              <button class="opt" type="button" data-v="25000">$25K</button>
-              <button class="opt" type="button" data-v="50000">$50K</button>
-              <button class="opt" type="button" data-v="100000">$100K</button>
-              <button class="opt" type="button" data-v="200000">$200K</button>
-            </div>
-            <label class="fld" style="margin-top:12px">Or type it (USD)<input type="number" inputmode="numeric" min="1000" max="10000000" step="1000" id="f-size"></label></fieldset>
-            <fieldset><legend>Challenges failed so far</legend><div class="opts" data-k="failed" data-one>
-              <button class="opt" type="button" data-v="0">None</button>
-              <button class="opt" type="button" data-v="1">1</button>
-              <button class="opt" type="button" data-v="2">2</button>
-              <button class="opt" type="button" data-v="3">3 or more</button>
-            </div></fieldset>
-          </div>
-          <div id="own-fields" hidden>
-            <label class="fld">Capital (USD)<input type="number" inputmode="numeric" min="10" max="100000000" step="100" id="f-capital"></label>
-          </div>
-        </div>
-
-        <div data-step="3" hidden>
-          <h3>How you trade</h3>
-          <p class="q">Your platform and markets, so signals reach you for what you actually trade.</p>
-          <fieldset><legend>Platform</legend><div class="opts" data-k="platform" data-one>
-            <button class="opt" type="button" data-v="MT5">MT5</button>
-            <button class="opt" type="button" data-v="MT4">MT4</button>
-            <button class="opt" type="button" data-v="cTrader">cTrader</button>
-            <button class="opt" type="button" data-v="DXtrade">DXtrade</button>
-            <button class="opt" type="button" data-v="Match-Trader">Match-Trader</button>
-            <button class="opt" type="button" data-v="TradeLocker">TradeLocker</button>
-            <button class="opt" type="button" data-v="TradingView">TradingView</button>
-            <button class="opt" type="button" data-v="NinjaTrader">NinjaTrader</button>
-            <button class="opt" type="button" data-v="Tradovate">Tradovate</button>
-            <button class="opt" type="button" data-v="Rithmic">Rithmic</button>
-          </div></fieldset>
-          <fieldset><legend>Markets (pick any)</legend><div class="opts" data-k="markets">
-            <button class="opt" type="button" data-v="forex">Forex</button>
-            <button class="opt" type="button" data-v="metals">Gold &amp; metals</button>
-            <button class="opt" type="button" data-v="indices">Indices</button>
-            <button class="opt" type="button" data-v="crypto">Crypto</button>
-            <button class="opt" type="button" data-v="stocks">Stocks</button>
-            <button class="opt" type="button" data-v="commodities">Commodities</button>
-          </div></fieldset>
-          <fieldset><legend>Where your markets trade (optional)</legend><div class="opts" data-k="regions">
-            <button class="opt" type="button" data-v="global">Global</button>
-            <button class="opt" type="button" data-v="us">US</button>
-            <button class="opt" type="button" data-v="europe">Europe</button>
-            <button class="opt" type="button" data-v="uk">UK</button>
-            <button class="opt" type="button" data-v="india">India</button>
-            <button class="opt" type="button" data-v="japan">Japan</button>
-            <button class="opt" type="button" data-v="asia">Asia</button>
-            <button class="opt" type="button" data-v="middle_east">Middle East</button>
-            <button class="opt" type="button" data-v="latam">Latin America</button>
-            <button class="opt" type="button" data-v="africa">Africa</button>
-          </div></fieldset>
-          <fieldset><legend>When you trade</legend><div class="opts" data-k="session" data-one>
-            <button class="opt" type="button" data-v="asia">Asia</button>
-            <button class="opt" type="button" data-v="london">London</button>
-            <button class="opt" type="button" data-v="newyork">New York</button>
-            <button class="opt" type="button" data-v="any">Any time</button>
-          </div></fieldset>
-        </div>
-
-        <div data-step="4" hidden>
-          <h3>Your rules</h3>
-          <p class="q" id="q4">Already picked from your firm. Tap to change. Nothing to type; pick None if a rule does not apply.</p>
-          <fieldset><legend>Daily loss limit</legend><div class="opts" data-rule="dailyLossPct" data-vals="none,2,3,4,5,10"></div></fieldset>
-          <fieldset><legend>Max loss (drawdown)</legend><div class="opts" data-rule="maxLossPct" data-vals="none,4,5,6,8,10,12"></div></fieldset>
-          <fieldset><legend>Profit target</legend><div class="opts" data-rule="targetPct" data-vals="none,4,5,6,8,10"></div></fieldset>
-          <fieldset><legend>Risk per trade</legend><div class="opts" data-rule="riskPct" data-vals="auto,0.25,0.5,1,2"></div></fieldset>
-          <p class="cfg-safe" id="r-hint" style="margin:4px 0 20px"></p>
-        </div>
-
-        <div data-step="5" hidden>
-          <h3>What gets in your way?</h3>
-          <p class="q">Your mentor reads this first. Optional: tap Save to skip.</p>
-          <div class="opts" data-k="struggle" data-one>
-            <button class="opt" type="button" data-v="drawdown">Hitting the drawdown</button>
-            <button class="opt" type="button" data-v="overtrading">Overtrading</button>
-            <button class="opt" type="button" data-v="revenge">Revenge trades</button>
-            <button class="opt" type="button" data-v="consistency">Consistency</button>
-            <button class="opt" type="button" data-v="discipline">Discipline</button>
-            <button class="opt" type="button" data-v="no_plan">No plan</button>
-            <button class="opt" type="button" data-v="other">Something else</button>
-          </div>
-          <div style="height:20px"></div>
-        </div>
-
-        <p class="wiz-err" id="wiz-err" role="alert" hidden></p>
-        <div class="wiz-nav">
-          <button class="btn btn-ghost" type="button" id="wiz-back">Back</button>
-          <button class="btn btn-volt" type="submit" id="wiz-next">Next</button>
-        </div>
-      </form>
-
-      <div id="done" hidden>
-        <div class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h2>Your plan is saved</h2>
-        <p style="color:var(--body-c);margin:0 0 14px">Your plan is in your account. To find it on your phone:</p>
-        <ol class="find-steps" style="margin-bottom:18px">
-          <li><b>Open FundedLot</b> and sign in with <b id="done-email"></b>.</li>
-          <li><b>Tap the Mentor tab.</b> As a member, the <em>Your plan</em> card shows this plan; <em>Edit</em> changes it.</li>
-          <li><b>Every signal</b> arrives with the lot size for this plan.</li>
-        </ol>
-        <figure class="ps-card" style="max-width:340px;margin:0 0 20px"><img src="/assets/screens/app-plan-card-430.webp" width="860" height="970" alt="The Your plan card in the FundedLot app's Mentor tab (sample plan)" loading="lazy" decoding="async"><figcaption>Mentor tab · Your plan (sample)</figcaption></figure>
-        <div class="plan-sum" id="plan-sum"></div>
-        <div class="sg-ctas">
-          <a class="btn btn-volt" href="/download/" data-get-app>Open the app</a>
-          <button class="btn btn-ghost" type="button" id="done-edit">Edit my plan</button>
-        </div>
-      </div>
-    </div>
-
-    <aside class="acct-side">
-      <div class="island" data-glow id="member-box">
-        <span class="eyebrow volt" style="margin-bottom:12px">Membership</span>
-        <h3 id="mb-title">Checking…</h3>
-        <p id="mb-text">One moment.</p>
-        <div id="mb-actions"></div>
-      </div>
-      <div class="acct-card" id="tg-box" hidden style="padding:24px">
-        <h3 style="font-size:18px;margin:0 0 8px">Telegram room</h3>
-        <p id="tg-text" style="font-size:14.5px;color:var(--body-c);margin:0 0 14px"></p>
-        <button class="btn btn-ghost btn-sm" type="button" id="tg-go" hidden>Join on Telegram</button>
-      </div>
-      <div class="acct-card" style="padding:24px">
-        <h3 style="font-size:18px;margin:0 0 8px">Get the app</h3>
-        <p style="font-size:14.5px;color:var(--body-c);margin:0 0 14px">The same account, membership and signals, with notifications on your phone. On a phone this opens your store.</p>
-        <div class="store-badges">
-<a class="badge-store" href="https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.34-1.96-3.43-2.23-4.18-2.26-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.44-.06 1.99-.93 3.73-.93s2.23.93 3.76.9c1.55-.03 2.53-1.41 3.48-2.8 1.1-1.61 1.55-3.17 1.57-3.25-.03-.02-3-1.15-3.02-4.61zM14.16 4.06c.8-.96 1.33-2.3 1.19-3.64-1.15.05-2.53.76-3.35 1.72-.74.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.37-1.6z"/></svg><span class="txt"><small>Download on the</small><span>App Store</span></span></a>
-<a class="badge-store" href="https://play.google.com/store/apps/details?id=com.myindianow.fundedlot" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.02c-.34.18-.56.54-.56.98v18c0 .44.22.8.56.98l9.9-9.98-9.9-9.98zM15.3 10.7 6.06 1.4l11.6 6.66-2.36 2.64zm0 2.6 2.36 2.64L6.06 22.6l9.24-9.3zm4.9-2.02-2.77-1.59-2.6 2.31 2.6 2.31 2.77-1.59c.83-.48.83-1.96 0-2.44z" transform="translate(1.5 0)"/></svg><span class="txt"><small>Get it on</small><span>Google Play</span></span></a>
-</div>
-      </div>
-    </aside>
-  </div>
-
-  <div id="live-wrap" hidden style="margin-top:40px">
-    <div class="section-head"><span class="eyebrow">Members</span><h2>Live signals now</h2><p>From the FundedLot desk, here with their levels as they stand. The app and the <a href="/app/signals/">web workspace</a> size each one for your account.</p></div>
-    <div class="sig-grid" id="live-cards"></div>
-  </div>
 
   <noscript><p style="text-align:center;color:var(--body-c)">Signing in needs JavaScript. You can also sign in inside the app.</p></noscript>
 </div></section>
 
 <script>(function () {
-var FIRMS = [
-['FTMO', 5, 10, 10, 5], ['FundedNext', 5, 10, 8, 5], ['The5ers', 5, 10, 8, 5], ['FundingPips', 5, 10, 8, 5],
-['Alpha Capital', 5, 10, 8, 5], ['E8 Markets', 5, 8, 8, 4], ['MyFundedFX', 5, 8, 8, 5], ['FXIFY', 4, 10, 10, 5],
-['Maven Trading', 4, 8, 8, 5], ['Blue Guardian', 4, 8, 8, 4], ['Topstep', 2, 4, 6, null], ['Apex Trader Funding', null, 5, 6, null]
-];
-var LABELS = {
-goal: { prop: 'Prop firm challenge', personal: 'My own account', portfolio: 'Portfolio' },
-phase: { none: 'Not started', phase1: 'Phase 1', phase2: 'Phase 2', funded: 'Funded', failed: 'Failed recently' },
-markets: { forex: 'Forex', metals: 'Gold & metals', indices: 'Indices', crypto: 'Crypto', stocks: 'Stocks', commodities: 'Commodities' },
-session: { asia: 'Asia', london: 'London', newyork: 'New York', any: 'Any time' },
-struggle: { drawdown: 'Hitting the drawdown', overtrading: 'Overtrading', revenge: 'Revenge trades', consistency: 'Consistency', discipline: 'Discipline', no_plan: 'No plan', other: 'Something else' }
-};
-var DRAFT = 'fl-plan-draft';
-var $ = function (id) { return document.getElementById(id); };
-var a = { goal: null, firm: 'FTMO', phase: null, size: null, failed: 0, capital: null, platform: null, markets: ['forex', 'metals'], regions: [], session: null, struggle: null, rules: null };
-var step = 1, rulesTouched = false, applicationId = null;
+var idpReturn = /(^|[#&])(id_token|error)=/.test(location.hash);
+var paid = new URLSearchParams(location.search).get('paid') === 'whop';
+var next = paid ? '/app/membership/?paid=whop' : '/app/plan/';
 function boot() {
-if (!window.FL || !FL.auth) return setTimeout(boot, 30);
 document.querySelectorAll('[data-open]').forEach(function (b) {
-b.addEventListener('click', function () { FL.openSignIn({ mode: b.getAttribute('data-open'), next: location.pathname + location.search }); });
+b.addEventListener('click', function () { FL.openSignIn({ mode: b.getAttribute('data-open'), next: next }); });
 });
-$('acct-signout').addEventListener('click', function () { FL.auth.signOut(); });
-FL.auth.onChange(show);
-buildFirms();
-wire();
-show(FL.auth.user());
+function go(u) {
+if (!u || idpReturn) return;
+document.getElementById('acct-out').hidden = true;
+document.getElementById('acct-in').hidden = false;
+location.replace(next);
 }
-function show(u) {
-$('acct-out').hidden = !!u;
-$('acct-in').hidden = !u;
-$('live-wrap').hidden = true;
-if (!u) return;
-$('acct-email').textContent = u.email || '';
-$('done-email').textContent = u.email || '';
-$('acct-av').textContent = (u.email || 'F').charAt(0).toUpperCase();
-prefillFromUrlOrDraft();
-paint();
-loadMe();
-}
-function prefillFromUrlOrDraft() {
-var d = null;
-try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) { }
-if (d) Object.keys(a).forEach(function (k) { if (d[k] != null) a[k] = d[k]; });
-var q = new URLSearchParams(location.search);
-if (q.get('goal')) a.goal = q.get('goal');
-if (q.get('firm')) a.firm = q.get('firm');
-if (q.get('size')) a.size = parseInt(q.get('size'), 10) || a.size;
-if (q.get('markets')) a.markets = q.get('markets').split(',');
-if (q.get('risk')) a.rules = Object.assign({}, rulesFor(a.firm, a.phase), { riskPct: parseFloat(q.get('risk')) });
-}
-function fromBrief(b) {
-if (!b) return;
-['goal', 'firm', 'phase', 'size', 'capital', 'platform', 'session', 'struggle'].forEach(function (k) { if (b[k] != null) a[k] = b[k]; });
-if (Array.isArray(b.markets) && b.markets.length) a.markets = b.markets.map(function (m) { return typeof m === 'string' ? m : m.id; });
-if (Array.isArray(b.regions) && b.regions.length) a.regions = b.regions;
-if (b.rules) { a.rules = b.rules; rulesTouched = true; }
-if (typeof b.failedCount === 'number') a.failed = Math.min(3, b.failedCount);
-if (a.firm && !firmOf(a.firm)) { $('f-other').value = a.firm; }
-}
-function loadMe() {
-var t = $('mb-title'), p = $('mb-text'), act = $('mb-actions');
-FL.api('/api/web/mentor/me', { auth: true }).then(function (me) {
-if (me.member) fromBrief(me.member); else if (me.application) fromBrief(me.application);
-if (me.application) applicationId = me.application.id;
-paint();
-var active = me.member && me.member.status === 'active';
-if (active) {
-t.textContent = 'You are a member';
-p.textContent = 'FundedLot Mentorship is active. Signals arrive in the app and in the web workspace, sized to this plan.';
-act.innerHTML = '<a class="btn btn-volt" href="/app/signals/">Open the signals</a> <a class="btn btn-ghost" href="/download/" data-get-app>Get the app</a>';
-telegram(me);
-liveSignals();
-} else {
-t.textContent = 'Not a member yet';
-p.textContent = 'Save your plan here, then join FundedLot Mentorship in the app: monthly or yearly through the App Store or Google Play, with a money-back guarantee.';
-act.innerHTML = '<a class="btn btn-volt" href="/download/" data-get-app>Join in the app</a>';
-}
-if (FL.storeUrl) act.querySelectorAll('[data-get-app]').forEach(function (x) { x.href = FL.storeUrl; });
-var saved = (me.member && me.member.goal) || (me.application && me.application.outcome !== 'abandoned');
-if (saved && step === 1) showDone();
-}, function (err) {
-if (err.status === 401 && err.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname + location.search }); return; }
-t.textContent = 'Membership';
-p.textContent = err.code === 'MENTOR_OFF'
-? 'Mentorship is paused for a moment. Your plan still saves when it reopens.'
-: 'We could not reach FundedLot just now. Your plan form works; saving tries again.';
-act.innerHTML = '';
-});
-}
-function telegram(me) {
-var box = $('tg-box'), txt = $('tg-text'), go = $('tg-go');
-box.hidden = false;
-if (!me.telegramAvailable) {
-txt.textContent = 'The Telegram room is not open yet. Every signal reaches you in the app and in the web workspace meanwhile.';
-go.hidden = true;
-return;
-}
-if (me.member && me.member.telegram && me.member.telegram.linked) {
-txt.textContent = 'Your Telegram is linked. Signals post in the room as they go out.';
-go.hidden = true;
-return;
-}
-txt.textContent = 'Join the members’ room: signals as they post, with updates under each one.';
-go.hidden = false;
-go.onclick = function () {
-go.disabled = true;
-FL.api('/api/web/mentor/link/start', { method: 'POST', auth: true, body: {} }).then(function (l) {
-go.disabled = false;
-var url = l.httpsLink || l.deepLink;
-if (url) location.href = url;
-}, function (err) { go.disabled = false; txt.textContent = err.message; });
-};
-}
-function liveSignals() {
-FL.api('/api/web/mentor/live', { auth: true }).then(function (r) {
-var list = (r.signals || []).filter(function (s) { return s.outcome === 'active'; });
-if (!list.length) return;
-$('live-cards').innerHTML = FL.rec.cards({ feed: list }, '', 6, true);
-$('live-wrap').hidden = false;
-}, function () { });
-}
-function firmOf(name) { for (var i = 0; i < FIRMS.length; i++) if (FIRMS[i][0].toLowerCase() === String(name || '').toLowerCase()) return FIRMS[i]; return null; }
-function rulesFor(name, phase) {
-var f = firmOf(name);
-var risk = a.rules && a.rules.riskPct != null ? a.rules.riskPct : 0.5;
-if (!f) return { dailyLossPct: 5, maxLossPct: 10, targetPct: phase === 'funded' ? null : 10, riskPct: risk };
-var target = phase === 'funded' ? null : phase === 'phase2' ? (f[4] != null ? f[4] : f[3]) : f[3];
-return { dailyLossPct: f[1], maxLossPct: f[2], targetPct: target, riskPct: risk };
-}
-function buildFirms() {
-var sel = $('f-firm');
-FIRMS.forEach(function (f) { var o = document.createElement('option'); o.value = f[0]; o.textContent = f[0]; sel.appendChild(o); });
-var o = document.createElement('option'); o.value = '__other'; o.textContent = 'Other firm'; sel.appendChild(o);
-}
-function setOpts(k) {
-var box = document.querySelector('[data-k="' + k + '"]');
-if (!box) return;
-var val = k === 'failed' ? String(a.failed) : a[k];
-box.querySelectorAll('.opt').forEach(function (b) {
-var v = b.getAttribute('data-v');
-var on = Array.isArray(val) ? val.indexOf(v) >= 0 : String(val) === v;
-b.setAttribute('aria-pressed', on ? 'true' : 'false');
-});
-}
-function paint() {
-['goal', 'phase', 'size', 'failed', 'platform', 'markets', 'regions', 'session', 'struggle'].forEach(setOpts);
-var prop = a.goal === 'prop' || a.goal == null;
-$('prop-fields').hidden = !prop;
-$('own-fields').hidden = prop;
-$('q2').textContent = prop ? 'The firm and size you trade now.' : 'The capital this plan covers.';
-var known = firmOf(a.firm);
-$('f-firm').value = known ? known[0] : '__other';
-$('f-other-wrap').hidden = !!known;
-if (!known && a.firm && a.firm !== '__other') $('f-other').value = a.firm;
-$('f-size').value = a.size || '';
-$('f-capital').value = a.capital || '';
-if (!rulesTouched || !a.rules) a.rules = prop ? rulesFor(a.firm, a.phase) : Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null }, { riskPct: a.rules && a.rules.riskPct != null ? a.rules.riskPct : 1 });
-var r = a.rules;
-paintRules();
-$('q4').textContent = prop ? 'Already picked from your firm. Tap to change; your dashboard has the final word. Nothing to type.' : 'Your own limits. Tap None for any rule you do not use.';
-hint();
-for (var i = 1; i <= 5; i++) document.querySelector('[data-step="' + i + '"]').hidden = i !== step;
-$('wiz-step').textContent = 'Step ' + step + ' of 5';
-$('wiz-bar').style.width = (step * 20) + '%';
-$('wiz-back').style.visibility = step === 1 ? 'hidden' : 'visible';
-$('wiz-next').textContent = step === 5 ? 'Save my plan' : 'Next';
-}
-function hint() {
-var acct = (a.goal === 'prop' || a.goal == null) ? a.size : a.capital;
-var r = a.rules || {};
-if (!acct) { $('r-hint').textContent = ''; return; }
-var risk = r.riskPct != null ? r.riskPct : 0.5, capped = r.riskPct == null ? ' At the mentor\u2019s default of 0.5% a trade.' : '';
-if (r.dailyLossPct != null && risk > r.dailyLossPct * 0.25) { risk = r.dailyLossPct * 0.25; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a quarter of the day.'; }
-if (r.maxLossPct != null && risk > r.maxLossPct * 0.10) { risk = r.maxLossPct * 0.10; capped = ' The app lowers your risk to ' + risk + '% so one stop stays inside a tenth of the max loss.'; }
-var perStop = acct * risk / 100;
-var line = 'One full stop: <strong>$' + Math.round(perStop).toLocaleString('en-US') + '</strong>';
-if (r.dailyLossPct != null) line += ', <strong>' + Math.floor(acct * r.dailyLossPct / 100 / perStop + 1e-9) + ' stops</strong> before your daily limit.';
-else line += '.';
-$('r-hint').innerHTML = line + capped;
-}
-function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
-var RULE_LABEL = { none: 'None', auto: 'Mentor decides' };
-function chipLabel(rule, v) {
-if (v === 'none' && rule === 'targetPct') return 'None (funded)';
-return RULE_LABEL[v] || v + '%';
-}
-function buildRules() {
-document.querySelectorAll('[data-rule]').forEach(function (box) {
-var rule = box.getAttribute('data-rule');
-box.innerHTML = box.getAttribute('data-vals').split(',').map(function (v) {
-return '<button class="opt" type="button" data-v="' + v + '">' + chipLabel(rule, v) + '</button>';
-}).join('') + '<button class="opt" type="button" data-v="other">Other</button>' +
-'<input class="rule-other" type="number" inputmode="decimal" step="0.05" aria-label="Other value in percent" hidden>';
-box.addEventListener('click', function (e) {
-var b = e.target.closest('.opt');
-if (!b) return;
-var v = b.getAttribute('data-v');
-a.rules = Object.assign({}, a.rules);
-rulesTouched = true;
-if (v === 'other') {
-var inp = box.querySelector('.rule-other');
-inp.hidden = false;
-inp.focus();
-box.setAttribute('data-other', '1');
-} else {
-box.removeAttribute('data-other');
-a.rules[rule] = v === 'none' || v === 'auto' ? null : parseFloat(v);
-}
-paintRules(); hint(); saveDraft();
-});
-box.querySelector('.rule-other').addEventListener('input', function (e) {
-a.rules = Object.assign({}, a.rules);
-a.rules[rule] = num(e.target.value);
-rulesTouched = true;
-hint(); saveDraft();
-});
-});
-}
-function paintRules() {
-var r = a.rules || {};
-document.querySelectorAll('[data-rule]').forEach(function (box) {
-var rule = box.getAttribute('data-rule'), val = r[rule];
-var vals = box.getAttribute('data-vals').split(',');
-var match = val == null ? (vals.indexOf('none') >= 0 ? 'none' : 'auto') : (vals.indexOf(String(val)) >= 0 ? String(val) : 'other');
-if (box.hasAttribute('data-other')) match = 'other';
-box.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === match ? 'true' : 'false'); });
-var inp = box.querySelector('.rule-other');
-inp.hidden = match !== 'other';
-if (match === 'other' && val != null && document.activeElement !== inp) inp.value = val;
-});
-}
-function readRules() { a.rules = Object.assign({ dailyLossPct: null, maxLossPct: null, targetPct: null, riskPct: null }, a.rules); }
-function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(a)); } catch (e) { } }
-function wire() {
-document.querySelectorAll('#wiz .opts, #wiz .big-opt').forEach(function (box) {
-var k = box.getAttribute('data-k'), one = box.hasAttribute('data-one');
-box.addEventListener('click', function (e) {
-var b = e.target.closest('.opt');
-if (!b) return;
-var v = b.getAttribute('data-v');
-if (one) {
-a[k] = k === 'size' ? parseInt(v, 10) : k === 'failed' ? parseInt(v, 10) : v;
-} else {
-var list = (a[k] || []).slice(), i = list.indexOf(v);
-if (i >= 0) list.splice(i, 1); else list.push(v);
-a[k] = list;
-}
-if (k === 'phase' || k === 'goal') rulesTouched = false;
-if (k === 'goal' && b.closest('[data-step="1"]')) { paint(); saveDraft(); return next(); }
-paint();
-saveDraft();
-});
-});
-$('f-firm').addEventListener('change', function () {
-var v = $('f-firm').value;
-a.firm = v === '__other' ? ($('f-other').value.trim() || '__other') : v;
-rulesTouched = false;
-paint(); saveDraft();
-});
-$('f-other').addEventListener('input', function () { a.firm = $('f-other').value.trim() || '__other'; saveDraft(); });
-$('f-size').addEventListener('input', function () { a.size = parseInt($('f-size').value, 10) || null; setOpts('size'); hint(); saveDraft(); });
-$('f-capital').addEventListener('input', function () { a.capital = parseFloat($('f-capital').value) || null; hint(); saveDraft(); });
-buildRules();
-$('wiz-back').addEventListener('click', function () { if (step > 1) { step -= 1; err(''); paint(); } });
-$('wiz').addEventListener('submit', function (e) { e.preventDefault(); next(); });
-$('done-edit').addEventListener('click', function () { step = 1; $('done').hidden = true; $('wiz').hidden = false; paint(); });
-}
-function err(t) { $('wiz-err').textContent = t; $('wiz-err').hidden = !t; }
-function check() {
-var prop = a.goal === 'prop';
-if (step === 1 && !a.goal) return 'Pick what you are trading for.';
-if (step === 2 && prop) {
-if (!a.firm || a.firm === '__other') return 'Choose your firm, or type its name.';
-if (!a.phase) return 'Pick your phase.';
-if (!a.size || a.size < 1000 || a.size > 10000000) return 'Enter the account size, from $1,000 to $10,000,000.';
-}
-if (step === 2 && !prop && (!a.capital || a.capital < 10)) return 'Enter the capital in US dollars.';
-if (step === 3 && !a.markets.length) return 'Pick at least one market.';
-if (step === 4) {
-readRules();
-var r = a.rules;
-if (r.dailyLossPct != null && (r.dailyLossPct < 0.5 || r.dailyLossPct > 50)) return 'The daily loss limit is 0.5% to 50%.';
-if (r.maxLossPct != null && (r.maxLossPct < 1 || r.maxLossPct > 100)) return 'The max loss limit is 1% to 100%.';
-if (r.dailyLossPct != null && r.maxLossPct != null && r.dailyLossPct > r.maxLossPct) return 'The daily loss limit cannot be larger than the max loss.';
-if (r.targetPct != null && (r.targetPct < 0 || r.targetPct > 200)) return 'The profit target is 0% to 200%.';
-if (r.riskPct != null && (r.riskPct < 0.05 || r.riskPct > 5)) return 'Risk per trade is 0.05% to 5%.';
-}
-return '';
-}
-function next() {
-var e = check();
-err(e);
-if (e) return;
-if (step < 5) { step += 1; paint(); window.scrollTo({ top: $('acct-in').offsetTop - 80, behavior: 'smooth' }); return; }
-save();
-}
-function save() {
-var prop = a.goal === 'prop';
-var body = {
-step: 5, goal: a.goal,
-firm: prop ? a.firm : null, phase: prop ? a.phase : null, size: prop ? a.size : null,
-capital: prop ? null : a.capital, failedCount: prop ? a.failed : 0,
-platform: a.platform, markets: a.markets, regions: a.regions, session: a.session, struggle: a.struggle,
-rules: a.rules
-};
-if (applicationId) body.id = applicationId;
-var btn = $('wiz-next');
-btn.disabled = true;
-btn.textContent = 'Saving…';
-FL.api('/api/web/mentor/apply', { method: 'POST', auth: true, body: body }).then(function (out) {
-btn.disabled = false;
-if (out.application) applicationId = out.application.id;
-try { localStorage.removeItem(DRAFT); } catch (e2) { }
-showDone();
-}, function (x) {
-btn.disabled = false;
-paint();
-if (x.status === 401 && x.message !== 'Unauthorized') { FL.auth.signOut(); FL.openSignIn({ next: location.pathname }); return; }
-err(x.code === 'MENTOR_OFF'
-? 'Saving is paused for a moment. Your answers stay in this browser; try again soon.'
-: (x.message || 'We could not save just now.') + ' Your answers stay in this browser; try again in a minute.');
-});
-}
-function showDone() {
-var prop = a.goal === 'prop';
-var r = a.rules || {};
-var rows = [['Goal', LABELS.goal[a.goal] || '—']];
-if (prop) {
-rows.push(['Firm', a.firm], ['Phase', LABELS.phase[a.phase] || '—'], ['Account', a.size ? '$' + Number(a.size).toLocaleString('en-US') : '—']);
-} else {
-rows.push(['Capital', a.capital ? '$' + Number(a.capital).toLocaleString('en-US') : '—']);
-}
-rows.push(['Platform', a.platform || 'Any'], ['Markets', a.markets.map(function (m) { return LABELS.markets[m] || m; }).join(', ') || '—'],
-['Rules', [r.dailyLossPct != null ? r.dailyLossPct + '% daily' : null, r.maxLossPct != null ? r.maxLossPct + '% max' : null, r.riskPct != null ? r.riskPct + '% a trade' : null].filter(Boolean).join(' · ') || '—']);
-$('plan-sum').innerHTML = rows.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + String(x[1]).replace(/</g, '&lt;') + '</b></div>'; }).join('');
-$('wiz').hidden = true;
-$('done').hidden = false;
+go(FL.auth.user());
+FL.auth.onChange(go);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();</script>
@@ -699,7 +199,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           <li><a href="/signals/">Trading signals</a></li>
           <li><a href="/prop-firm-signals/">Prop firm signals</a></li>
           <li><a href="/mentor/">Mentorship</a></li>
-          <li><a href="/account/">My plan</a></li>
+          <li><a href="/app/">Web workspace</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/pricing/">Pricing</a></li>
@@ -831,6 +331,6 @@ setTimeout(showAll, 2500);
 showAll();
 }
 })();</script>
-<script src="/assets/fl.js?v=a2e60a13" defer></script>
+<script src="/assets/fl.js?v=84e4be1d" defer></script>
 </body>
 </html>
