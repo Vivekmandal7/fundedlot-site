@@ -12,7 +12,7 @@
 > never leads to a funded account. FundedLot is not a broker and holds no client money. Signals
 > are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-10):
+Key facts (checked 2026-12-11):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
