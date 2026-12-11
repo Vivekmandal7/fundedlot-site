@@ -6,11 +6,8 @@
 > prices, under the rules prop firms publish (profit target, daily loss limit, trailing drawdown),
 > before they pay a firm for a real attempt. Practice is free. One paid membership, FundedLot
 > Mentorship, adds trading signals sized to the member's own prop firm rules, a 1:1 human mentor
-> and an AI coach. Separately, the website sells the FundedLot Challenge: a paid Two-Step or
-> One-Step evaluation with every rule published before purchase. A trader who passes it and the
-> identity check gets a funded MetaTrader 5 or 4 account and keeps 90% of the profit. Practice
-> never leads to a funded account. FundedLot is not a broker and holds no client money. Signals
-> are educational analysis, not financial advice.
+> and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
+> funded accounts or payouts. Signals are educational analysis, not financial advice.
 
 Key facts (checked 2026-12-11):
 
@@ -21,9 +18,8 @@ Key facts (checked 2026-12-11):
 - Free: the practice account on virtual funds, live prices and charts in the app and the web terminal, lessons, the public signal record, and the first full evaluation in the app. No card and no trial that expires.
 - Membership (FundedLot Mentorship): live signals with an entry, a stop loss and three targets; the lot size worked out for the member's account and rules; 1:1 mentor chat and a monthly review; the AI coach and the full Mistake Lab; no ads.
 - Price: $8.99 a month or $49.99 a year on the website (card, Apple Pay or Google Pay through Whop); in the app the App Store or Google Play sets the price in the buyer's currency. Monthly or yearly, cancel any time.
-- FundedLot Challenge: a paid evaluation sold on the website only (never in the app), Two-Step or One-Step, from $35; Sales open soon. The 14-day free trial is open now. Prices, rules and payouts are below and at https://www.fundedlot.com/challenge/.
 - Signals: the FundedLot desk posts each one by hand at the live price, live prices decide the result, and every closed signal stays on a public record, losses included.
-- What it is not: not a broker, no deposits, no investment advice. Practice in the app and the web terminal is on virtual funds and never leads to a funded account or a payout; only a passed FundedLot Challenge does. Not affiliated with any other prop firm.
+- What it is not: not a broker, not a prop firm, no deposits, no real-money trading, no funded accounts, no payouts, no investment advice. Not affiliated with any prop firm.
 - Languages: the app is available in 16 languages, including Arabic, Hindi, Spanish, Portuguese, Indonesian, Japanese and Chinese.
 - Apps: [App Store](https://apps.apple.com/us/app/fundedlot-prop-firm-practice/id6806785387), [Google Play](https://play.google.com/store/apps/details?id=com.myindianow.fundedlot). Contact: support@fundedlot.com
 
@@ -34,42 +30,8 @@ Key facts (checked 2026-12-11):
 - Finding out which trading habit keeps failing an evaluation: every mistake is detected and priced.
 
 ## When it does not
-- Someone wants trading capital without passing an evaluation: the only route to a funded account here is the FundedLot Challenge.
-- Someone in a country where the challenge is not sold (India among them) wants to buy one.
-- Someone wants a broker, copy trading or automated execution.
-
-## FundedLot Challenge
-
-The FundedLot Challenge is a paid trading evaluation sold only on fundedlot.com; the app never sells it. A trader buys a Two-Step or One-Step challenge ($5,000 to $100,000), trades it in the FundedLot web terminal under the rules below, and after passing, an identity check and a review gets a funded MetaTrader 5 or 4 account, keeps 90% of the profit and can ask for a payout 14 days after the account is sent, then every 14 days (minimum $50; bank transfer, crypto or PayPal). Every rule is published before purchase and judged by code; a pass is refused only by naming a published rule with a reason. A challenge can be refunded in full until its first trade. Buyers must be 18 or older; the challenge is not sold in India, Cuba, Iran, North Korea and Syria. Sales are not open yet; a free 14-day trial ($10,000, Two-Step Phase 1 rules, no funded account at the end) and a waitlist are open. The pass rate is published once 30 challenges have ended; there is none yet.
-
-| Account | Two-Step | One-Step |
-|---|---|---|
-| $5,000 | $35 | $45 |
-| $10,000 | $59 | $75 |
-| $20,000 | $109 | $139 |
-| $50,000 | $229 | $289 |
-| $100,000 | $449 | $529 |
-
-### The rules, word for word (version 1)
-
-- **Profit target** (Two-Step, One-Step): Pass a phase by reaching its profit target in closed profit: 8% in Two-Step Phase 1, 5% in Phase 2, 10% in One-Step. Open trades do not count until they are closed.
-- **Daily loss limit** (Two-Step, One-Step): Your equity, open trades included, may not fall more than the daily limit below where it stood at the start of the day (00:00 UTC). The limit is a share of your starting balance: 5% in Two-Step, 3% in One-Step ($500 and $300 on a $10,000 account). Touching it ends the phase at once.
-- **Maximum loss** (Two-Step, One-Step): Your equity may never fall more than the maximum loss below your starting balance: 10% in Two-Step, 6% in One-Step ($1,000 and $600 on a $10,000 account). The floor does not move up with profit. Touching it ends the phase at once.
-- **Minimum trading days** (Two-Step, One-Step): Trade on at least 4 different days (UTC) in each phase. A day counts when it has a trade held for at least 60 seconds. Hitting the target sooner waits for the fourth day.
-- **Stop-loss on every order** (Two-Step, One-Step): Every order needs a stop-loss when you place it, and at that stop the trade may lose at most 2% of your equity. The terminal refuses an order that breaks this, so it can never fail you by surprise.
-- **High-impact news** (Two-Step, One-Step, Funded account): Profit from a trade opened or closed within 2 minutes of a high-impact news release on one of its currencies does not count toward the target. Losses always count. The terminal warns you before you trade inside the window.
-- **No weekend holding** (Two-Step, One-Step, Funded account): Close every position before its market closes for the weekend (Friday, 17:00 New York time for forex, metals and indices). A position still open at that close ends the phase. Crypto trades every day and is exempt.
-- **Consistency (One-Step)** (One-Step): When you reach the One-Step target, your best single day may be at most 40% of your total profit. If it is more, keep trading until it is under 40%; nothing fails.
-- **Inactivity** (Two-Step, One-Step): A phase with no trade for 30 days in a row closes. Nothing else limits how long you take.
-- **One person, one identity** (Every account): Every account is for one person, trading for themself: no accounts in someone else's name, no sharing your login, and no paying someone else to trade or pass for you. Your name must match on the identity check and on every payout.
-- **No copy or group trading** (Every account): You may not copy another person's trades or trade in a group that places the same trades across several people's accounts. Following FundedLot's own published desk signals is allowed.
-- **No hedging across accounts** (Every account): You may not hold opposite positions on the same market across two accounts, yours or anyone else's, here or at another firm, to make one of them pass.
-- **No arbitrage or high-frequency tricks** (Every account): Not allowed: latency or tick arbitrage (trading on a delayed or faster price feed), trading on a clearly wrong price, high-frequency trading or order spam, and tick scalping where most of the profit comes from trades held under 60 seconds.
-- **No martingale or grid** (Every account): You may not double up after losses (martingale) or stack an ever-growing grid of positions against the trend to average down.
-- **Price errors** (Every account): Orders and manual closes fill only on a live price: when the price feed is a few seconds behind, the terminal waits for the next live price. If a trade is filled on a price that was clearly wrong (a feed error), it is removed, whether it won or lost.
-- **Identity check** (Every account): Before the funded account is sent you verify your identity: an ID document and a selfie. You must be 18 or older, and the name must match your payouts. People in countries where we cannot sell (India among them) cannot buy a challenge.
-- **Payment** (Every account): A challenge starts once the payment is confirmed. A reversed or disputed payment ends the challenge and any funded account that came from it.
-- **Funded account rules** (Funded account): The funded MetaTrader account keeps the daily and maximum loss limits of your challenge and the news, weekend and prohibited-practice rules. You keep 90% of the profit. Ask for your first payout 14 days after the account is sent, then every 14 days (minimum $50), by bank transfer, crypto or PayPal.
+- Someone wants a funded account, trading capital or payouts: FundedLot sells none of these.
+- Someone wants a broker, real-money trading, copy trading or automated execution.
 
 ## Questions and answers
 
@@ -79,7 +41,7 @@ The FundedLot Challenge is a paid trading evaluation sold only on fundedlot.com;
 A prop firm challenge practice platform, in your browser and on iPhone and Android. It's a realistic trading simulator that enforces real evaluation rules — profit targets, daily loss limits, drawdown, minimum trading days — on virtual funds at live prices, and coaches you by detecting every trading mistake and pricing it in dollars. You rehearse the challenge before paying a firm for a real attempt.
 
 **Is FundedLot a prop firm or broker?**
-Not a broker. Practice runs on virtual funds: we don't take deposits, route orders or offer real-money trading, and a practice pass never pays out — the training ground, not the exam. Separately, FundedLot runs its own paid evaluation on this website, the FundedLot Challenge: pass it and you trade a funded MetaTrader 5 or 4 account and keep 90% of the profit. Every rule is published before you pay.
+Neither. We don't take deposits, route orders, offer real-money trading, sell funded accounts, or pay out profits. FundedLot is an educational simulator — the training ground, not the exam.
 
 **Will passing a FundedLot evaluation get me funded somewhere?**
 No. Passing earns a simulated funded stage inside the app and a shareable graduate certificate — recognition of practice, clearly labelled as simulation. No firm is obligated to honour it, and we promise no financial outcome. The real payoff is walking into a paid evaluation with the rules already boring to you.
@@ -138,53 +100,12 @@ Cancel any time: an app membership in your App Store or Google Play subscription
 No trial. The free tier stays free for good, the public record shows how the signals did before you pay, and the money-back guarantee covers the membership.
 
 **Am I buying a funded account?**
-Not with the membership. FundedLot Mentorship sells educational signals, mentorship and tools: it is never a deposit or trading capital, and practice challenges use virtual funds. A funded account comes only from passing the FundedLot Challenge, a separate evaluation sold on this website with its own price, rules and terms. FundedLot is not a broker and holds no money for you.
-
-### From https://www.fundedlot.com/challenge/
-
-**What is the FundedLot Challenge?**
-A paid evaluation of your trading, sold on this website. You trade an evaluation account in the FundedLot web terminal under rules published in full before you pay: Two-Step (8%, then 5%) or One-Step (one 10% target), on $5,000 to $100,000. Pass, clear the identity check and the review, and you trade a funded MetaTrader 5 or 4 account and keep 90% of the profit.
-
-**How much does it cost?**
-One fee per challenge, paid once. Two-Step: $35 ($5K), $59 ($10K), $109 ($20K), $229 ($50K) and $449 ($100K). One-Step: $45 ($5K), $75 ($10K), $139 ($20K), $289 ($50K) and $529 ($100K). There is no monthly fee.
-
-**What happens when I pass?**
-After the last phase you verify your identity and we review the pass against the published rules. Then we send a funded MetaTrader 5 or 4 account. It keeps your challenge’s daily and maximum loss limits and the news, weekend and prohibited-practice rules, and you keep 90% of its profit.
-
-**How and when are payouts paid?**
-Ask for your first payout 14 days after the funded account is sent, then every 14 days. You keep 90% of the profit, and the smallest payout is $50. We pay by bank transfer, crypto (USDT, USDC, BTC or ETH) or PayPal, to an account in your own name. How payouts work.
-
-**Is there a time limit?**
-No. A phase closes only if you go 30 days in a row without a trade. Reaching the target before your 4th trading day simply waits for the 4th day.
-
-**Can I trade the news or hold over the weekend?**
-You can trade at any time, but profit from a trade opened or closed within 2 minutes of a high-impact news release on one of its currencies does not count toward the target; losses always count. Every position must be closed before its market closes for the weekend (Friday, 17:00 New York time for forex, metals and indices). Crypto is exempt.
-
-**Can I use FundedLot signals during a challenge?**
-Yes. Following FundedLot’s own published desk signals is allowed. Copying another person’s trades, or trading the same trades in a group across several people’s accounts, is not.
-
-**Who can buy a challenge?**
-Anyone 18 or older, trading for themself, who passes the identity check and does not live where we cannot sell. We cannot sell in India, Cuba, Iran, North Korea and Syria. The free trial is open in every country.
-
-**Can I get a refund?**
-Yes, in full, until you place your first trade in the challenge: write to support@fundedlot.com. After your first trade the fee is not refundable. An order you have not paid for expires on its own.
-
-**Why would a pass be refused?**
-Only for breaking a published rule. A refusal names the rule and gives a reason you will see. The checks that flag unusual trading never fail anyone by themselves.
-
-**What is the free trial?**
-14 days on a $10,000 account under the Two-Step Phase 1 rules: a $800 target, a $500 daily loss limit and a $1,000 maximum loss. It is free and ends without a funded account: it shows you whether the rules suit you before you pay. You can start one every 30 days.
-
-**What is the pass rate?**
-We will publish the real pass rate here once 30 challenges have ended, counted from every challenge, passes and fails. Until then there is no honest number to show, so we show none.
-
-**Do the rules change after I buy?**
-Not for you. Every challenge keeps the rules it was bought with. If we change a rule, only challenges bought after the change use it.
+No. FundedLot sells educational signals, mentorship and tools. It is not a broker or a prop firm, holds no money for you and offers no funded accounts or payouts. Practice challenges in the app use virtual funds.
 
 ### From https://www.fundedlot.com/
 
 **Is FundedLot a prop firm?**
-Partly. The app, the practice challenges and the signals are tools: practice runs on virtual funds and never pays out, and we are not a broker. Separately, FundedLot runs its own paid evaluation on this website, the FundedLot Challenge: pass it and you trade a funded MetaTrader 5 or 4 account and keep 90% of the profit, paid every 14 days. Every rule is published before you pay.
+No. FundedLot is an educational trading simulator. Practice runs on virtual funds: we are not a broker, we don't offer real-money trading, and we don't sell funded accounts or pay out profits. We let you rehearse the rules prop firms use, so a real attempt isn't your first attempt.
 
 **Is the membership a deposit?**
 No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a mentor. It never becomes trading capital, and nothing you pay is traded.
@@ -192,8 +113,8 @@ No. FundedLot Mentorship is a subscription for signals, sizing, the coach and a 
 **Are the prices and rules realistic?**
 Prices are live market quotes across forex, metals, indices and crypto. When a feed is delayed or a market is closed, the app and the web terminal say so instead of guessing. Rules are checked the way evaluations check them: daily loss against equity including open positions, drawdown as it moves.
 
-**Will passing a practice challenge get me a funded account?**
-No, and be wary of anyone who promises funding for practice. A practice pass earns a simulated funded stage and a certificate, never a payout. Its value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns. The one route to a funded account here is the FundedLot Challenge, a separate paid evaluation.
+**Will passing a FundedLot challenge get me a funded account?**
+No, and be wary of anyone who promises that. Passing on FundedLot earns a simulated funded stage and a certificate. The value is arriving at a paid evaluation already knowing the rules, your risk numbers and your failure patterns.
 
 **Where does it run?**
 On iPhone and Android, and in your browser at fundedlot.com/app. One account works in all three: the same practice balance, plan and membership. Get the app on the App Store or Google Play.
@@ -215,13 +136,16 @@ In two layers. The live evaluation enforces the profit target, daily loss limit,
 **Will passing in a simulator guarantee I pass a real challenge?**
 No, and distrust anyone who says otherwise. What it changes is the failure modes: rule breaches from sizing errors, revenge trades and limit misunderstandings are rehearsable, and those are what end most first attempts. The market risk is still yours.
 
+**How much does it cost?**
+FundedLot is free to start — full simulator, real prices, and your first complete evaluation included, no card required. FundedLot Mentorship adds unlimited runs, live signals sized to your rules, a 1:1 mentor and the AI coach.
+
 ### From https://www.fundedlot.com/free-prop-firm-practice/
 
 **Is prop firm practice on FundedLot really free?**
 Yes. The simulator, real market prices, all instruments and one full evaluation cost $0, with no card required. The free tier is ad-supported; paid tiers remove ads and add unlimited evaluations and deeper analysis.
 
 **Why is it free — what do you get out of it?**
-The honest answer: ads on the free tier, and a share of users upgrading to FundedLot Mentorship for unlimited runs, full analysis, signals and a mentor. On this website we also sell the FundedLot Challenge, a paid evaluation with published rules. We never sell promises: nobody can guarantee a pass.
+The honest answer: ads on the free tier, and a share of users who want unlimited runs and full analysis upgrading to packs or Pro. We sell practice depth. We never sell funded accounts, signals, or promises.
 
 **Can I practise a specific firm's challenge for free?**
 Yes — rule profiles are editable on every tier. Copy the target, daily loss, drawdown style and minimum days from the firm's published rules and run your free evaluation on those exact settings.
@@ -289,9 +213,6 @@ No. Every signal and update reaches the app with a notification, and your browse
 **Can I fill my plan on the website?**
 Yes. Sign in on fundedlot.com with the email you use in the app and open My plan in your dashboard. The web and the app read the same plan: change it in either, any time.
 
-**Can I use the signals in the FundedLot Challenge?**
-Yes. The published rules allow following FundedLot's own desk signals, so members may trade them in the FundedLot Challenge, our paid evaluation sold on this website. The challenge is bought separately and judged by the same rules for everyone: the membership does not pay for it or promise a pass.
-
 ### From https://www.fundedlot.com/brand/
 
 **Is it "FundedLot" or "Funded Lot"?**
@@ -301,175 +222,7 @@ One word: FundedLot. "Funded Lot," "Fundedlot" and "funded lot app" all refer to
 Yes — editorial use in reviews, articles and videos is welcome, unmodified and with the app clearly identified as an educational simulator. For anything beyond editorial use, ask first via the press kit contact.
 
 **What may I not do with the brand?**
-Don't imply we're a broker, that practice in FundedLot leads to a funded account or a payout, or that anyone can promise a pass of the FundedLot Challenge; don't use the brand to promote signals or "guaranteed pass" services; don't recolor the mark or set the wordmark in another typeface.
-
-### From https://www.fundedlot.com/challenge/100k/
-
-**How much is the $100K challenge?**
-$449 for Two-Step and $529 for One-Step, paid once. Both start you on a $100,000 account.
-
-**How much profit do I need to pass the $100K challenge?**
-Two-Step: $8,000 (8%) in Phase 1, then $5,000 (5%) in Phase 2. One-Step: $10,000 (10%) in one phase, with your best day at most 40% of the total. Profit counts once trades are closed, over at least 4 trading days.
-
-**What is the daily loss limit on a $100K account?**
-$5,000 in Two-Step and $3,000 in One-Step. Your equity, open trades included, may not fall more than that below where it stood at 00:00 UTC.
-
-**What is the maximum loss on a $100K account?**
-$10,000 in Two-Step and $6,000 in One-Step: your equity may never fall below $90,000 or $94,000. That floor does not move up with profit.
-
-**How big can one trade be on a $100K account?**
-Every order needs a stop-loss, and at that stop it may lose at most 2% of your equity: $2,000 at the start. With a 20-pip stop on EUR/USD that is about 10.00 lots.
-
-**What could a payout look like on $100K?**
-An example, not a forecast: if a $100,000 funded account is $3,000 up when you ask, your payout is $2,700 (90%) and FundedLot keeps $300. The smallest payout is $50.
-
-### From https://www.fundedlot.com/challenge/10k/
-
-**How much is the $10K challenge?**
-$59 for Two-Step and $75 for One-Step, paid once. Both start you on a $10,000 account.
-
-**How much profit do I need to pass the $10K challenge?**
-Two-Step: $800 (8%) in Phase 1, then $500 (5%) in Phase 2. One-Step: $1,000 (10%) in one phase, with your best day at most 40% of the total. Profit counts once trades are closed, over at least 4 trading days.
-
-**What is the daily loss limit on a $10K account?**
-$500 in Two-Step and $300 in One-Step. Your equity, open trades included, may not fall more than that below where it stood at 00:00 UTC.
-
-**What is the maximum loss on a $10K account?**
-$1,000 in Two-Step and $600 in One-Step: your equity may never fall below $9,000 or $9,400. That floor does not move up with profit.
-
-**How big can one trade be on a $10K account?**
-Every order needs a stop-loss, and at that stop it may lose at most 2% of your equity: $200 at the start. With a 20-pip stop on EUR/USD that is about 1.00 lots.
-
-**What could a payout look like on $10K?**
-An example, not a forecast: if a $10,000 funded account is $300 up when you ask, your payout is $270 (90%) and FundedLot keeps $30. The smallest payout is $50.
-
-### From https://www.fundedlot.com/challenge/20k/
-
-**How much is the $20K challenge?**
-$109 for Two-Step and $139 for One-Step, paid once. Both start you on a $20,000 account.
-
-**How much profit do I need to pass the $20K challenge?**
-Two-Step: $1,600 (8%) in Phase 1, then $1,000 (5%) in Phase 2. One-Step: $2,000 (10%) in one phase, with your best day at most 40% of the total. Profit counts once trades are closed, over at least 4 trading days.
-
-**What is the daily loss limit on a $20K account?**
-$1,000 in Two-Step and $600 in One-Step. Your equity, open trades included, may not fall more than that below where it stood at 00:00 UTC.
-
-**What is the maximum loss on a $20K account?**
-$2,000 in Two-Step and $1,200 in One-Step: your equity may never fall below $18,000 or $18,800. That floor does not move up with profit.
-
-**How big can one trade be on a $20K account?**
-Every order needs a stop-loss, and at that stop it may lose at most 2% of your equity: $400 at the start. With a 20-pip stop on EUR/USD that is about 2.00 lots.
-
-**What could a payout look like on $20K?**
-An example, not a forecast: if a $20,000 funded account is $600 up when you ask, your payout is $540 (90%) and FundedLot keeps $60. The smallest payout is $50.
-
-### From https://www.fundedlot.com/challenge/50k/
-
-**How much is the $50K challenge?**
-$229 for Two-Step and $289 for One-Step, paid once. Both start you on a $50,000 account.
-
-**How much profit do I need to pass the $50K challenge?**
-Two-Step: $4,000 (8%) in Phase 1, then $2,500 (5%) in Phase 2. One-Step: $5,000 (10%) in one phase, with your best day at most 40% of the total. Profit counts once trades are closed, over at least 4 trading days.
-
-**What is the daily loss limit on a $50K account?**
-$2,500 in Two-Step and $1,500 in One-Step. Your equity, open trades included, may not fall more than that below where it stood at 00:00 UTC.
-
-**What is the maximum loss on a $50K account?**
-$5,000 in Two-Step and $3,000 in One-Step: your equity may never fall below $45,000 or $47,000. That floor does not move up with profit.
-
-**How big can one trade be on a $50K account?**
-Every order needs a stop-loss, and at that stop it may lose at most 2% of your equity: $1,000 at the start. With a 20-pip stop on EUR/USD that is about 5.00 lots.
-
-**What could a payout look like on $50K?**
-An example, not a forecast: if a $50,000 funded account is $1,500 up when you ask, your payout is $1,350 (90%) and FundedLot keeps $150. The smallest payout is $50.
-
-### From https://www.fundedlot.com/challenge/5k/
-
-**How much is the $5K challenge?**
-$35 for Two-Step and $45 for One-Step, paid once. Both start you on a $5,000 account.
-
-**How much profit do I need to pass the $5K challenge?**
-Two-Step: $400 (8%) in Phase 1, then $250 (5%) in Phase 2. One-Step: $500 (10%) in one phase, with your best day at most 40% of the total. Profit counts once trades are closed, over at least 4 trading days.
-
-**What is the daily loss limit on a $5K account?**
-$250 in Two-Step and $150 in One-Step. Your equity, open trades included, may not fall more than that below where it stood at 00:00 UTC.
-
-**What is the maximum loss on a $5K account?**
-$500 in Two-Step and $300 in One-Step: your equity may never fall below $4,500 or $4,700. That floor does not move up with profit.
-
-**How big can one trade be on a $5K account?**
-Every order needs a stop-loss, and at that stop it may lose at most 2% of your equity: $100 at the start. With a 20-pip stop on EUR/USD that is about 0.50 lots.
-
-**What could a payout look like on $5K?**
-An example, not a forecast: if a $5,000 funded account is $150 up when you ask, your payout is $135 (90%) and FundedLot keeps $15. The smallest payout is $50.
-
-### From https://www.fundedlot.com/challenge/one-step/
-
-**How does the One-Step Challenge work?**
-You reach 10% in closed profit on at least 4 trading days, without touching the 3% daily loss limit or the 6% maximum loss, with your best day at most 40% of the profit. Then the identity check, our review and a funded MetaTrader 5 or 4 account where you keep 90% of the profit.
-
-**What are the One-Step loss limits?**
-3% of the starting balance in one day, measured on equity, open trades included, from where the day began at 00:00 UTC; and 6% overall, measured from the starting balance. The overall floor never moves up with profit. Touching either ends the phase at once.
-
-**How does the consistency rule work?**
-When you reach the 10% target, your best single day may be at most 40% of your total profit. If it is more, keep trading until it is; nothing fails. On $10,000, a best day of $600 needs a total of at least $1,500.
-
-**Should I pick One-Step or Two-Step?**
-One-Step is faster: one phase, then review. It asks for more in one go (10%), with tighter limits (3% daily, 6% overall) and the best-day rule, and costs more. Two-Step gives 5% and 10% of room, with 8% then 5% to reach.
-
-**How much is the One-Step Challenge?**
-$45 for $5,000, $75 for $10,000, $139 for $20,000, $289 for $50,000 and $529 for $100,000, paid once.
-
-### From https://www.fundedlot.com/challenge/payouts/
-
-**When can I ask for my first payout?**
-14 days after your funded account is sent. After that you can ask every 14 days.
-
-**How much of the profit do I keep?**
-90%. FundedLot keeps 10%.
-
-**How are payouts paid?**
-By bank transfer, crypto (USDT, USDC, BTC or ETH, on the network you choose) or PayPal, to an account in your own name. Your payout details are stored encrypted.
-
-**Is there a minimum payout?**
-Yes: $50. A smaller amount waits for your next request.
-
-**Why would a payout be refused or changed?**
-Only with a written reason you will see in your dashboard: for example, a trade that broke a published rule, or a profit figure that does not match the account.
-
-**Do I need to verify my identity?**
-Yes, before the funded account is sent: an ID document and a selfie. You must be 18 or older, and every payout goes to an account in the name you verified.
-
-### From https://www.fundedlot.com/challenge/rules/
-
-**Are these all the rules?**
-Yes. These 18 rules are every rule a FundedLot Challenge is judged by. Nothing appears only after the fact: if it is not on this page, it is not a rule.
-
-**What happens if I break a rule?**
-A rule marked “Ends the phase” ends it the moment it is broken, and your dashboard shows which rule, with the numbers. Rules marked “Checked in review” are read at the review; a refusal names the rule and gives a reason you will see.
-
-**Why did the terminal say it is waiting for a live price?**
-Challenge orders fill only on live prices, so nobody can trade on a price that is seconds old. It clears on the next price, usually within a second or two.
-
-**Can a rule change after I buy?**
-Not for your challenge. Every challenge keeps the rules it was bought with (these are version 1). A change applies only to challenges bought after it.
-
-### From https://www.fundedlot.com/challenge/two-step/
-
-**How does the Two-Step Challenge work?**
-In Phase 1 you reach 8% in closed profit on at least 4 trading days without touching the 5% daily loss limit or the 10% maximum loss. Phase 2 opens at once: reach 5% under the same limits. Then the identity check, our review and a funded MetaTrader 5 or 4 account where you keep 90% of the profit.
-
-**What are the Two-Step loss limits?**
-5% of the starting balance in one day, measured on equity, open trades included, from where the day began at 00:00 UTC; and 10% overall, measured from the starting balance. The overall floor never moves up with profit. Touching either ends the phase at once.
-
-**Is there a time limit or a consistency rule?**
-Neither. A phase closes only after 30 days in a row without a trade, and Two-Step has no rule about your best day.
-
-**Should I pick Two-Step or One-Step?**
-Two-Step gives you more room (5% daily, 10% overall) and smaller targets, over two phases, and costs less at every size. One-Step is a single phase with a 10% target, tighter limits (3% and 6%) and a 40% best-day rule.
-
-**How much is the Two-Step Challenge?**
-$35 for $5,000, $59 for $10,000, $109 for $20,000, $229 for $50,000 and $449 for $100,000, paid once.
+Don't imply we're a prop firm, broker, or that we offer funded accounts or payouts; don't use the brand to promote signals or "guaranteed pass" services; don't recolor the mark or set the wordmark in another typeface.
 
 ### From https://www.fundedlot.com/compare/broker-demo/
 
@@ -581,9 +334,6 @@ Live trading practice needs a connection for real market prices. Reports, lesson
 - [Funded account](https://www.fundedlot.com/glossary/funded-account/): A trading account a prop firm gives a trader who passed its evaluation, traded under the firm's loss limits, with profits split between trader and firm.
 - [Hedging](https://www.fundedlot.com/glossary/hedging/): Opening a position that offsets the risk of another — such as shorting an instrument you are long — freezing the combined P&L.
 - [High-frequency trading](https://www.fundedlot.com/glossary/high-frequency-trading/): Algorithmic trading that submits large numbers of orders in milliseconds; prop firms ban it as an exploit of simulated pricing.
-- [Inactivity rule](https://www.fundedlot.com/glossary/inactivity-rule/): A rule that closes an evaluation or funded account after a set number of days without a trade; commonly about 30.
-- [KYC (identity check)](https://www.fundedlot.com/glossary/kyc/): Know your customer: the identity check, usually an ID document and a selfie, that a prop firm runs before a funded account or a payout.
-- [Latency arbitrage](https://www.fundedlot.com/glossary/latency-arbitrage/): Profiting from a slow price feed by trading on a faster one; prop firms ban it because the profit comes from the feed, not the trader.
 - [Leverage](https://www.fundedlot.com/glossary/leverage/): Borrowed buying power that lets you control a position larger than your deposit, magnifying both profits and losses.
 - [Limit order](https://www.fundedlot.com/glossary/limit-order/): An order to buy or sell at a specified price or better; it rests until the market reaches that price and never fills at a worse one.
 - [Lot size](https://www.fundedlot.com/glossary/lot-size/): The standardized quantity of one trade. In forex, a standard lot is 100,000 units of the base currency; pip value scales with it.
@@ -591,7 +341,6 @@ Live trading practice needs a connection for real market prices. Reports, lesson
 - [Market order](https://www.fundedlot.com/glossary/market-order/): An order that executes immediately at the best available price; the fill is guaranteed, the exact price is not.
 - [Martingale](https://www.fundedlot.com/glossary/martingale/): A staking method that increases size after each loss so a single win recovers the run; it collides quickly with prop loss limits.
 - [Maximum drawdown](https://www.fundedlot.com/glossary/max-drawdown/): The largest total loss a prop firm account may take from its starting balance (or from its peak, if trailing), commonly 8–10%.
-- [Maximum risk per trade](https://www.fundedlot.com/glossary/max-risk-per-trade/): A cap on how much one trade may lose at its stop-loss, as a percentage of the account; evaluations commonly set 1% to 3%.
 - [Minimum trading days](https://www.fundedlot.com/glossary/minimum-trading-days/): The minimum number of separate days with at least one trade that a prop firm requires before a phase can pass, commonly 3 to 5.
 - [News trading](https://www.fundedlot.com/glossary/news-trading/): Trading around scheduled economic releases; many prop firms restrict it on funded accounts with time windows around high-impact news.
 - [One-percent rule](https://www.fundedlot.com/glossary/one-percent-rule/): A risk guideline: never risk more than 1% of the account on any single trade.
@@ -626,12 +375,10 @@ Live trading practice needs a connection for real market prices. Reports, lesson
 - [Trading sessions](https://www.fundedlot.com/glossary/trading-sessions/): The Sydney, Tokyo, London and New York blocks of the 24-hour market day, each with its own liquidity and spread behavior.
 - [Trailing drawdown](https://www.fundedlot.com/glossary/trailing-drawdown/): A maximum-loss floor that rises with the account's highest equity (or highest close) and never moves down.
 - [Verification phase](https://www.fundedlot.com/glossary/verification-phase/): The second phase of a two-step challenge, with a reduced profit target — commonly 5% — under unchanged loss limits.
-- [Weekend holding](https://www.fundedlot.com/glossary/weekend-holding/): Keeping a position open over the weekend market close; many evaluations forbid it because the Monday open can gap past any stop-loss.
 - [Win rate](https://www.fundedlot.com/glossary/win-rate/): The percentage of trades that close in profit: winners divided by total trades.
 
 ## Guides
 
-- [Prohibited Strategies at Prop Firms, Explained](https://www.fundedlot.com/blog/prop-firm-prohibited-strategies/) (2026-12-11): Martingale, grids, hedging across accounts, latency arbitrage, copy trading and account sharing: what evaluations prohibit, why, and how reviews find it.
 - [Do You Need a Mentor to Pass a Prop Firm Evaluation?](https://www.fundedlot.com/blog/do-you-need-a-mentor-to-pass-a-prop-firm-evaluation/) (2026-10-21): An honest test for paid trading rooms and mentorship: who actually benefits, what a trustworthy room looks like (zones, posted outcomes, a denominator), and the red flags that cost traders their evaluations.
 - [How to Pass a Prop Firm Evaluation: The Plan Most Traders Skip](https://www.fundedlot.com/blog/how-to-pass-a-prop-firm-evaluation/) (2026-10-21): A step-by-step plan for passing a prop firm evaluation: turn the rules into three numbers, size from the daily limit, run one session a day, and know when to get a second pair of eyes.
 - [Phase 2 of a Prop Firm Challenge: Why the Second Step Is Different](https://www.fundedlot.com/blog/prop-firm-phase-2-guide/) (2026-10-21): Phase 2 (verification) has a smaller target, the same loss rules and often no deadline — and a failure rate that surprises traders who sailed through Phase 1. Here is what changes and how to trade it.
