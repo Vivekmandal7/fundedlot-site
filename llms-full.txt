@@ -9,7 +9,7 @@
 > and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
 > funded accounts or payouts. Signals are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-11):
+Key facts (checked 2026-12-16):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
@@ -71,7 +71,7 @@ A demo teaches you a platform. It cannot teach you rules it doesn't have: no dem
 iPhone and Android phones (Android tablets work too), and any current browser at fundedlot.com/app, with nothing to install. One account works on all of them: the same practice balance, plan and membership. The apps are on the App Store and Google Play, and the download page has both.
 
 **Do I need an account?**
-In the app you can practice as a guest. The web terminal needs a free account, and signing in keeps the same practice balance, plan and membership on every device. Deleting it is self-serve — see account deletion.
+Yes. Sign in with the same free account in the app and on the web. Choose cloud practice in the app to see the same trades and balance on both. Local practice has a separate balance. You can delete your account at any time.
 
 **What data do you collect?**
 The short version: your email if you create an account, your practice activity inside the app, purchase records from the stores, and — on the free plan — the advertising identifier Google AdMob uses for the sponsored cards. If the app crashes, an anonymous crash report (the error, the app version, your device model and OS version — no advertising identifier, no trades) goes to Firebase Crashlytics so we can fix it. While Usage sharing is on in Settings, the app also tells our server which screens and actions you use, and our server passes a copy to our analytics provider, Mixpanel, under a random identifier — never your name or e-mail; switch it off and nothing is recorded or sent. No broker credentials, no financial documents, nothing sold to anyone. The long version is the privacy policy.
