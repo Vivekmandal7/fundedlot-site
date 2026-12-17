@@ -9,7 +9,7 @@
 > and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
 > funded accounts or payouts. Signals are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-16):
+Key facts (checked 2026-12-17):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
@@ -49,7 +49,7 @@ Key facts (checked 2026-12-16):
 - [Prop firm challenge simulator](https://www.fundedlot.com/prop-firm-challenge-simulator/)
 - [Free prop firm practice](https://www.fundedlot.com/free-prop-firm-practice/)
 - [Prop trading practice app](https://www.fundedlot.com/prop-trading-practice-app/)
-- [How to crack a funded account](https://www.fundedlot.com/crack-funded-account/): passing a prop firm challenge, step by step
+- [How to get a funded account](https://www.fundedlot.com/crack-funded-account/): passing a prop firm challenge, step by step
 - [Funded trading platform](https://www.fundedlot.com/funded-trading-platform/): the app for prop firm traders
 
 ## Signals

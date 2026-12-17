@@ -9,7 +9,7 @@
 > and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
 > funded accounts or payouts. Signals are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-16):
+Key facts (checked 2026-12-17):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
@@ -259,8 +259,8 @@ Maybe — but paper P&amp;L is the weakest possible evidence, because it was ear
 
 ### From https://www.fundedlot.com/crack-funded-account/
 
-**What does "crack a funded account" mean?**
-Passing a prop firm's evaluation (often two phases) so the firm gives you a funded account to trade under its rules, with a share of the profits. You crack it by hitting the profit target without breaking the daily loss limit, the max drawdown or any other rule.
+**What does it mean to get a funded account?**
+It means passing a prop firm's evaluation (often two phases) so the firm gives you a funded account to trade under its rules, with a share of the profits. You get there by hitting the profit target without breaking the daily loss limit, the max drawdown or any other rule.
 
 **What is the fastest way to pass a prop firm challenge?**
 There is no safe fast way. Most firms give you no time limit or a long one, so the fastest real route is not failing: risk 0.5% to 1% a trade, take only planned setups, and stop for the day after two losses. Rushing with big size is how most attempts end.
@@ -271,7 +271,7 @@ A common rule is one full stop at most a quarter of the daily loss limit. On a 5
 **Can trading signals help me pass?**
 Signals give you structure: where to enter, where you are wrong and where to take profit. They help when they are sized to your firm's rules and you only take the ones that fit your plan. No signal service can promise a pass, and past results never promise future ones.
 
-**Which prop firm is best to crack first?**
+**Which prop firm should I start with?**
 Pick the program whose rules you can actually follow: a static drawdown is easier than a trailing one, no consistency rule is easier than a strict one, and a longer time limit removes pressure. Compare the daily limit, max loss, target and minimum days, then practice those exact numbers.
 
 **Is practicing a prop firm challenge free on FundedLot?**
