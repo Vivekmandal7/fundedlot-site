@@ -27,13 +27,18 @@ var WINDOW = 30, MIN_SAMPLE = 5, DAY_MS = 864e5;
 var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function signals(c) {
 var f = c && Array.isArray(c.feed) ? c.feed : [];
-return f.filter(function (s) { return s && s.id && s.instrument; }).sort(function (a, b) {
+var seen = new Set();
+if (c && Array.isArray(c.monthFeed)) f = f.concat(c.monthFeed);
+return f.filter(function (s) {
+if (!s || !s.id || !s.instrument || seen.has(s.id)) return false;
+seen.add(s.id);
+return !s.removed;
+}).sort(function (a, b) {
 return String(b.postedAt || '').localeCompare(String(a.postedAt || ''));
 });
 }
 function decided(s) { return s.outcome === 'closed' || s.outcome === 'invalidated' || s.outcome === 'hit'; }
 function inCat(s, cat) { return !cat || s.category === cat; }
-function listed(s) { return !s.removed; }
 function resultOf(s) {
 if (s.outcome === 'active') return null;
 if (s.outcome === 'expired') return 'noTrade';
@@ -80,7 +85,7 @@ var g = rec[cat || 'all'] || {};
 return { open: g.open || 0, t: g.d30 || null, since: c.record.since || null, min: c.record.minSample || MIN_SAMPLE };
 }
 var now = Date.now(), from = now - WINDOW * DAY_MS, open = 0, since = null;
-var t = { closed: 0, won: 0, lost: 0, flat: 0, noTrade: 0, removed: 0, verified: 0, winRate: null, net: { pips: 0, points: 0, percent: 0 } };
+var t = { targetSignals: 0, targetsHit: 0, closed: 0, won: 0, lost: 0, flat: 0, noTrade: 0, removed: 0, verified: 0, winRate: null, net: { pips: 0, points: 0, percent: 0 } };
 signals(c).forEach(function (s) {
 if (!inCat(s, cat)) return;
 if (s.postedAt && (!since || s.postedAt < since)) since = s.postedAt;
@@ -90,13 +95,17 @@ if (!res || !(at >= from && at <= now)) return;
 if (res === 'noTrade') { t.noTrade += 1; return; }
 t[res] += 1;
 t.closed += 1;
-if (s.removed) t.removed += 1;
-if (s.tracked) t.verified += 1;
+var hits = num(s.targetsHit);
+if (hits === null) hits = (s.targets || []).filter(function (target) { return target.hitAt; }).length;
+if (hits > 0) t.targetSignals += 1;
+t.targetsHit += hits;
+if (s.addedLater) t.historical = (t.historical || 0) + 1;
+if (s.tracked && !s.addedLater) t.verified += 1;
 var m = s.move;
 if (m && num(m.value) !== null && typeof t.net[m.unit] === 'number') t.net[m.unit] += m.value;
 });
 var dec = t.won + t.lost;
-t.winRate = dec >= MIN_SAMPLE ? t.won / dec : null;
+t.winRate = !t.historical && dec >= MIN_SAMPLE ? t.won / dec : null;
 return { open: open, t: t, since: since, min: MIN_SAMPLE };
 }
 function netParts(net) {
@@ -111,21 +120,29 @@ function netText(p) { return p.u === '%' ? signed(p.v, 2) + '%' : signed(p.v, 1)
 FL.rec = {
 tally: function (c, cat) {
 var g = recordOf(c, cat), t = g.t, where = cat ? ' in this market' : '';
+var live = t && t.published;
+var original = live ? ' Published live in the app · ' + live.won + ' won, ' + live.lost + ' lost, ' + live.flat + ' flat. ' +
+(live.removed ? live.removed + ' removed from the list but retained in the live figures. ' : '') +
+(num(live.winRate) === null ? 'The live win rate needs ' + g.min + ' wins or losses.' : 'Live win rate ' + Math.round(live.winRate * 100) + '%.') : '';
+if (live && !t.closed && !t.noTrade) return '<p class="rec-note">No visible results in the last 30 days' + where + '.' + original + '</p>';
 if (!t || (t.closed === 0 && t.noTrade === 0)) {
 return '<p class="rec-note">' + (g.open
 ? g.open + ' live now' + where + '. Each one goes on the record here once it closes, win or loss.'
-: 'The desk\'s record starts with its first signal' + where + '. Every one stays on it, win or loss, decided by live prices.') + '</p>';
+: 'No signals closed' + where + ' in the last 30 days.') + '</p>';
 }
 var parts = netParts(t.net), main = parts[0], rate = num(t.winRate);
 var how = t.verified === t.closed ? 'each decided by live prices' : t.verified + ' of ' + t.closed + ' decided by live prices, the rest marked by the desk';
 return '<div class="rec-tally">' +
-'<div class="rt"><b>' + (rate === null ? '—' : Math.round(rate * 100) + '%') + '</b><span>' + (rate === null ? 'win rate, shown from ' + g.min + ' closed' : 'win rate') + '</span></div>' +
+'<div class="rt"><b>' + (num(t.targetSignals) === null ? '—' : t.targetSignals) + '</b><span>reached a target</span></div>' +
 '<div class="rt"><b>' + t.won + '</b><span>won</span></div>' +
 '<div class="rt"><b>' + t.lost + '</b><span>lost</span></div>' +
 '<div class="rt ' + (main && main.v > 0 ? 'is-win' : main && main.v < 0 ? 'is-loss' : '') + '"><b>' + (main ? signed(main.v, main.u === '%' ? 2 : 1) + (main.u === '%' ? '%' : '') : '0') +
 '</b><span>' + (main && main.u !== '%' ? main.u + ' net' : main ? 'net' : 'pips net') + '</span></div>' +
-'</div><p class="rec-note">Every FundedLot desk signal' + where + ' that closed in the last ' + WINDOW + ' days, ' + how +
-(g.open ? '; ' + g.open + ' live now' : '') + '.' +
+'</div><p class="rec-note">Last ' + WINDOW + ' days' + where + ' · ' + t.closed + ' closed · ' +
+(num(t.targetsHit) === null ? '' : t.targetsHit + ' individual targets hit · ') + how + '.' +
+(t.historical ? ' Includes ' + t.historical + ' historical entries added later.' : '') +
+(g.open ? ' ' + g.open + ' live now.' : '') + original +
+(rate !== null && !live ? ' Live win rate ' + Math.round(rate * 100) + '%.' : '') +
 (parts.length > 1 ? ' Net: ' + parts.map(netText).join(' · ') + '.' : '') +
 (t.flat ? ' ' + t.flat + ' closed at entry.' : '') +
 (t.noTrade === 1 ? ' 1 never reached its entry, so it counts for nothing.' : t.noTrade ? ' ' + t.noTrade + ' never reached the entry, so they count for nothing.' : '') +
@@ -133,19 +150,22 @@ return '<div class="rec-tally">' +
 ' Past results never promise future ones.</p>';
 },
 tape: function (c) {
-var items = signals(c).filter(function (s) { return decided(s) && listed(s); }).slice(0, 12).map(function (s) {
+var items = signals(c).filter(function (s) { return decided(s); }).slice(0, 12).map(function (s) {
 var o = outcome(s), res = resultOf(s);
 return '<span class="tick"><span class="s">' + esc(market(s.instrument)) + '</span><span class="p">' +
 (s.side === 'short' ? 'SELL' : 'BUY') + '</span><span class="' + (res === 'won' ? 'up' : res === 'lost' ? 'dn' : 'p') + '">' +
-esc(o.label) + '</span><span class="p">' + esc(move(s)) + '</span></span>';
+esc(o.label) + (s.addedLater ? ' · Historical' : '') + '</span><span class="p">' + esc(move(s)) + '</span></span>';
 });
 if (!items.length) return '';
 while (items.length < 8) items = items.concat(items);
 var run = items.join('');
 return '<div class="ticker-track">' + run + run + '</div>';
 },
-cards: function (c, cat, n, member) {
-var list = signals(c).filter(function (s) { return inCat(s, cat) && listed(s) && s.outcome !== 'expired'; }).slice(0, n || 6);
+closed: function (c, cat, n) {
+return FL.rec.cards(c, cat, n, false, true);
+},
+cards: function (c, cat, n, member, closedOnly) {
+var list = signals(c).filter(function (s) { return inCat(s, cat) && s.outcome !== 'expired' && (!closedOnly || decided(s)); }).slice(0, n || 6);
 if (!list.length) {
 return '<p class="rec-empty">No signal from the desk' + (cat ? ' in this market' : '') + ' yet. Each one shows here with its entry, stop, targets and result once it closes. Turn on signal alerts in the app to hear the moment one posts.</p>';
 }
@@ -165,8 +185,13 @@ var tps = (s.targets || []).map(function (t, i) {
 return '<div class="' + (t.hitAt ? 'hit' : '') + '"><dt>TP' + (i + 1) + '</dt><dd>' + esc(level(t.price, dp)) + (t.hitAt ? ' <i aria-label="reached">✓</i>' : '') + '</dd></div>';
 }).join('');
 var live = s.outcome === 'active';
+var timeline = live ? '' : (s.targets || []).map(function (t, i) {
+return t.hitAt ? 'TP' + (i + 1) + ' · ' + esc(when(t.hitAt)) : '';
+}).filter(Boolean).concat(s.outcomeAt ? ['Closed · ' + esc(when(s.outcomeAt))] : []).join('<br>');
 return '<article class="sig-card" data-cat="' + esc(s.category) + '">' + head +
 '<dl class="lv"><div><dt>Entry</dt><dd>' + esc(level(s.entry, dp)) + '</dd></div><div class="stop' + (s.outcome === 'invalidated' ? ' hit' : '') + '"><dt>Stop</dt><dd>' + esc(level(s.stop, dp)) + '</dd></div>' + tps + '</dl>' +
+(timeline ? '<div class="sig-times">' + timeline + '</div>' : '') +
+(s.addedLater ? '<div class="sig-times">Historical' + (s.addedAt ? ' · added ' + esc(day(s.addedAt)) : '') + '</div>' : '') +
 '<footer><span class="oc ' + o.tone + '">' + esc(o.label) + (s.free && live ? ' · Free' : '') + (s.edited ? ' · Edited' : '') +
 '</span><span class="mv">' + esc(live ? moveOf(s.bestMove) : move(s)) + '</span></footer></article>';
 }).join('');
@@ -180,13 +205,13 @@ return on
 since: function (c) { var g = recordOf(c, ''); return g.since ? 'since ' + day(g.since) : ''; },
 replay: function (c) {
 var list = signals(c).filter(function (s) {
-return decided(s) && listed(s) && num(s.entry) !== null && num(s.stop) !== null && s.outcomeAt;
+return decided(s) && num(s.entry) !== null && num(s.stop) !== null && s.outcomeAt;
 }).slice(0, 12).map(function (s) {
 return {
 id: s.id, instrument: s.instrument, name: market(s.instrument), category: s.category, side: s.side, dp: dpOf(s),
 entry: s.entry, stop: s.stop, exit: exitOf(s), outcome: s.outcome, r: num(s.outcomeR),
 targets: (s.targets || []).map(function (t) { return { price: t.price, at: t.hitAt || null }; }),
-from: s.filledAt || s.postedAt, to: s.outcomeAt, when: when(s.postedAt), move: move(s),
+from: s.filledAt || s.postedAt, to: s.outcomeAt, when: when(s.postedAt) + (s.addedLater ? ' · Historical' : ''), move: move(s),
 };
 });
 return JSON.stringify(list).replace(/</g, '\\u003c');
@@ -194,7 +219,7 @@ return JSON.stringify(list).replace(/</g, '\\u003c');
 levels: function (c) {
 var out = {};
 signals(c).forEach(function (s) {
-if (!decided(s) || !listed(s) || out[s.category] || num(s.entry) === null || num(s.stop) === null) return;
+if (!decided(s) || out[s.category] || num(s.entry) === null || num(s.stop) === null) return;
 out[s.category] = {
 instrument: s.instrument, name: market(s.instrument), side: s.side, entry: s.entry, stop: s.stop,
 targets: (s.targets || []).map(function (t) { return t.price; }), postedAt: s.postedAt, when: when(s.postedAt),
@@ -468,19 +493,29 @@ throw e;
 return opts.auth ? FL.auth.token().then(go) : go(null);
 };
 FL.catalog = function () {
-if (!FL._catalog) FL._catalog = FL.api('/api/web/mentor/catalog').catch(function () { return null; });
+if (!FL._catalog || Date.now() - FL._catalogAt >= 60000) {
+FL._catalogAt = Date.now();
+FL._catalog = FL.api('/api/web/mentor/catalog').catch(function () { return null; });
+}
 return FL._catalog;
 };
 function refreshRecord() {
 var slots = document.querySelectorAll('[data-rec]');
 if (!slots.length) return;
-FL.catalog().then(function (c) {
-if (!c) return;
+var request = FL.catalog();
+request.then(function (c) {
+if (!c || FL._catalog !== request) return;
 slots.forEach(function (el) {
 var fn = FL.rec[el.getAttribute('data-rec')];
 if (!fn) return;
 var out = fn(c, el.getAttribute('data-cat') || '', parseInt(el.getAttribute('data-n') || '6', 10));
-el.innerHTML = out;
+if (el._lastRecord === out) return;
+el._lastRecord = out;
+if (el.tagName === 'SCRIPT') {
+if (el.textContent === out) return;
+el.textContent = out;
+if (el.hasAttribute('data-rec') && el.getAttribute('data-rec') === 'replay') replay(el.parentNode);
+} else el.innerHTML = out;
 if (el.hasAttribute('data-hide-empty')) el.hidden = !out;
 });
 document.dispatchEvent(new CustomEvent('fl:catalog', { detail: c }));
@@ -720,6 +755,8 @@ return { pts: pts, way: way, t0: t0, t1: t1, exit: exit, dir: dir };
 }
 function replay(root) {
 var dataEl = root.querySelector('script[type="application/json"]');
+if (root.stopReplay) root.stopReplay();
+root.replaceChildren(dataEl);
 var list = [];
 try { list = JSON.parse(dataEl.textContent || '[]'); } catch (e) { list = []; }
 if (!list.length) {
@@ -727,6 +764,14 @@ var sec = root.closest('section');
 (sec || root).hidden = true;
 return;
 }
+(root.closest('section') || root).hidden = false;
+var startTimer;
+root.stopReplay = function () {
+cancelAnimationFrame(raf);
+clearTimeout(startTimer);
+if (io) io.disconnect();
+root.classList.remove('is-playing');
+};
 var idx = 0, size = 100000, prog = 0, playing = false, raf = 0, last = 0, model = null, fired = {};
 var DUR = 9000;
 root.insertAdjacentHTML('beforeend',
@@ -894,7 +939,7 @@ load(first);
 if (REDUCED) { seek(1); pause(); return; }
 if ('IntersectionObserver' in window) {
 var io = new IntersectionObserver(function (es) {
-es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(play, 350); } });
+es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); startTimer = setTimeout(play, 350); } });
 }, { threshold: .45 });
 io.observe(root);
 }
@@ -1037,11 +1082,19 @@ if (!a || FL.auth.user()) return;
 e.preventDefault();
 FL.openSignIn({ next: a.getAttribute('data-next') || null });
 });
+if (document.querySelector('[data-rec]')) {
+var refreshVisible = function () { if (!document.hidden) refreshRecord(); };
+var beginRefresh = function () {
+refreshVisible();
+setInterval(refreshVisible, 60000);
+document.addEventListener('visibilitychange', refreshVisible);
+};
 var refreshLater = function () {
-if ('requestIdleCallback' in window) requestIdleCallback(refreshRecord, { timeout: 4000 });
-else setTimeout(refreshRecord, 1500);
+if ('requestIdleCallback' in window) requestIdleCallback(beginRefresh, { timeout: 4000 });
+else setTimeout(beginRefresh, 1500);
 };
 if (document.readyState === 'complete') refreshLater(); else window.addEventListener('load', refreshLater);
+}
 glow();
 document.querySelectorAll('[data-replay]').forEach(replay);
 motion();

@@ -9,7 +9,7 @@
 > and an AI coach. FundedLot is not a broker or a prop firm, holds no client money, and offers no
 > funded accounts or payouts. Signals are educational analysis, not financial advice.
 
-Key facts (checked 2026-12-17):
+Key facts (checked 2026-12-20):
 
 - What it is: an educational trading simulator and signal service for people preparing for prop firm challenges (FTMO-style evaluations).
 - Where it runs: any current browser, iPhone and Android. One account carries the same practice balance, trading plan and membership everywhere.
@@ -191,7 +191,7 @@ From your account size and your risk per trade, divided by the distance from ent
 Signing in and saving your plan, the public signal record on this site and in the app, the sizing calculator, free prop firm challenge practice on virtual funds, and the lessons. Live signals, the mentor, the AI coach and the full Mistake Lab come with the subscription.
 
 **Are the results real?**
-Yes. Each signal posts at the live price before the move, never after it, and a tracker follows it on 1-minute bars to a target or the stop; a result the desk closes by hand says so. Losses stay on the record next to the wins, and a signal taken down after it traded still counts. A past record never promises future results.
+Live prices or the desk mark each result. The history labels signals added later. The live win rate excludes those additions and keeps removed trades. Past results cannot predict future outcomes.
 
 **Does my prop firm allow signals?**
 Most firms allow you to trade your own decisions from any analysis, and many forbid copy trading, shared accounts or trading tools run by someone else. With FundedLot you read the signal and place the trade yourself, at your own size. Check your firm's rules on third-party signals before you start.
@@ -286,7 +286,16 @@ The record is: every signal from the desk with its entry, stop, targets and resu
 Because a live signal is only useful with the right size for your account and your rules. Members get both, a mentor and the AI coach; everyone gets the full results to judge the signals on.
 
 **How do I know the results are real?**
-Each signal posts at the live price, before the move. A tracker follows it on 1-minute bars until a target or the stop ends it, and the result goes on the record with the time; a result the desk closes by hand says so. Losses stay next to the wins.
+The history includes manual corrections and signals added later. The separate live figures count signals originally posted in the app, including ones removed after trading. Historical additions never enter the live win rate.
+
+**What do TP1, TP2 and TP3 mean?**
+They are the first, second and third take-profit levels. A signal that reaches TP1 and TP2 before the desk closes it counts as one signal reaching a target and two individual targets hit. A check mark shows each reached price, with the hit time below.
+
+**Can a signal hit a target and still close flat?**
+Yes. If a signal reaches TP1 and later closes at its entry, the record keeps the TP1 hit and shows a flat result. The final move determines the result. A trade closed above zero in units of initial risk (R) is a win, below zero is a loss, and zero is flat.
+
+**How is the live win rate calculated?**
+Divide wins by wins plus losses. Flat closes and entries that never traded are excluded. The rate appears after five live wins or losses combined. Historical results can help with practice, but they do not establish what users saw in real time.
 
 **Which markets are covered?**
 EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, gold, silver, the Dow, the Nasdaq 100, the S&amp;P 500, Bitcoin, Ethereum and Solana.
